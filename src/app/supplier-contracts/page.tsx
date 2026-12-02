@@ -330,7 +330,10 @@ export default function SupplierContractsPage() {
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-border bg-white px-4 py-2 text-xs text-muted-foreground">
-              <span>未付 <b className="text-base text-[var(--color-danger)]">{formatCurrency(stats.totalPending)}</b></span>
+              <span>
+                {Number(stats.totalPending) < -0.01 ? '超付' : '未付'}{' '}
+                <b className="text-base text-[var(--color-danger)]">{formatCurrency(Math.abs(Number(stats.totalPending) || 0))}</b>
+              </span>
               <span>平均付款比例 <b className="text-base text-foreground">{stats.avgPaymentRatio ?? 0}%</b></span>
               <span className="ml-auto flex flex-wrap items-center gap-1.5">
                 <button type="button" onClick={() => { setFilterStatus(filterStatus === 'active' ? 'all' : 'active'); setPage(1); }} className={`rounded-md border px-2 py-1 transition ${filterStatus === 'active' ? 'border-emerald-400 bg-emerald-50 text-emerald-700' : 'border-border bg-white hover:border-emerald-300'}`}>履约中 {activeCount}</button>
@@ -420,13 +423,16 @@ export default function SupplierContractsPage() {
               <TableCell className={numCell("font-medium text-purple-600")}>{formatCurrency((contract as any).final_payable ?? 0)}</TableCell>
               <TableCell className={numCell("text-green-600")}>{formatCurrency(contract.total_paid)}</TableCell>
               <TableCell className={numCell(Number(contract.pending_amount || 0) > 0 ? "font-medium text-red-600" : "text-muted-foreground")}>
-                {Number(contract.total_paid || 0) - Number(contract.total_payable || 0) > 0.01 ? (
-                  <span className="text-red-600" title="已付金额超过应付金额">
-                    超付 {formatCurrency(Number(contract.total_paid || 0) - Number(contract.total_payable || 0))}
-                  </span>
-                ) : (
-                  formatCurrency(Number(contract.pending_amount || 0))
-                )}
+                {(() => {
+                  const pending = Number(contract.total_settlement || 0) - Number(contract.total_paid || 0);
+                  return pending < -0.01 ? (
+                    <span className="text-red-600" title="已付金额超过累计结算">
+                      超付 {formatCurrency(Math.abs(pending))}
+                    </span>
+                  ) : (
+                    <span className={pending > 0.01 ? 'text-red-600' : ''}>{formatCurrency(pending)}</span>
+                  );
+                })()}
               </TableCell>
               <TableCell>
                 {contract.expire_date ? (() => {

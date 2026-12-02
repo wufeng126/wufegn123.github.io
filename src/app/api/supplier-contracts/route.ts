@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { applyFinalSettlementResidualPayable } from '@/lib/business-logic';
 import { fetchAllRows } from '@/lib/fetch-all-rows';
 import { getSupabaseClient } from '@/storage/database/supabase-client';
 import { auditLog, insertWithSequenceFix } from '@/lib/audit-log';
@@ -86,14 +87,18 @@ export async function GET(request: NextRequest) {
     const contractsWithStats = await Promise.all(
       (data || []).map(async (contract: any) => {
         // 获取结算统计
-        const settlements = await fetchAllRows<{ settlement_amount?: unknown; payable_amount?: unknown; settlement_type?: unknown; status?: unknown }>((from, to) =>
+        const settlements = await fetchAllRows<{ id?: number; settlement_amount?: unknown; payable_amount?: unknown; settlement_type?: unknown; status?: unknown; settlement_date?: string | null; created_at?: string | null }>((from, to) =>
           supabase
             .from('supplier_settlements')
-            .select('settlement_amount, payable_amount, settlement_type, status')
+            .select('id, settlement_amount, payable_amount, settlement_type, status, settlement_date, created_at')
             .eq('contract_id', contract.id)
             .range(from, to));
 
-        const activeSettlements = (settlements || []).filter((s: any) => isReviewedStatus(s.status));
+        // 决算应付按尾款口径（合同累计结算 − 已计进度应付）
+        const adjustedSettlements = applyFinalSettlementResidualPayable(
+          (settlements || []).map((row) => ({ ...row, contract_id: contract.id })) as never[],
+        ) as unknown as typeof settlements;
+        const activeSettlements = (adjustedSettlements || []).filter((s: any) => isReviewedStatus(s.status));
 
         const totalSettlement = activeSettlements.reduce(
           (sum: number, s: any) => sum + Number(s.settlement_amount || 0), 0
@@ -132,7 +137,8 @@ export async function GET(request: NextRequest) {
           progress_payable: progressPayable,
           final_payable: finalPayable,
           total_paid: totalPaid,
-          pending_amount: Math.max(0, totalPayable - totalPaid),
+          // 未付 = 累计结算 − 已付（负数表示超付，由前端显示）
+          pending_amount: totalSettlement - totalPaid,
           has_complete_settlement: !!completeSettlement,
         };
       })
