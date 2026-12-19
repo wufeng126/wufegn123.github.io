@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useConfirm } from '@/hooks/use-confirm';
+import { FillProgress } from './_components/fill-progress';
 
 type WorkflowContent = {
   actualOutput?: number | string;
@@ -425,6 +426,9 @@ export default function MonthlyReportFillPage() {
       })),
   };
 
+  // 填写进度：实际工程量至少一条有效数量 + 必填的「经营分析」
+  const hasActualQuantity = quantities.some((row) => (Number(String(row.quantity).replace(/,/g, '')) || 0) > 0);
+
   return (
     <div className="min-h-screen bg-[var(--color-muted)] px-3 py-4 sm:p-4 md:p-6">
       <div className="mx-auto max-w-4xl">
@@ -447,6 +451,24 @@ export default function MonthlyReportFillPage() {
             当前状态：{STATUS_LABEL[status] || status}
           </span>
         </div>
+
+        <FillProgress
+          canFill={canFill}
+          items={[
+            {
+              label: '实际工程量',
+              done: hasActualQuantity,
+              detail: hasActualQuantity ? `${quantities.length} 条` : '未填',
+              targetId: 'monthly-fill-quantities',
+            },
+            {
+              label: '经营分析',
+              done: analysis.trim().length > 0,
+              detail: analysis.trim() ? '已填' : '必填',
+              targetId: 'monthly-fill-analysis',
+            },
+          ]}
+        />
 
         {rejectNote && (status === 'rejected' || status === 'draft') ? (
           <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
@@ -604,7 +626,7 @@ export default function MonthlyReportFillPage() {
         </section>
 
         {/* 实际工程量（手填，工作内容取自报量清单项） */}
-        <section className="mb-5 overflow-hidden rounded-xl border border-[var(--border)] bg-white">
+        <section id="monthly-fill-quantities" className="mb-5 scroll-mt-24 overflow-hidden rounded-xl border border-[var(--border)] bg-white">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-3">
             <div className="flex items-center gap-2">
               <h2 className="font-semibold text-[var(--foreground)]">实际工程量</h2>
@@ -867,7 +889,7 @@ export default function MonthlyReportFillPage() {
         </section>
 
         {/* 预算员分析 */}
-        <section className="mb-5 overflow-hidden rounded-xl border border-[var(--border)] bg-white">
+        <section id="monthly-fill-analysis" className="mb-5 scroll-mt-24 overflow-hidden rounded-xl border border-[var(--border)] bg-white">
           <div className="flex flex-wrap items-center gap-2 border-b border-[var(--border)] px-5 py-3">
             <FileText className="h-4 w-4 text-[var(--color-primary)]" />
             <h2 className="font-semibold text-[var(--foreground)]">预算员分析</h2>
