@@ -115,9 +115,9 @@ export function DataTable({
 
   return (
     <div className={cn("overflow-hidden rounded-xl border bg-card", className)}>
-      <div className="overflow-x-auto">
+      <div className="table-sticky max-h-[65vh] overflow-auto">
         <Table style={{ minWidth }}>
-          <TableHeader className="bg-muted/40 [&_tr]:border-b">
+          <TableHeader className="bg-card [&_tr]:border-b">
             {columns(TableHead)}
           </TableHeader>
           <TableBody>{children}</TableBody>

@@ -19,6 +19,7 @@ import { Textarea } from '@/components/ui/textarea';
 import {
   DataTable, PageHeader, FilterBar, EmptyRow, PaginationBar, numCell
 } from '@/components/ui/list-page';
+import { StatusBadge } from '@/components/ui/design-system';
 import {
   Plus, Search, Pencil, Trash2
 } from 'lucide-react';
@@ -447,17 +448,17 @@ export default function SupplierContractsPage() {
                 })() : '-'}
               </TableCell>
               <TableCell className="text-center">
-                <span
-                  className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ${
+                <StatusBadge
+                  tone={
                     contract.contract_status === '已完结'
-                      ? 'bg-blue-50 text-blue-700'
+                      ? 'info'
                       : contract.contract_status === '履约中'
-                        ? 'bg-emerald-50 text-emerald-700'
-                        : 'bg-[var(--color-muted)] text-[var(--color-text-3)]'
-                  }`}
+                        ? 'success'
+                        : 'neutral'
+                  }
                 >
                   {String(contract.contract_status || '-')}
-                </span>
+                </StatusBadge>
               </TableCell>
               {canManage && (
                 <TableCell className="text-center">
