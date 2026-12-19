@@ -135,6 +135,7 @@ export async function executeSql(sql: string): Promise<{ ok: boolean; mode: stri
 export function readMigrationFile(fileName: string): string {
   const allowed = [
     'enable_rls_core_tables.sql',
+    'add_salary_payment_atomic.sql',
     'add_data_backups.sql',
     'add_dingtalk_todo_tasks.sql',
     'add_project_role_boss.sql',

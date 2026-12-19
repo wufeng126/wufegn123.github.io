@@ -28,6 +28,7 @@ const SCRIPTS: Array<{ file: string; label: string; desc: string; level: '必做
   { file: 'add_api_timing_logs.sql', label: '② 创建慢接口监控表', desc: '数据健康页的慢接口榜依赖；缺表时不显示数据', level: '必做' },
   { file: 'client_reports_auto_review.sql', label: '③ 甲方报量历史草稿转已审核', desc: '回填历史 draft/NULL 状态，修复产值统计为 0', level: '建议' },
   { file: 'add_dingtalk_todo_tasks.sql', label: '④ 创建钉钉待办映射表', desc: '钉钉待办功能依赖（不用待办可不执行）', level: '建议' },
+  { file: 'add_salary_payment_atomic.sql', label: '⑦ 工资发放原子化函数（C-01）', desc: '创建工资发放原子写入/状态重算函数；函数缺失时代码会自动回退旧流程', level: '建议' },
   { file: 'enable_rls_core_tables.sql', label: '⑤ 开启核心表行级安全（RLS）', desc: '执行后 anon key 无法直接读写业务数据，仅服务端 service_role 可访问', level: '建议' },
   { file: 'add_project_role_boss.sql', label: '⑥ 项目角色补充老板注释', desc: '仅更新字段注释，无数据结构变化', level: '可选' },
 ];
