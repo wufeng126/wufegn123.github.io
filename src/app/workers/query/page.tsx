@@ -2,13 +2,15 @@
 
 import { useState, useEffect, useMemo, Fragment } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Badge } from '@/components/ui/badge';
+import { StatCard } from '@/components/ui/design-system';
+import { PageHeader } from '@/components/ui/list-page';
+import { PageSkeleton } from '@/components/ui/page-skeleton';
 import { SALARY_PAYMENT_TOLERANCE } from '@/lib/salary-payment-rules';
 import { 
-  Search, RefreshCw, Download, User, Calendar, DollarSign,
+  Search, RefreshCw, Download, User, Calendar,
   TrendingUp, FileSpreadsheet, ChevronDown, ChevronRight,
   AlertCircle, CheckCircle, Clock
 } from 'lucide-react';
@@ -365,46 +367,38 @@ export default function WorkerSalaryQueryPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-muted/50 to-accent p-3 sm:p-4 md:p-6">
-        <div className="flex items-center justify-center h-64">
-          <div className="text-center">
-            <div className="w-12 h-12 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mx-auto"></div>
-            <p className="mt-4 text-[var(--color-text-3)]">加载中...</p>
-          </div>
+      <div className="min-h-screen bg-[var(--color-muted)] p-3 sm:p-4 md:p-6">
+        <div className="mx-auto max-w-[2000px]">
+          <PageSkeleton rows={6} />
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-muted/50 to-accent p-3 sm:p-4 md:p-6">
+    <div className="min-h-screen bg-[var(--color-muted)] p-3 sm:p-4 md:p-6">
       <div className={`max-w-[2000px] mx-auto space-y-5 transition-all duration-500 ${showContent ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
         {/* 页面标题 */}
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <h1 className="text-2xl font-bold text-[var(--foreground)] flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-gradient-to-br from-green-500 to-emerald-600">
-                <FileSpreadsheet className="w-6 h-6 text-white" />
-              </div>
-              工资查询
-            </h1>
-            <p className="text-[var(--color-text-3)] mt-1 ml-11">按人按月汇总工人工资，显示已发、未付及详细工资项</p>
-          </div>
-          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-            <Button variant="outline" onClick={fetchData} className="gap-2">
-              <RefreshCw className="w-4 h-4" />刷新
-            </Button>
-            <Button onClick={expandAll} variant="outline" className="gap-2">
-              <ChevronDown className="w-4 h-4" />全部展开
-            </Button>
-            <Button onClick={collapseAll} variant="outline" className="gap-2">
-              <ChevronRight className="w-4 h-4" />全部折叠
-            </Button>
-            <Button onClick={handleExport} className="gap-2 bg-green-600 hover:bg-green-700">
-              <Download className="w-4 h-4" />导出
-            </Button>
-          </div>
-        </div>
+        <PageHeader
+          title="工资查询"
+          description="按人按月汇总工人工资，显示已发、未付及详细工资项"
+          actions={
+            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+              <Button variant="outline" onClick={fetchData} className="gap-2">
+                <RefreshCw className="w-4 h-4" />刷新
+              </Button>
+              <Button onClick={expandAll} variant="outline" className="gap-2">
+                <ChevronDown className="w-4 h-4" />全部展开
+              </Button>
+              <Button onClick={collapseAll} variant="outline" className="gap-2">
+                <ChevronRight className="w-4 h-4" />全部折叠
+              </Button>
+              <Button onClick={handleExport} className="gap-2">
+                <Download className="w-4 h-4" />导出
+              </Button>
+            </div>
+          }
+        />
 
         {/* 筛选条件 */}
         <Card className="border-0 shadow-sm">
@@ -471,50 +465,25 @@ export default function WorkerSalaryQueryPage() {
 
         {/* 统计卡片 */}
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-          <Card className="border-blue-200 bg-blue-50">
-            <CardContent className="py-3">
-              <div className="flex items-center justify-between">
-                <div>
-                  <span className="text-sm text-blue-600">查询人数</span>
-                  <p className="text-2xl font-bold text-blue-700 mt-1">{stats.workerCount}</p>
-                </div>
-                <User className="w-8 h-8 text-blue-400" />
-              </div>
-            </CardContent>
-          </Card>
-          <Card className="border-green-200 bg-green-50">
-            <CardContent className="py-3">
-              <div className="flex items-center justify-between">
-                <div>
-                  <span className="text-sm text-green-600">年度应发合计</span>
-                  <p className="text-2xl font-bold text-green-700 mt-1">¥{formatCurrency(stats.totalGrossPay)}</p>
-                </div>
-                <TrendingUp className="w-8 h-8 text-green-400" />
-              </div>
-            </CardContent>
-          </Card>
-          <Card className="border-purple-200 bg-purple-50">
-            <CardContent className="py-3">
-              <div className="flex items-center justify-between">
-                <div>
-                  <span className="text-sm text-purple-600">年度已发合计</span>
-                  <p className="text-2xl font-bold text-purple-700 mt-1">¥{formatCurrency(stats.totalPaid)}</p>
-                </div>
-                <CheckCircle className="w-8 h-8 text-purple-400" />
-              </div>
-            </CardContent>
-          </Card>
-          <Card className={stats.totalUnpaid > 0 ? "border-red-200 bg-red-50" : "border-[var(--border)] bg-[var(--color-muted)]"}>
-            <CardContent className="py-3">
-              <div className="flex items-center justify-between">
-                <div>
-                  <span className={`text-sm ${stats.totalUnpaid > 0 ? 'text-red-600' : 'text-[var(--color-text-2)]'}`}>年度未付合计</span>
-                  <p className={`text-2xl font-bold mt-1 ${stats.totalUnpaid > 0 ? 'text-red-700' : 'text-[var(--color-text-2)]'}`}>¥{formatCurrency(stats.totalUnpaid)}</p>
-                </div>
-                <AlertCircle className={`w-8 h-8 ${stats.totalUnpaid > 0 ? 'text-red-400' : 'text-[var(--color-text-3)]'}`} />
-              </div>
-            </CardContent>
-          </Card>
+          <StatCard label="查询人数" value={stats.workerCount} tone="default" icon={<User />} />
+          <StatCard
+            label="年度应发合计"
+            value={`¥${formatCurrency(stats.totalGrossPay)}`}
+            tone="primary"
+            icon={<TrendingUp />}
+          />
+          <StatCard
+            label="年度已发合计"
+            value={`¥${formatCurrency(stats.totalPaid)}`}
+            tone="success"
+            icon={<CheckCircle />}
+          />
+          <StatCard
+            label="年度未付合计"
+            value={`¥${formatCurrency(stats.totalUnpaid)}`}
+            tone={stats.totalUnpaid > 0 ? 'danger' : 'default'}
+            icon={<AlertCircle />}
+          />
         </div>
 
         {/* 工资汇总表 */}
