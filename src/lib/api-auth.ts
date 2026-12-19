@@ -10,16 +10,21 @@ export type ApiAuthResult =
 
 // 全量权限只给超级管理员（老板账号与本人在账号设置里改为 super_admin 即可）；
 // 普通 admin 只保留「系统管理」类权限，避免改角色时把管理员锁死。
+// admin 角色的隐式 system:* 不再覆盖两个高危权限（必须显式授予）
+const ADMIN_IMPLICIT_EXCLUDE = new Set(['system:permission_manage', 'system:manage']);
+
 export function hasPermission(user: RequestAuthUser, permission: string): boolean {
   if (user.is_super_admin) return true;
-  if (String(user.role || '').trim().toLowerCase() === 'admin' && permission.startsWith('system:')) return true;
+  if (String(user.role || '').trim().toLowerCase() === 'admin'
+    && permission.startsWith('system:')
+    && !ADMIN_IMPLICIT_EXCLUDE.has(permission)) return true;
   return Boolean(user.permissions?.includes(permission));
 }
 
 export function hasAnyPermission(user: RequestAuthUser, permissions: string[]): boolean {
   if (user.is_super_admin) return true;
   if (String(user.role || '').trim().toLowerCase() === 'admin'
-    && permissions.some((permission) => permission.startsWith('system:'))) return true;
+    && permissions.some((permission) => permission.startsWith('system:') && !ADMIN_IMPLICIT_EXCLUDE.has(permission))) return true;
   return permissions.some(permission => user.permissions?.includes(permission));
 }
 
@@ -104,8 +109,12 @@ export async function requireAuth(request: NextRequest): Promise<ApiAuthResult> 
     return { ok: false, response: apiUnauthorized() };
   }
 
-  // 禁用/权限变更即时生效：用实时状态覆盖 token 快照（60 秒缓存，查库失败回退快照）
+  // 禁用/权限变更即时生效：用实时状态覆盖 token 快照（60 秒缓存）
   const live = await getLiveUserState(Number(user.id) || 0);
+  if (!live && request.method !== 'GET' && request.method !== 'HEAD') {
+    // 写操作查不到实时状态（数据库异常等）时失败关闭，避免禁用/撤权账号按旧快照继续写入
+    return { ok: false, response: NextResponse.json({ success: false, error: '服务暂时不可用，请稍后重试', code: 'SERVICE_UNAVAILABLE' }, { status: 503 }) };
+  }
   if (live) {
     if (live.disabled) {
       return { ok: false, response: apiForbidden('账号已被禁用，请联系管理员') };

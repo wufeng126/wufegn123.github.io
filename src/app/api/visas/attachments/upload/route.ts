@@ -4,6 +4,35 @@ import { requireAuth } from "@/lib/api-auth";
 import { assertProjectAccess } from "@/lib/api-project-scope";
 import { OSSStorage } from '@/lib/oss-storage';
 
+
+// 用文件头魔数判定真实类型（不信任浏览器上报的 MIME）
+function sniffMime(buffer: Buffer): string | null {
+  const b = buffer;
+  if (b.length >= 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'image/jpeg';
+  if (b.length >= 8 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return 'image/png';
+  if (b.length >= 6 && b.subarray(0, 6).toString('latin1').startsWith('GIF8')) return 'image/gif';
+  if (b.length >= 12 && b.subarray(0, 4).toString('latin1') === 'RIFF' && b.subarray(8, 12).toString('latin1') === 'WEBP') return 'image/webp';
+  if (b.length >= 5 && b.subarray(0, 5).toString('latin1') === '%PDF-') return 'application/pdf';
+  if (b.length >= 4 && b[0] === 0x50 && b[1] === 0x4b && b[2] === 0x03 && b[3] === 0x04) return 'application/zip';
+  if (b.length >= 8 && b[0] === 0xd0 && b[1] === 0xcf && b[2] === 0x11 && b[3] === 0xe0) return 'application/ole';
+  return null;
+}
+
+const EXT_BY_MIME: Record<string, string> = {
+  'image/jpeg': 'jpg', 'image/png': 'png', 'image/gif': 'gif', 'image/webp': 'webp',
+  'application/pdf': 'pdf', 'application/msword': 'doc',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'docx',
+  'application/vnd.ms-excel': 'xls',
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'xlsx',
+};
+
+function isMimeConsistent(claimed: string, sniffed: string | null): boolean {
+  if (sniffed === 'application/zip') return ['application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'].includes(claimed);
+  if (sniffed === 'application/ole') return claimed === 'application/msword' || claimed === 'application/vnd.ms-excel';
+  return sniffed === claimed;
+}
+
+
 function createStorage() {
   return new OSSStorage();
 }
@@ -86,8 +115,17 @@ export async function POST(request: NextRequest) {
 
     // 上传到对象存储
     const storage = createStorage();
-    const uniqueFileName = `${Date.now()}-${file.name}`;
     const buffer = Buffer.from(await file.arrayBuffer());
+
+    // 魔数校验：防止伪造 MIME
+    const sniffed = sniffMime(buffer);
+    if (!isMimeConsistent(file.type, sniffed)) {
+      return NextResponse.json({ error: '文件内容与类型不符，已拒绝上传' }, { status: 400 });
+    }
+
+    // 对象键使用随机名，避免原始文件名中的路径符号改写目录
+    const ext = EXT_BY_MIME[file.type] || 'bin';
+    const uniqueFileName = `${Date.now()}-${crypto.randomUUID()}.${ext}`;
     
     // 使用 SDK 的 uploadFile 方法
     const actualFileKey = await storage.uploadFile({

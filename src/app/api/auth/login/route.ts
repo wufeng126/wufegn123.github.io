@@ -4,6 +4,7 @@ import { logSecurityEvent, getClientIP, getUserAgent } from '@/lib/security-log'
 import { getLoginLockSeconds, recordLoginFailure, clearLoginFailures } from '@/lib/login-rate-limit';
 import { getSupabaseClient } from '@/storage/database/supabase-client';
 import { auditLog } from '@/lib/audit-log';
+import { setAuthCookie } from '@/lib/auth';
 
 /**
  * POST /api/auth/login - 用户登录
@@ -153,6 +154,9 @@ export async function POST(request: NextRequest) {
       operationType: 'login',
       resourceType: 'user',
       resourceId: Number(user.id) || undefined,
+      // 登录时请求尚未携带 Cookie，必须显式传主体，否则审计日志 user_id 为空
+      userId: Number(user.id) || undefined,
+      username: user.username,
       details: { username: user.username, role: user.role },
       request,
     });
@@ -168,14 +172,8 @@ export async function POST(request: NextRequest) {
       code: 'SUCCESS',
     });
 
-    // 设置认证 Cookie（SameSite=lax 兼容钉钉 webview）
-    response.cookies.set('auth_token', token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-      maxAge: 60 * 60 * 24 * 7, // 7天
-      path: '/',
-    });
+    // 统一使用 lib/auth 的 Cookie 策略（生产环境 SameSite=None + Secure，兼容钉钉 iframe）
+    await setAuthCookie(token, response);
 
     return response;
   } catch (error: any) {
