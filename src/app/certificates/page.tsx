@@ -665,7 +665,7 @@ export default function CertificatesPage() {
             className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
               selectedStatus === 'all' 
                 ? 'text-white shadow-md' 
-                : 'hover:bg-gray-100'
+                : 'hover:bg-[var(--color-muted)]'
             }`}
             style={selectedStatus === 'all' ? { background: 'var(--color-primary-gradient)' } : { color: 'var(--color-text-2)' }}
           >
@@ -988,12 +988,12 @@ export default function CertificatesPage() {
                         {(cert.attachments && cert.attachments.length > 0) ? (
                           <div className="flex items-center justify-center gap-1 cursor-pointer" onClick={() => handleView(cert)}>
                             {cert.attachments.filter(att => isImageFile(att.name)).slice(0, 2).map((att, idx) => (
-                              <div key={att.key} className="relative w-8 h-8 rounded overflow-hidden border border-gray-200 bg-gray-50 flex-shrink-0">
+                              <div key={att.key} className="relative w-8 h-8 rounded overflow-hidden border border-[var(--border)] bg-[var(--color-muted)] flex-shrink-0">
                                 {listThumbnailUrls[att.key] ? (
                                   <img src={listThumbnailUrls[att.key]} alt={att.name} className="w-full h-full object-cover" />
                                 ) : (
                                   <div className="w-full h-full flex items-center justify-center">
-                                    <ImageIcon className="w-3 h-3 text-gray-300" />
+                                    <ImageIcon className="w-3 h-3 text-[var(--color-text-3)]" />
                                   </div>
                                 )}
                               </div>
@@ -1259,7 +1259,7 @@ export default function CertificatesPage() {
                   {formAttachments.filter(att => isImageFile(att.name)).length > 0 && (
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                       {formAttachments.filter(att => isImageFile(att.name)).map((att) => (
-                        <div key={att.key} className="relative group rounded-lg overflow-hidden border border-gray-200 hover:border-blue-400 transition-colors">
+                        <div key={att.key} className="relative group rounded-lg overflow-hidden border border-[var(--border)] hover:border-blue-400 transition-colors">
                           {thumbnailUrls[att.key] ? (
                             <img
                               src={thumbnailUrls[att.key]}
@@ -1267,7 +1267,7 @@ export default function CertificatesPage() {
                               className="w-full h-20 object-cover"
                             />
                           ) : (
-                            <div className="w-full h-20 flex items-center justify-center bg-gray-50">
+                            <div className="w-full h-20 flex items-center justify-center bg-[var(--color-muted)]">
                               <ImageIcon className="w-6 h-6" style={{ color: 'var(--color-text-3)' }} />
                             </div>
                           )}
@@ -1287,7 +1287,7 @@ export default function CertificatesPage() {
                   )}
                   {/* 非图片附件列表 */}
                   {formAttachments.filter(att => !isImageFile(att.name)).map((att) => (
-                    <div key={att.key} className="flex items-center gap-2 p-2 rounded-md bg-gray-50 group hover:bg-gray-100 transition-colors">
+                    <div key={att.key} className="flex items-center gap-2 p-2 rounded-md bg-[var(--color-muted)] group hover:bg-[var(--color-muted)] transition-colors">
                       {getFileIcon(att.name)}
                       <span className="text-sm flex-1 truncate" style={{ color: 'var(--foreground)' }}>{att.name}</span>
                       <span className="text-xs" style={{ color: 'var(--color-text-3)' }}>{formatFileSize(att.size)}</span>
@@ -1418,7 +1418,7 @@ export default function CertificatesPage() {
                   {formAttachments.filter(att => isImageFile(att.name)).length > 0 && (
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                       {formAttachments.filter(att => isImageFile(att.name)).map((att) => (
-                        <div key={att.key} className="relative group rounded-lg overflow-hidden border border-gray-200 hover:border-blue-400 transition-colors">
+                        <div key={att.key} className="relative group rounded-lg overflow-hidden border border-[var(--border)] hover:border-blue-400 transition-colors">
                           {thumbnailUrls[att.key] ? (
                             <img
                               src={thumbnailUrls[att.key]}
@@ -1426,7 +1426,7 @@ export default function CertificatesPage() {
                               className="w-full h-20 object-cover"
                             />
                           ) : (
-                            <div className="w-full h-20 flex items-center justify-center bg-gray-50">
+                            <div className="w-full h-20 flex items-center justify-center bg-[var(--color-muted)]">
                               <ImageIcon className="w-6 h-6" style={{ color: 'var(--color-text-3)' }} />
                             </div>
                           )}
@@ -1446,7 +1446,7 @@ export default function CertificatesPage() {
                   )}
                   {/* 非图片附件列表 */}
                   {formAttachments.filter(att => !isImageFile(att.name)).map((att) => (
-                    <div key={att.key} className="flex items-center gap-2 p-2 rounded-md bg-gray-50 group hover:bg-gray-100 transition-colors">
+                    <div key={att.key} className="flex items-center gap-2 p-2 rounded-md bg-[var(--color-muted)] group hover:bg-[var(--color-muted)] transition-colors">
                       <button
                         className="flex items-center gap-2 flex-1 min-w-0 text-left"
                         onClick={() => handlePreviewAttachment(att.key, att.name)}
@@ -1570,7 +1570,7 @@ export default function CertificatesPage() {
                         {currentCertificate.attachments.filter((att: Attachment) => isImageFile(att.name)).map((att: Attachment) => (
                           <div
                             key={att.key}
-                            className="relative group cursor-pointer rounded-lg overflow-hidden border border-gray-200 hover:border-blue-400 transition-colors"
+                            className="relative group cursor-pointer rounded-lg overflow-hidden border border-[var(--border)] hover:border-blue-400 transition-colors"
                             onClick={() => handlePreviewAttachment(att.key, att.name)}
                           >
                             {thumbnailUrls[att.key] ? (
@@ -1580,7 +1580,7 @@ export default function CertificatesPage() {
                                 className="w-full h-24 object-cover"
                               />
                             ) : (
-                              <div className="w-full h-24 flex items-center justify-center bg-gray-50">
+                              <div className="w-full h-24 flex items-center justify-center bg-[var(--color-muted)]">
                                 <ImageIcon className="w-8 h-8 animate-pulse" style={{ color: 'var(--color-text-3)' }} />
                               </div>
                             )}
@@ -1596,7 +1596,7 @@ export default function CertificatesPage() {
                     )}
                     {/* 非图片附件列表 */}
                     {currentCertificate.attachments.filter((att: Attachment) => !isImageFile(att.name)).map((att: Attachment) => (
-                      <div key={att.key} className="flex items-center gap-2 p-2 rounded-md bg-gray-50 hover:bg-gray-100 transition-colors">
+                      <div key={att.key} className="flex items-center gap-2 p-2 rounded-md bg-[var(--color-muted)] hover:bg-[var(--color-muted)] transition-colors">
                         <button
                           className="flex items-center gap-2 flex-1 min-w-0 text-left"
                           onClick={() => handlePreviewAttachment(att.key, att.name)}

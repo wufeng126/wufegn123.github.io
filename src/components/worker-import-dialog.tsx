@@ -907,7 +907,7 @@ export default function WorkerImportDialog({
                         className={`flex items-start gap-2 p-2.5 rounded-lg border cursor-pointer transition-colors ${
                           importAction === option.value
                             ? 'border-blue-500 bg-blue-50'
-                            : 'border-gray-200 hover:bg-gray-50'
+                            : 'border-[var(--border)] hover:bg-[var(--color-muted)]'
                         } ${option.disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
                       >
                         <input

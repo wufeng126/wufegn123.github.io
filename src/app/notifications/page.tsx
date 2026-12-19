@@ -267,7 +267,7 @@ function getNotificationIcon(type: string, severity: string) {
   if (type === 'construction_log_comment') {
     return <MessageSquare className="w-5 h-5 text-indigo-500" />;
   }
-  return <Bell className="w-5 h-5 text-gray-500" />;
+  return <Bell className="w-5 h-5 text-[var(--color-text-3)]" />;
 }
 
 // 获取严重程度样式
@@ -1333,12 +1333,12 @@ export default function NotificationsPage() {
                           </p>
                           <div className="mt-2 flex flex-wrap items-center gap-2 text-xs" style={{ color: 'var(--muted-foreground)' }}>
                             {categoryMeta.workbenchTodoLabel && (
-                              <span className="rounded bg-gray-100 px-2 py-0.5">工作台：{categoryMeta.workbenchTodoLabel}</span>
+                              <span className="rounded bg-[var(--color-muted)] px-2 py-0.5">工作台：{categoryMeta.workbenchTodoLabel}</span>
                             )}
-                            <span className="rounded bg-gray-100 px-2 py-0.5">
+                            <span className="rounded bg-[var(--color-muted)] px-2 py-0.5">
                               钉钉：{notification.is_sent ? '已推送' : '未推送'}
                             </span>
-                            <span className="rounded bg-gray-100 px-2 py-0.5">
+                            <span className="rounded bg-[var(--color-muted)] px-2 py-0.5">
                               动作：{categoryMeta.actionLabel}
                             </span>
                           </div>
@@ -1363,7 +1363,7 @@ export default function NotificationsPage() {
                         {isUnreadItem && (
                           <button
                             onClick={() => markAsRead(notification.id)}
-                            className="text-xs px-2 py-0.5 rounded hover:bg-gray-100"
+                            className="text-xs px-2 py-0.5 rounded hover:bg-[var(--color-muted)]"
                             style={{ color: 'var(--muted-foreground)' }}
                           >
                             标记已读
@@ -1371,7 +1371,7 @@ export default function NotificationsPage() {
                         )}
                         <button
                           onClick={() => deleteNotification(notification.id)}
-                          className="text-xs px-2 py-0.5 rounded hover:bg-gray-100"
+                          className="text-xs px-2 py-0.5 rounded hover:bg-[var(--color-muted)]"
                           style={{ color: '#F53F3F' }}
                         >
                           删除

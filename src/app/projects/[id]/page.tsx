@@ -293,7 +293,7 @@ export default function ProjectDetailPage() {
   if (error || !project) {
     return (
       <div className="text-center py-16">
-        <p className="text-sm text-gray-500">{error || '项目不存在'}</p>
+        <p className="text-sm text-[var(--color-text-3)]">{error || '项目不存在'}</p>
         <Link href="/project-center">
           <Button className="mt-4" variant="outline">返回项目信息</Button>
         </Link>
@@ -313,17 +313,17 @@ export default function ProjectDetailPage() {
           </Link>
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-xl font-semibold tracking-tight text-gray-900">{project.name}</h1>
-              <Badge className={statusStyles[project.status] || 'bg-gray-50 text-gray-600 border-gray-200'}>
+              <h1 className="text-xl font-semibold tracking-tight text-[var(--foreground)]">{project.name}</h1>
+              <Badge className={statusStyles[project.status] || 'bg-[var(--color-muted)] text-[var(--color-text-2)] border-[var(--border)]'}>
                 {project.status || '未设置'}
               </Badge>
               {project.is_archived && (
-                <Badge className="border-gray-200 bg-gray-100 text-gray-700">
+                <Badge className="border-[var(--border)] bg-[var(--color-muted)] text-[var(--color-text-2)]">
                   已归档
                 </Badge>
               )}
             </div>
-            <p className="text-sm text-gray-500 mt-1">
+            <p className="text-sm text-[var(--color-text-3)] mt-1">
               {project.partner || '未填写甲方'} · {project.year}年度 · {project.address || '未填写地址'}
             </p>
           </div>
@@ -378,18 +378,18 @@ export default function ProjectDetailPage() {
             <p className="text-xl font-bold text-orange-800 mt-1">{formatCurrency(stats?.receivableAmount)}</p>
           </CardContent>
         </Card>
-        <Card className="border-slate-200 bg-slate-50">
+        <Card className="border-[var(--border)] bg-[var(--color-muted)]">
           <CardContent className="py-4">
-            <p className="text-sm text-slate-600">资金净流</p>
-            <p className="text-xl font-bold text-slate-800 mt-1">{formatCurrency(stats?.netCashFlow)}</p>
+            <p className="text-sm text-[var(--color-text-2)]">资金净流</p>
+            <p className="text-xl font-bold text-[var(--foreground)] mt-1">{formatCurrency(stats?.netCashFlow)}</p>
           </CardContent>
         </Card>
       </div>
 
       <section className="space-y-3">
         <div>
-          <h2 className="text-base font-semibold text-gray-900">基础档案详情</h2>
-          <p className="text-xs text-gray-500 mt-1">这里仅展示项目档案信息，具体业务数据从下方入口进入对应页面办理。</p>
+          <h2 className="text-base font-semibold text-[var(--foreground)]">基础档案详情</h2>
+          <p className="text-xs text-[var(--color-text-3)] mt-1">这里仅展示项目档案信息，具体业务数据从下方入口进入对应页面办理。</p>
         </div>
         <Card>
           <CardContent className="p-0">
@@ -397,13 +397,13 @@ export default function ProjectDetailPage() {
               {archiveItems.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <div key={item.label} className="flex items-start gap-3 px-5 py-4 border-b md:border-r border-gray-100">
-                    <div className="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center shrink-0">
-                      <Icon className="w-4 h-4 text-gray-500" />
+                  <div key={item.label} className="flex items-start gap-3 px-5 py-4 border-b md:border-r border-[var(--border)]">
+                    <div className="w-8 h-8 rounded-lg bg-[var(--color-muted)] flex items-center justify-center shrink-0">
+                      <Icon className="w-4 h-4 text-[var(--color-text-3)]" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs text-gray-500">{item.label}</p>
-                      <p className="text-sm font-medium text-gray-900 mt-1 break-words">{item.value}</p>
+                      <p className="text-xs text-[var(--color-text-3)]">{item.label}</p>
+                      <p className="text-sm font-medium text-[var(--foreground)] mt-1 break-words">{item.value}</p>
                     </div>
                   </div>
                 );
@@ -415,8 +415,8 @@ export default function ProjectDetailPage() {
 
       <section className="space-y-3">
         <div>
-          <h2 className="text-base font-semibold text-gray-900">业务办理入口</h2>
-          <p className="text-xs text-gray-500 mt-1">详情页只做项目导航，不把工程量、签证、结算和回款明细混在档案页里。</p>
+          <h2 className="text-base font-semibold text-[var(--foreground)]">业务办理入口</h2>
+          <p className="text-xs text-[var(--color-text-3)] mt-1">详情页只做项目导航，不把工程量、签证、结算和回款明细混在档案页里。</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
           {businessEntries.map((entry) => {
@@ -430,10 +430,10 @@ export default function ProjectDetailPage() {
                     </div>
                     <div className="mt-4">
                       <div className="flex items-center justify-between gap-2">
-                        <h3 className="text-sm font-semibold text-gray-900">{entry.title}</h3>
+                        <h3 className="text-sm font-semibold text-[var(--foreground)]">{entry.title}</h3>
                         <span className={`text-xs font-medium ${entry.color}`}>{entry.value}</span>
                       </div>
-                      <p className="text-xs text-gray-500 mt-2 leading-5">{entry.desc}</p>
+                      <p className="text-xs text-[var(--color-text-3)] mt-2 leading-5">{entry.desc}</p>
                     </div>
                   </CardContent>
                 </Card>
@@ -445,19 +445,19 @@ export default function ProjectDetailPage() {
 
       <section className="space-y-3">
         <div>
-          <h2 className="text-base font-semibold text-gray-900">归档记录</h2>
-          <p className="text-xs text-gray-500 mt-1">项目结束后的归档快照会同步沉淀到知识库，便于后续复盘和资料追溯。</p>
+          <h2 className="text-base font-semibold text-[var(--foreground)]">归档记录</h2>
+          <p className="text-xs text-[var(--color-text-3)] mt-1">项目结束后的归档快照会同步沉淀到知识库，便于后续复盘和资料追溯。</p>
         </div>
         <Card>
           <CardContent className="p-0">
             {archives.length === 0 ? (
               <div className="flex flex-col items-center justify-center px-5 py-10 text-center">
-                <Archive className="h-9 w-9 text-gray-300" />
-                <p className="mt-3 text-sm font-medium text-gray-700">暂无归档记录</p>
-                <p className="mt-1 text-xs text-gray-500">项目归档后，这里会显示归档时间、清理照片数量和知识库沉淀入口。</p>
+                <Archive className="h-9 w-9 text-[var(--color-text-3)]" />
+                <p className="mt-3 text-sm font-medium text-[var(--color-text-2)]">暂无归档记录</p>
+                <p className="mt-1 text-xs text-[var(--color-text-3)]">项目归档后，这里会显示归档时间、清理照片数量和知识库沉淀入口。</p>
               </div>
             ) : (
-              <div className="divide-y divide-gray-100">
+              <div className="divide-y divide-[var(--border)]">
                 {archives.map((archive) => {
                   const logs = archive.snapshot_data?.constructionLogs;
                   return (
@@ -465,12 +465,12 @@ export default function ProjectDetailPage() {
                       <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                         <div>
                           <div className="flex flex-wrap items-center gap-2">
-                            <h3 className="text-sm font-semibold text-gray-900">项目归档报告 #{archive.id}</h3>
+                            <h3 className="text-sm font-semibold text-[var(--foreground)]">项目归档报告 #{archive.id}</h3>
                             <Badge className="border-green-200 bg-green-50 text-green-700">已生成快照</Badge>
                           </div>
-                          <p className="mt-1 text-xs text-gray-500">归档时间：{formatDateTime(archive.archived_at)}</p>
+                          <p className="mt-1 text-xs text-[var(--color-text-3)]">归档时间：{formatDateTime(archive.archived_at)}</p>
                           {archive.note && (
-                            <p className="mt-3 rounded-lg bg-gray-50 px-3 py-2 text-sm leading-6 text-gray-700">{archive.note}</p>
+                            <p className="mt-3 rounded-lg bg-[var(--color-muted)] px-3 py-2 text-sm leading-6 text-[var(--color-text-2)]">{archive.note}</p>
                           )}
                         </div>
                         {archive.knowledge_doc_id && (

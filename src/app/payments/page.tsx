@@ -930,7 +930,7 @@ export default function PaymentsPage() {
                         <span
                           className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ${
                             payment.status === 'voided'
-                              ? 'bg-gray-100 text-gray-400 line-through'
+                              ? 'bg-[var(--color-muted)] text-[var(--color-text-3)] line-through'
                               : 'bg-emerald-50 text-emerald-700'
                           }`}
                         >
@@ -968,7 +968,7 @@ export default function PaymentsPage() {
           </DialogHeader>
           {selectedPayment && (
             <div className="space-y-5">
-              <div className="rounded-lg border border-gray-100 bg-gray-50/70 p-4">
+              <div className="rounded-lg border border-[var(--border)] bg-[var(--color-muted)]/70 p-4">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
@@ -978,13 +978,13 @@ export default function PaymentsPage() {
                         {getPaymentTypeLabel(selectedPayment.payment_type)}
                       </Badge>
                     </div>
-                    <div className="mt-2 text-sm text-gray-600">
+                    <div className="mt-2 text-sm text-[var(--color-text-2)]">
                       {getProjectName(selectedPayment)} / {selectedPayment.supplier_name || '-'}
                     </div>
-                    <div className="mt-1 truncate text-sm text-gray-500">{getContractName(selectedPayment)}</div>
+                    <div className="mt-1 truncate text-sm text-[var(--color-text-3)]">{getContractName(selectedPayment)}</div>
                   </div>
-                  <div className="text-sm text-gray-500">
-                    付款日期：<span className="font-medium text-gray-900">{formatDate(selectedPayment.payment_date)}</span>
+                  <div className="text-sm text-[var(--color-text-3)]">
+                    付款日期：<span className="font-medium text-[var(--foreground)]">{formatDate(selectedPayment.payment_date)}</span>
                   </div>
                 </div>
               </div>
@@ -996,26 +996,26 @@ export default function PaymentsPage() {
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="rounded-lg border border-gray-100 p-3">
+                <div className="rounded-lg border border-[var(--border)] p-3">
                   <div className="text-xs text-muted-foreground">付款金额</div>
                   <div className="mt-1 text-base font-semibold text-green-600">{formatCurrency(selectedPayment.payment_amount)}</div>
                 </div>
-                <div className="rounded-lg border border-gray-100 p-3">
+                <div className="rounded-lg border border-[var(--border)] p-3">
                   <div className="text-xs text-muted-foreground">付款方式</div>
                   <div className="mt-1 text-base font-semibold">{selectedPayment.payment_method || '-'}</div>
                 </div>
-                <div className="rounded-lg border border-gray-100 p-3">
+                <div className="rounded-lg border border-[var(--border)] p-3">
                   <div className="text-xs text-muted-foreground">关联结算单</div>
                   <div className="mt-1 text-base font-semibold">{selectedPayment.settlement?.settlement_no || '未关联'}</div>
                 </div>
-                <div className="rounded-lg border border-gray-100 p-3">
+                <div className="rounded-lg border border-[var(--border)] p-3">
                   <div className="text-xs text-muted-foreground">关联结算应付</div>
                   <div className="mt-1 text-base font-semibold text-blue-600">{formatCurrency(selectedPayment.settlement?.payable_amount)}</div>
                 </div>
               </div>
 
               {selectedPayment.remark && (
-                <div className="rounded-lg border border-gray-100 p-3 text-sm text-gray-600">
+                <div className="rounded-lg border border-[var(--border)] p-3 text-sm text-[var(--color-text-2)]">
                   <div className="mb-1 text-xs text-muted-foreground">备注</div>
                   {selectedPayment.remark}
                 </div>
@@ -1077,15 +1077,15 @@ export default function PaymentsPage() {
                 )}
               </div>
               {!formData.contract_id ? (
-                <div className="rounded-lg border border-dashed border-gray-200 bg-gray-50 px-3 py-4 text-sm text-muted-foreground">
+                <div className="rounded-lg border border-dashed border-[var(--border)] bg-[var(--color-muted)] px-3 py-4 text-sm text-muted-foreground">
                   请先选择合同，再关联对应结算单。
                 </div>
               ) : formSettlements.length === 0 ? (
-                <div className="rounded-lg border border-dashed border-gray-200 bg-gray-50 px-3 py-4 text-sm text-muted-foreground">
+                <div className="rounded-lg border border-dashed border-[var(--border)] bg-[var(--color-muted)] px-3 py-4 text-sm text-muted-foreground">
                   当前合同暂无结算单，可直接按合同级付款保存。
                 </div>
               ) : (
-                <div className="max-h-64 space-y-2 overflow-y-auto rounded-lg border border-gray-200 bg-white p-2">
+                <div className="max-h-64 space-y-2 overflow-y-auto rounded-lg border border-[var(--border)] bg-white p-2">
                   {formSettlements.map((settlement) => {
                     const settlementId = String(settlement.id);
                     const paidAmount = getSettlementPaidAmount(Number(settlement.id));
@@ -1102,8 +1102,8 @@ export default function PaymentsPage() {
                           checked
                             ? 'border-blue-200 bg-blue-50/70'
                             : disabled
-                              ? 'border-gray-100 bg-gray-50/70 opacity-80'
-                              : 'border-gray-100 hover:border-blue-100 hover:bg-blue-50/30'
+                              ? 'border-[var(--border)] bg-[var(--color-muted)]/70 opacity-80'
+                              : 'border-[var(--border)] hover:border-blue-100 hover:bg-blue-50/30'
                         }`}
                       >
                         <div className="flex items-start gap-3">
@@ -1129,7 +1129,7 @@ export default function PaymentsPage() {
                             }}
                           >
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="font-mono text-sm font-semibold text-gray-900">{settlement.settlement_no || `#${settlement.id}`}</span>
+                              <span className="font-mono text-sm font-semibold text-[var(--foreground)]">{settlement.settlement_no || `#${settlement.id}`}</span>
                               <Badge variant={reviewed ? 'default' : voided ? 'outline' : 'secondary'}>{getSettlementStatusLabel(settlement.status)}</Badge>
                               <Badge variant="outline">{getPaymentTypeLabel(settlement.settlement_type)}</Badge>
                             </div>

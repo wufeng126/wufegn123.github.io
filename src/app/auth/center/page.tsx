@@ -396,19 +396,19 @@ export default function AuthCenterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-[var(--color-muted)]">
       <div className="max-w-7xl mx-auto p-6">
         {/* 页面标题 */}
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-gray-900">权限中心</h1>
-          <p className="text-gray-500 mt-1">管理系统角色、用户权限和访问控制</p>
+          <h1 className="text-2xl font-bold text-[var(--foreground)]">权限中心</h1>
+          <p className="text-[var(--color-text-3)] mt-1">管理系统角色、用户权限和访问控制</p>
         </div>
 
         {/* 统计卡片 */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-gray-500">角色数量</CardTitle>
+              <CardTitle className="text-sm font-medium text-[var(--color-text-3)]">角色数量</CardTitle>
               <Shield className="h-4 w-4 text-blue-600" />
             </CardHeader>
             <CardContent>
@@ -417,7 +417,7 @@ export default function AuthCenterPage() {
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-gray-500">用户数量</CardTitle>
+              <CardTitle className="text-sm font-medium text-[var(--color-text-3)]">用户数量</CardTitle>
               <Users className="h-4 w-4 text-green-600" />
             </CardHeader>
             <CardContent>
@@ -426,7 +426,7 @@ export default function AuthCenterPage() {
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-gray-500">权限项目</CardTitle>
+              <CardTitle className="text-sm font-medium text-[var(--color-text-3)]">权限项目</CardTitle>
               <Key className="h-4 w-4 text-purple-600" />
             </CardHeader>
             <CardContent>
@@ -447,7 +447,7 @@ export default function AuthCenterPage() {
                     'shrink-0 px-4 py-2 rounded-md text-sm font-medium transition-colors',
                     activeTab === 'roles'
                       ? 'bg-blue-100 text-blue-700 border border-blue-200'
-                      : 'text-gray-600 hover:bg-gray-100'
+                      : 'text-[var(--color-text-2)] hover:bg-[var(--color-muted)]'
                   )}
                 >
                   角色管理
@@ -458,7 +458,7 @@ export default function AuthCenterPage() {
                     'shrink-0 px-4 py-2 rounded-md text-sm font-medium transition-colors',
                     activeTab === 'users'
                       ? 'bg-blue-100 text-blue-700 border border-blue-200'
-                      : 'text-gray-600 hover:bg-gray-100'
+                      : 'text-[var(--color-text-2)] hover:bg-[var(--color-muted)]'
                   )}
                 >
                   用户管理
@@ -469,7 +469,7 @@ export default function AuthCenterPage() {
                     'shrink-0 px-4 py-2 rounded-md text-sm font-medium transition-colors',
                     activeTab === 'permissions'
                       ? 'bg-blue-100 text-blue-700 border border-blue-200'
-                      : 'text-gray-600 hover:bg-gray-100'
+                      : 'text-[var(--color-text-2)] hover:bg-[var(--color-muted)]'
                   )}
                 >
                   权限配置
@@ -507,7 +507,7 @@ export default function AuthCenterPage() {
                             <TableCell>
                               <Badge variant="outline">{role.code}</Badge>
                             </TableCell>
-                            <TableCell className="text-gray-500">{role.description || '-'}</TableCell>
+                            <TableCell className="text-[var(--color-text-3)]">{role.description || '-'}</TableCell>
                             <TableCell>
                               <Badge variant="secondary">{role.permission_count}</Badge>
                             </TableCell>
@@ -537,7 +537,7 @@ export default function AuthCenterPage() {
                         ))}
                         {roles.length === 0 && (
                           <TableRow>
-                            <TableCell colSpan={5} className="text-center py-8 text-gray-500">
+                            <TableCell colSpan={5} className="text-center py-8 text-[var(--color-text-3)]">
                               暂无角色数据
                             </TableCell>
                           </TableRow>
@@ -547,21 +547,21 @@ export default function AuthCenterPage() {
                   </div>
                   <div className="space-y-3 md:hidden">
                     {roles.length === 0 ? (
-                      <div className="rounded-lg border border-dashed p-6 text-center text-sm text-gray-500">
+                      <div className="rounded-lg border border-dashed p-6 text-center text-sm text-[var(--color-text-3)]">
                         暂无角色数据
                       </div>
                     ) : roles.map((role) => (
                       <div key={role.id} className="rounded-lg border bg-white p-3 shadow-sm">
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
-                            <div className="truncate font-medium text-gray-900">{role.name}</div>
+                            <div className="truncate font-medium text-[var(--foreground)]">{role.name}</div>
                             <div className="mt-1">
                               <Badge variant="outline">{role.code}</Badge>
                             </div>
                           </div>
                           <Badge variant="secondary" className="shrink-0">{role.permission_count}</Badge>
                         </div>
-                        <div className="mt-2 text-sm text-gray-500">{role.description || '-'}</div>
+                        <div className="mt-2 text-sm text-[var(--color-text-3)]">{role.description || '-'}</div>
                         <div className="mt-3 grid grid-cols-2 gap-2">
                           <Button
                             variant="outline"
@@ -620,7 +620,7 @@ export default function AuthCenterPage() {
                           <TableRow key={user.id}>
                             <TableCell className="font-medium">{user.username}</TableCell>
                             <TableCell>{user.name}</TableCell>
-                            <TableCell className="text-gray-500">{user.phone || '-'}</TableCell>
+                            <TableCell className="text-[var(--color-text-3)]">{user.phone || '-'}</TableCell>
                             <TableCell>
                               <Badge variant="outline">{user.role || '-'}</Badge>
                             </TableCell>
@@ -648,7 +648,7 @@ export default function AuthCenterPage() {
                         ))}
                         {users.length === 0 && (
                           <TableRow>
-                            <TableCell colSpan={5} className="text-center py-8 text-gray-500">
+                            <TableCell colSpan={5} className="text-center py-8 text-[var(--color-text-3)]">
                               暂无用户数据
                             </TableCell>
                           </TableRow>
@@ -658,19 +658,19 @@ export default function AuthCenterPage() {
                   </div>
                   <div className="space-y-3 md:hidden">
                     {users.length === 0 ? (
-                      <div className="rounded-lg border border-dashed p-6 text-center text-sm text-gray-500">
+                      <div className="rounded-lg border border-dashed p-6 text-center text-sm text-[var(--color-text-3)]">
                         暂无用户数据
                       </div>
                     ) : users.map((user) => (
                       <div key={user.id} className="rounded-lg border bg-white p-3 shadow-sm">
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
-                            <div className="truncate font-medium text-gray-900">{user.name}</div>
-                            <div className="mt-1 truncate text-xs text-gray-500">{user.username}</div>
+                            <div className="truncate font-medium text-[var(--foreground)]">{user.name}</div>
+                            <div className="mt-1 truncate text-xs text-[var(--color-text-3)]">{user.username}</div>
                           </div>
                           <Badge variant="outline" className="shrink-0">{user.role || '-'}</Badge>
                         </div>
-                        <div className="mt-2 text-sm text-gray-500">{user.phone || '-'}</div>
+                        <div className="mt-2 text-sm text-[var(--color-text-3)]">{user.phone || '-'}</div>
                         <div className="mt-3 grid grid-cols-2 gap-2">
                           <Button
                             variant="outline"
@@ -702,7 +702,7 @@ export default function AuthCenterPage() {
                 <div className="space-y-4">
                   <div className="mb-4">
                     <h2 className="text-lg font-medium">权限配置指南</h2>
-                    <p className="text-sm text-gray-500 mt-1">
+                    <p className="text-sm text-[var(--color-text-3)] mt-1">
                       在「角色管理」中编辑角色时，可以勾选该角色拥有的权限
                     </p>
                   </div>
@@ -721,10 +721,10 @@ export default function AuthCenterPage() {
                             {module.permissions.map((perm) => (
                               <div 
                                 key={perm.code} 
-                                className="text-sm text-gray-600 py-1 border-b border-gray-100 last:border-0"
+                                className="text-sm text-[var(--color-text-2)] py-1 border-b border-[var(--border)] last:border-0"
                               >
                                 {perm.name}
-                                <span className="text-gray-400 text-xs ml-2">
+                                <span className="text-[var(--color-text-3)] text-xs ml-2">
                                   {perm.code}
                                 </span>
                               </div>
@@ -754,7 +754,7 @@ export default function AuthCenterPage() {
           <div className="space-y-6 py-4">
             {/* 角色基本信息 */}
             <div className="space-y-4">
-              <h3 className="text-sm font-medium text-gray-700">基本信息</h3>
+              <h3 className="text-sm font-medium text-[var(--color-text-2)]">基本信息</h3>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
                   <Label htmlFor="name">角色名称 *</Label>
@@ -790,8 +790,8 @@ export default function AuthCenterPage() {
             {!roleForm.is_super_admin && (
               <div className="space-y-4">
                 <div className="grid gap-2 sm:flex sm:items-center sm:justify-between">
-                  <h3 className="text-sm font-medium text-gray-700">权限配置</h3>
-                  <span className="text-sm text-gray-500">
+                  <h3 className="text-sm font-medium text-[var(--color-text-2)]">权限配置</h3>
+                  <span className="text-sm text-[var(--color-text-3)]">
                     已选择 {selectedPermissions.length} 项权限
                   </span>
                 </div>
@@ -809,7 +809,7 @@ export default function AuthCenterPage() {
                         />
                         <Label 
                           htmlFor={`module-${module.key}`}
-                          className="font-medium text-gray-900 cursor-pointer"
+                          className="font-medium text-[var(--foreground)] cursor-pointer"
                         >
                           {module.name}
                         </Label>
@@ -822,7 +822,7 @@ export default function AuthCenterPage() {
                         {module.permissions.map((perm) => (
                           <div 
                             key={perm.code} 
-                            className="flex items-center gap-2 p-2 rounded hover:bg-gray-50"
+                            className="flex items-center gap-2 p-2 rounded hover:bg-[var(--color-muted)]"
                           >
                             <Checkbox
                               id={perm.code}
@@ -842,7 +842,7 @@ export default function AuthCenterPage() {
                     </div>
                   ))}
                   {groupedPermissions.length === 0 && (
-                    <div className="text-center py-4 text-gray-500">
+                    <div className="text-center py-4 text-[var(--color-text-3)]">
                       暂无可配置的权限项
                     </div>
                   )}
@@ -884,7 +884,7 @@ export default function AuthCenterPage() {
                 {roles.map((role) => (
                   <div 
                     key={role.id} 
-                    className="flex items-center gap-2 p-2 rounded hover:bg-gray-50"
+                    className="flex items-center gap-2 p-2 rounded hover:bg-[var(--color-muted)]"
                   >
                     <Checkbox
                       id={`user-role-${role.id}`}
@@ -907,7 +907,7 @@ export default function AuthCenterPage() {
                   </div>
                 ))}
                 {roles.length === 0 && (
-                  <div className="text-center py-4 text-gray-500">
+                  <div className="text-center py-4 text-[var(--color-text-3)]">
                     暂无可用角色
                   </div>
                 )}

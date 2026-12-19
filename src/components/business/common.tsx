@@ -29,22 +29,22 @@ export type StatusType =
   | 'normal';      // 正常
 
 const STATUS_CONFIG: Record<StatusType, { label: string; className: string }> = {
-  draft:        { label: '草稿',     className: 'bg-gray-100 text-gray-600 border-gray-200' },
+  draft:        { label: '草稿',     className: 'bg-[var(--color-muted)] text-[var(--color-text-2)] border-[var(--border)]' },
   pending:      { label: '待审核',   className: 'bg-amber-50 text-amber-700 border-amber-200' },
   approved:     { label: '已审核',   className: 'bg-blue-50 text-blue-700 border-blue-200' },
   paid:         { label: '已付款',   className: 'bg-green-50 text-green-700 border-green-200' },
   partial_paid: { label: '部分付款', className: 'bg-cyan-50 text-cyan-700 border-cyan-200' },
   received:     { label: '已回款',   className: 'bg-green-50 text-green-700 border-green-200' },
   overdue:      { label: '逾期',     className: 'bg-red-50 text-red-700 border-red-200' },
-  voided:       { label: '作废',     className: 'bg-gray-100 text-gray-400 border-gray-200 line-through' },
+  voided:       { label: '作废',     className: 'bg-[var(--color-muted)] text-[var(--color-text-3)] border-[var(--border)] line-through' },
   active:       { label: '进行中',   className: 'bg-blue-50 text-blue-700 border-blue-200' },
   completed:    { label: '已完成',   className: 'bg-green-50 text-green-700 border-green-200' },
   suspended:    { label: '暂停',     className: 'bg-amber-50 text-amber-700 border-amber-200' },
   in_service:   { label: '在场',     className: 'bg-green-50 text-green-700 border-green-200' },
-  left:         { label: '退场',     className: 'bg-gray-100 text-gray-500 border-gray-200' },
+  left:         { label: '退场',     className: 'bg-[var(--color-muted)] text-[var(--color-text-3)] border-[var(--border)]' },
   warning:      { label: '预警',     className: 'bg-red-50 text-red-700 border-red-200' },
   info:         { label: '信息',     className: 'bg-blue-50 text-blue-600 border-blue-200' },
-  normal:       { label: '正常',     className: 'bg-gray-50 text-gray-600 border-gray-200' },
+  normal:       { label: '正常',     className: 'bg-[var(--color-muted)] text-[var(--color-text-2)] border-[var(--border)]' },
 };
 
 interface StatusTagProps {
@@ -102,7 +102,7 @@ export function AmountDisplay({
   const numValue = typeof value === 'string' ? parseFloat(value) : value;
 
   if (numValue == null || isNaN(numValue)) {
-    return <span className={cn('text-gray-400 tabular-nums', className)}>-</span>;
+    return <span className={cn('text-[var(--color-text-3)] tabular-nums', className)}>-</span>;
   }
 
   const formatted = numValue.toLocaleString('zh-CN', {
@@ -120,7 +120,7 @@ export function AmountDisplay({
         colorize && isNegative && 'text-red-600',
         colorize && !isNegative && numValue > 0 && 'text-green-600',
         isAnomaly && 'bg-red-50 px-1 rounded',
-        !colorize && !isAnomaly && 'text-gray-900',
+        !colorize && !isAnomaly && 'text-[var(--foreground)]',
         className
       )}
     >
@@ -144,9 +144,9 @@ interface EmptyStateProps {
 export function EmptyState({ title, description, icon, actionLabel, onAction, className }: EmptyStateProps) {
   return (
     <div className={cn('flex flex-col items-center justify-center py-12 px-4', className)}>
-      {icon && <div className="text-gray-300 mb-4">{icon}</div>}
-      <p className="text-gray-500 text-sm font-medium mb-1">{title}</p>
-      {description && <p className="text-gray-400 text-xs mb-4">{description}</p>}
+      {icon && <div className="text-[var(--color-text-3)] mb-4">{icon}</div>}
+      <p className="text-[var(--color-text-3)] text-sm font-medium mb-1">{title}</p>
+      {description && <p className="text-[var(--color-text-3)] text-xs mb-4">{description}</p>}
       {actionLabel && onAction && (
         <button
           onClick={onAction}
@@ -169,7 +169,7 @@ interface AmountSummaryProps {
 
 export function AmountSummary({ items, className }: AmountSummaryProps) {
   return (
-    <div className={cn('flex flex-wrap gap-4 px-4 py-2.5 bg-gray-50 border-b text-sm', className)}>
+    <div className={cn('flex flex-wrap gap-4 px-4 py-2.5 bg-[var(--color-muted)] border-b text-sm', className)}>
       {items.map((item, i) => {
         const numValue = typeof item.value === 'string' ? parseFloat(item.value) : item.value;
         const formatted = numValue != null && !isNaN(numValue)
@@ -179,10 +179,10 @@ export function AmountSummary({ items, className }: AmountSummaryProps) {
           item.type === 'success' ? 'text-green-600' :
           item.type === 'warning' ? 'text-amber-600' :
           item.type === 'danger' ? 'text-red-600' :
-          'text-gray-900';
+          'text-[var(--foreground)]';
         return (
           <span key={i} className="flex items-center gap-1">
-            <span className="text-gray-500">{item.label}</span>
+            <span className="text-[var(--color-text-3)]">{item.label}</span>
             <span className={cn('font-medium tabular-nums', colorClass)}>¥{formatted}</span>
           </span>
         );
@@ -311,7 +311,7 @@ export function KpiCard({
   return (
     <div
       className={cn(
-        'bg-white rounded-lg border border-gray-200 px-4 py-3 transition-shadow hover:shadow-md',
+        'bg-white rounded-lg border border-[var(--border)] px-4 py-3 transition-shadow hover:shadow-md',
         onClick && 'cursor-pointer',
         riskBorderClass,
         className
@@ -335,10 +335,10 @@ export function KpiCard({
             </div>
           )}
           <div className="flex items-center gap-1.5">
-            <span className="text-xs text-gray-500 font-medium">{label}</span>
+            <span className="text-xs text-[var(--color-text-3)] font-medium">{label}</span>
             {tooltip && (
               <span className="relative group" aria-label={tooltip}>
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-gray-300 cursor-help">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-[var(--color-text-3)] cursor-help">
                   <circle cx="8" cy="8" r="6"/><path d="M8 11V7.5M8 5.5V5"/>
                 </svg>
                 <span className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 px-2 py-1 text-xs text-white bg-gray-800 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 max-w-xs whitespace-normal">
@@ -353,23 +353,23 @@ export function KpiCard({
       <div className="flex items-baseline gap-1">
         <span className={cn(
           'text-2xl font-bold tabular-nums tracking-tight',
-          risk === 'danger' ? 'text-red-600' : 'text-gray-900',
+          risk === 'danger' ? 'text-red-600' : 'text-[var(--foreground)]',
           valueClassName
         )}>
           {displayValue}
         </span>
-        {displayUnit && <span className="text-xs text-gray-400 font-medium">{displayUnit}</span>}
+        {displayUnit && <span className="text-xs text-[var(--color-text-3)] font-medium">{displayUnit}</span>}
       </div>
       <div className="flex items-center justify-between mt-1.5">
         <div className="flex items-center gap-2">
-          {scope && <span className="text-xs text-gray-400">{scope}</span>}
+          {scope && <span className="text-xs text-[var(--color-text-3)]">{scope}</span>}
           {change != null && (
             <span className={cn(
               'text-xs font-medium tabular-nums',
-              change > 0 ? 'text-green-600' : change < 0 ? 'text-red-600' : 'text-gray-400'
+              change > 0 ? 'text-green-600' : change < 0 ? 'text-red-600' : 'text-[var(--color-text-3)]'
             )}>
               {change > 0 ? '↑' : change < 0 ? '↓' : '→'}{Math.abs(change).toFixed(1)}%
-              {changeLabel && <span className="text-gray-400 ml-0.5">{changeLabel}</span>}
+              {changeLabel && <span className="text-[var(--color-text-3)] ml-0.5">{changeLabel}</span>}
             </span>
           )}
         </div>

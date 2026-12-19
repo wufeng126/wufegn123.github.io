@@ -363,8 +363,8 @@ export default function ClientPaymentsPage() {
     <div className="space-y-5">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div>
-          <h1 className="text-xl font-semibold text-gray-900 tracking-tight">甲方回款</h1>
-          <p className="text-sm text-gray-500 mt-0.5">管理甲方付款记录，统计回款情况</p>
+          <h1 className="text-xl font-semibold text-[var(--foreground)] tracking-tight">甲方回款</h1>
+          <p className="text-sm text-[var(--color-text-3)] mt-0.5">管理甲方付款记录，统计回款情况</p>
         </div>
         <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:justify-end">
           <Button variant="outline" onClick={downloadTemplate} className="w-full sm:w-auto">
@@ -499,7 +499,7 @@ export default function ClientPaymentsPage() {
             <div className="flex items-center gap-3">
               <CreditCard className="w-8 h-8 text-blue-600" />
               <div>
-                <p className="text-sm text-gray-600">总付款次数</p>
+                <p className="text-sm text-[var(--color-text-2)]">总付款次数</p>
                 <p className="text-2xl font-bold">{payments.length} 次</p>
               </div>
             </div>
@@ -576,7 +576,7 @@ export default function ClientPaymentsPage() {
                 style={{ height: 300 }}
               />
             ) : (
-              <div className="text-center py-8 text-gray-500">暂无数据</div>
+              <div className="text-center py-8 text-[var(--color-text-3)]">暂无数据</div>
             )}
           </CardContent>
         </Card>
@@ -603,7 +603,7 @@ export default function ClientPaymentsPage() {
                 style={{ height: 300 }}
               />
             ) : (
-              <div className="text-center py-8 text-gray-500">暂无数据</div>
+              <div className="text-center py-8 text-[var(--color-text-3)]">暂无数据</div>
             )}
           </CardContent>
         </Card>
@@ -616,7 +616,7 @@ export default function ClientPaymentsPage() {
         </CardHeader>
         <CardContent>
           {loading ? (
-            <div className="text-center py-8 text-gray-500">加载中...</div>
+            <div className="text-center py-8 text-[var(--color-text-3)]">加载中...</div>
           ) : payments.length > 0 ? (
             <>
               <div className="hidden md:block overflow-x-auto">
@@ -646,7 +646,7 @@ export default function ClientPaymentsPage() {
                         </TableCell>
                         <TableCell>{getPaymentMethodLabel(payment.payment_method)}</TableCell>
                         <TableCell>{getStatusBadge(payment.status)}</TableCell>
-                        <TableCell className="text-gray-500">{payment.remark || '-'}</TableCell>
+                        <TableCell className="text-[var(--color-text-3)]">{payment.remark || '-'}</TableCell>
                         <TableCell className="text-center">
                           <div className="flex justify-center gap-2">
                             <Button
@@ -681,8 +681,8 @@ export default function ClientPaymentsPage() {
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <div className="truncate font-medium text-gray-900">{payment.project_name}</div>
-                        <div className="mt-1 text-xs text-gray-500">{payment.payment_date?.split('T')[0] || '-'}</div>
+                        <div className="truncate font-medium text-[var(--foreground)]">{payment.project_name}</div>
+                        <div className="mt-1 text-xs text-[var(--color-text-3)]">{payment.payment_date?.split('T')[0] || '-'}</div>
                       </div>
                       <div className="shrink-0">{getStatusBadge(payment.status)}</div>
                     </div>
@@ -690,11 +690,11 @@ export default function ClientPaymentsPage() {
                       <div className="text-xs text-green-600">付款金额</div>
                       <div className="mt-1 text-xl font-semibold text-green-700">¥{payment.amount || payment.payment_amount}</div>
                     </div>
-                    <div className="mt-3 grid grid-cols-2 gap-2 text-sm text-gray-600">
-                      <div>付款方式：<span className="font-medium text-gray-900">{getPaymentMethodLabel(payment.payment_method)}</span></div>
-                      <div>状态：<span className="font-medium text-gray-900">{payment.status === 'completed' ? '已完成' : '待确认'}</span></div>
+                    <div className="mt-3 grid grid-cols-2 gap-2 text-sm text-[var(--color-text-2)]">
+                      <div>付款方式：<span className="font-medium text-[var(--foreground)]">{getPaymentMethodLabel(payment.payment_method)}</span></div>
+                      <div>状态：<span className="font-medium text-[var(--foreground)]">{payment.status === 'completed' ? '已完成' : '待确认'}</span></div>
                     </div>
-                    {payment.remark && <div className="mt-2 text-xs text-gray-500">备注：{payment.remark}</div>}
+                    {payment.remark && <div className="mt-2 text-xs text-[var(--color-text-3)]">备注：{payment.remark}</div>}
                     <div className="mt-3 grid grid-cols-2 gap-2 border-t pt-3 sm:flex sm:justify-end">
                       <Button variant="outline" size="sm" onClick={() => handleEdit(payment)} className="h-8">
                         <Pencil className="mr-1 h-3.5 w-3.5" />
@@ -710,7 +710,7 @@ export default function ClientPaymentsPage() {
               </div>
             </>
           ) : (
-            <div className="text-center py-8 text-gray-500">
+            <div className="text-center py-8 text-[var(--color-text-3)]">
               暂无付款数据
             </div>
           )}
@@ -747,13 +747,13 @@ export default function ClientPaymentsPage() {
                 onChange={handleFileUpload}
                 className="cursor-pointer"
               />
-              <p className="text-sm text-gray-500 mt-2">
+              <p className="text-sm text-[var(--color-text-3)] mt-2">
                 文件格式：付款金额,付款日期,付款方式,状态,备注
               </p>
-              <p className="text-xs text-gray-400 mt-1">
+              <p className="text-xs text-[var(--color-text-3)] mt-1">
                 付款方式：bank_transfer(银行转账)、cash(现金)、check(支票)、worker_salary(工人工资)
               </p>
-              <p className="text-xs text-gray-400">
+              <p className="text-xs text-[var(--color-text-3)]">
                 状态：completed(已完成)、pending(待确认)
               </p>
             </div>

@@ -74,7 +74,7 @@ const STATUS_LABEL: Record<string, string> = {
 };
 
 const STATUS_CLASS: Record<string, string> = {
-  draft: 'bg-slate-100 text-slate-600',
+  draft: 'bg-[var(--color-muted)] text-[var(--color-text-2)]',
   pending_manager: 'bg-amber-50 text-amber-700',
   pending_boss: 'bg-blue-50 text-blue-700',
   approved: 'bg-emerald-50 text-emerald-700',
@@ -441,7 +441,7 @@ export default function MonthlyReportFillPage() {
               {projectId === 'all' ? '全公司' : `项目 #${projectId}`} · 系统数据自动带出（不可修改）
             </p>
           </div>
-          <span className={`inline-flex h-8 items-center rounded-full px-3 text-xs font-medium ${STATUS_CLASS[status] || 'bg-slate-100 text-slate-600'}`}>
+          <span className={`inline-flex h-8 items-center rounded-full px-3 text-xs font-medium ${STATUS_CLASS[status] || 'bg-[var(--color-muted)] text-[var(--color-text-2)]'}`}>
             当前状态：{STATUS_LABEL[status] || status}
           </span>
         </div>
@@ -711,7 +711,7 @@ export default function MonthlyReportFillPage() {
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-3">
             <h2 className="flex items-center gap-2 font-semibold text-[var(--foreground)]">
               月度用工分析
-              <span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-normal text-slate-500">自动带出 · 仅分析用</span>
+              <span className="rounded bg-[var(--color-muted)] px-2 py-0.5 text-xs font-normal text-[var(--color-text-3)]">自动带出 · 仅分析用</span>
             </h2>
             <span className="text-xs text-[var(--color-text-3)]">
               {laborSummary?.hasData

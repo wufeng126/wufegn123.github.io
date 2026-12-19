@@ -810,7 +810,7 @@ export default function WorkerRosterPage() {
             </div>
             <div><Label className="text-sm" style={{ color: 'var(--foreground)' }}>备注</Label><Input value={formData.remark} onChange={(e) => setFormData({ ...formData, remark: e.target.value })} placeholder="记录重要信息" className="mt-1.5" /></div>
             <div className="grid grid-cols-2 gap-2 pt-3 border-t sm:flex sm:justify-end sm:gap-3" style={{ borderColor: 'var(--border)' }}>
-              <Button type="button" variant="outline" onClick={() => setDialogOpen(false)} className="border-gray-300">取消</Button>
+              <Button type="button" variant="outline" onClick={() => setDialogOpen(false)} className="border-[var(--border)]">取消</Button>
               <Button type="submit" className="btn-primary">{editingWorker ? '保存' : '新增'}</Button>
             </div>
           </form>
@@ -980,7 +980,7 @@ export default function WorkerRosterPage() {
         <div className={`transition-all duration-500 delay-100 ${showContent ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'}`}>
           <Card style={{ border: '1px solid #E5E6EB' }}>
             <div 
-              className="flex items-center justify-between px-5 py-3.5 cursor-pointer hover:bg-gray-50"
+              className="flex items-center justify-between px-5 py-3.5 cursor-pointer hover:bg-[var(--color-muted)]"
               onClick={() => setShowProjectStats(!showProjectStats)}
             >
               <div className="flex items-center gap-2">
@@ -1008,7 +1008,7 @@ export default function WorkerRosterPage() {
                         return (
                           <tr 
                             key={proj.projectId} 
-                            className="hover:bg-gray-50 cursor-pointer transition-colors"
+                            className="hover:bg-[var(--color-muted)] cursor-pointer transition-colors"
                             style={{ 
                               background: isHighlighted ? '#E8F3FF' : index % 2 === 1 ? 'var(--color-muted)' : 'transparent',
                               borderLeft: isHighlighted ? '3px solid #165DFF' : '3px solid transparent'
@@ -1183,7 +1183,7 @@ export default function WorkerRosterPage() {
                     <div key={group.key} className="border-b last:border-b-0" style={{ borderColor: 'var(--border)' }}>
                       {/* 项目标题行 - 可折叠 */}
                       <div
-                        className="flex flex-col gap-2 px-4 py-3 cursor-pointer hover:bg-gray-50 transition-colors sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-2.5"
+                        className="flex flex-col gap-2 px-4 py-3 cursor-pointer hover:bg-[var(--color-muted)] transition-colors sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-2.5"
                         style={{ background: 'var(--color-muted)' }}
                         onClick={() => {
                           const newCollapsed = new Set(collapsedProjects);
@@ -1196,7 +1196,7 @@ export default function WorkerRosterPage() {
                         }}
                       >
                         <div className="flex w-full min-w-0 items-center gap-3 sm:w-auto">
-                          <span className={`transition-transform text-gray-400 text-xs ${isCollapsed ? '' : 'rotate-180'}`}>▼</span>
+                          <span className={`transition-transform text-[var(--color-text-3)] text-xs ${isCollapsed ? '' : 'rotate-180'}`}>▼</span>
                           <Checkbox
                             checked={allSelected}
                             onCheckedChange={() => {
@@ -1269,7 +1269,7 @@ export default function WorkerRosterPage() {
                                     <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${
                                       worker.is_blacklist ? 'bg-red-100 text-red-600' :
                                       worker.status === 'left' ? 'bg-orange-100 text-orange-700' :
-                                      worker.status === 'archived' ? 'bg-gray-100 text-gray-600' :
+                                      worker.status === 'archived' ? 'bg-[var(--color-muted)] text-[var(--color-text-2)]' :
                                       'bg-green-100 text-green-700'
                                     }`}>
                                       {worker.is_blacklist ? '黑名单' : worker.status === 'left' ? '退场' : worker.status === 'archived' ? '已归档' : '在场'}
@@ -1335,18 +1335,18 @@ export default function WorkerRosterPage() {
                                 <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${
                                   worker.is_blacklist ? 'bg-red-100 text-red-600' :
                                   worker.status === 'left' ? 'bg-orange-100 text-orange-700' :
-                                  worker.status === 'archived' ? 'bg-gray-100 text-gray-600' :
+                                  worker.status === 'archived' ? 'bg-[var(--color-muted)] text-[var(--color-text-2)]' :
                                   'bg-green-100 text-green-700'
                                 }`}>
                                   {worker.is_blacklist ? '黑名单' : worker.status === 'left' ? '退场' : worker.status === 'archived' ? '已归档' : '在场'}
                                 </span>
                               </div>
                               <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
-                                <div className="rounded-md bg-gray-50 p-2">
+                                <div className="rounded-md bg-[var(--color-muted)] p-2">
                                   <div style={{ color: 'var(--color-text-3)' }}>身份证</div>
                                   <div className="mt-1 truncate" style={{ color: 'var(--foreground)' }}>{worker.id_card || '-'}</div>
                                 </div>
-                                <div className="rounded-md bg-gray-50 p-2">
+                                <div className="rounded-md bg-[var(--color-muted)] p-2">
                                   <div style={{ color: 'var(--color-text-3)' }}>入场日期</div>
                                   <div className="mt-1" style={{ color: 'var(--foreground)' }}>{worker.entry_date ? worker.entry_date.split('T')[0] : '-'}</div>
                                 </div>
@@ -1403,7 +1403,7 @@ export default function WorkerRosterPage() {
               </Select>
             </div>}
             <div className="grid grid-cols-2 gap-2 pt-3 border-t sm:flex sm:justify-end sm:gap-3" style={{ borderColor: 'var(--border)' }}>
-              <Button type="button" variant="outline" onClick={() => setBatchEditDialogOpen(false)} className="border-gray-300">取消</Button>
+              <Button type="button" variant="outline" onClick={() => setBatchEditDialogOpen(false)} className="border-[var(--border)]">取消</Button>
               <Button type="submit" disabled={!batchEditField} className="btn-primary">确认修改</Button>
             </div>
           </form>
@@ -1448,7 +1448,7 @@ export default function WorkerRosterPage() {
                     <div className="flex items-center gap-2">
                       <Building2 className="w-4 h-4" style={{ color: 'var(--color-primary)' }} />
                       <span className="text-sm">{a.project_name}</span>
-                      <span className={`text-xs px-1.5 py-0.5 rounded ${a.status === 'active' ? 'bg-green-50 text-green-600' : 'bg-gray-100 text-gray-500'}`}>
+                      <span className={`text-xs px-1.5 py-0.5 rounded ${a.status === 'active' ? 'bg-green-50 text-green-600' : 'bg-[var(--color-muted)] text-[var(--color-text-3)]'}`}>
                         {a.status === 'active' ? '在项目中' : '已退场'}
                       </span>
                     </div>
@@ -1469,7 +1469,7 @@ export default function WorkerRosterPage() {
             <select 
               value={transferProjectId} 
               onChange={e => setTransferProjectId(e.target.value)}
-              className="w-full h-9 px-3 rounded-md border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full h-9 px-3 rounded-md border border-[var(--border)] text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value="">选择目标项目...</option>
               {projects

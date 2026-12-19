@@ -21,7 +21,7 @@ const tabs: TabItem[] = [
 
 export default function ProjectCenterPage() {
   return (
-    <div className="min-h-full bg-slate-50">
+    <div className="min-h-full bg-[var(--color-muted)]">
       <TabContainer showTabs={false} tabs={tabs} defaultTab="projects" />
     </div>
   );

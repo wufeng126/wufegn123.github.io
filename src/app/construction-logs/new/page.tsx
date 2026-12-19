@@ -200,7 +200,7 @@ function getDraftHoursIssue(draft: ProjectLogDraft) {
 
 export default function NewConstructionLogPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#EEF3F8] flex items-center justify-center text-sm text-slate-500">加载中...</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-[#EEF3F8] flex items-center justify-center text-sm text-[var(--color-text-3)]">加载中...</div>}>
       <NewConstructionLogPageContent />
     </Suspense>
   );
@@ -686,15 +686,15 @@ function NewConstructionLogPageContent() {
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50">
             <ClipboardList className="h-8 w-8 text-emerald-600" />
           </div>
-          <h2 className="text-xl font-bold text-slate-950">提交成功</h2>
-          <p className="mt-2 text-sm text-slate-500">施工日志已保存，状态：{submittedStatus}</p>
+          <h2 className="text-xl font-bold text-[var(--foreground)]">提交成功</h2>
+          <p className="mt-2 text-sm text-[var(--color-text-3)]">施工日志已保存，状态：{submittedStatus}</p>
           <div className="mt-6 flex justify-center gap-3">
             <button
               onClick={() => {
                 setSuccess(false);
                 setDrafts([createDraft(projects[0] ? String(projects[0].id) : '')]);
               }}
-              className="rounded-lg border border-slate-200 px-5 py-2.5 text-sm text-slate-600"
+              className="rounded-lg border border-[var(--border)] px-5 py-2.5 text-sm text-[var(--color-text-2)]"
             >
               再写一份
             </button>
@@ -710,12 +710,12 @@ function NewConstructionLogPageContent() {
       <div className="mx-auto max-w-6xl">
         <div className="mobile-page-header mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
-            <Link href="/construction-logs" className="mt-0.5 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 shadow-sm hover:border-blue-200 hover:text-blue-700">
+            <Link href="/construction-logs" className="mt-0.5 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-white text-[var(--color-text-3)] shadow-sm hover:border-blue-200 hover:text-blue-700">
               <ArrowLeft className="h-4 w-4" />
             </Link>
             <div>
-              <p className="text-xs font-medium text-slate-500">施工管理 / 施工日志</p>
-              <h1 className="mt-1 text-2xl font-semibold tracking-normal text-slate-950">新增施工日志</h1>
+              <p className="text-xs font-medium text-[var(--color-text-3)]">施工管理 / 施工日志</p>
+              <h1 className="mt-1 text-2xl font-semibold tracking-normal text-[var(--foreground)]">新增施工日志</h1>
             </div>
           </div>
           <Link href="/construction-logs/scan" className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-blue-200 bg-white px-4 text-sm font-medium text-blue-700 shadow-sm hover:border-blue-300 hover:bg-blue-50 sm:w-auto">
@@ -724,37 +724,37 @@ function NewConstructionLogPageContent() {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          <section className="mobile-form-section overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-            <div className="border-b border-slate-100 bg-slate-50/80 px-4 py-3 sm:px-5">
+          <section className="mobile-form-section overflow-hidden rounded-xl border border-[var(--border)] bg-white shadow-sm">
+            <div className="border-b border-[var(--border)] bg-[var(--color-muted)]/80 px-4 py-3 sm:px-5">
               <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                 <div>
-                  <h2 className="text-base font-semibold text-slate-950">今日录入</h2>
-                  <p className="mt-1 text-xs text-slate-500">按项目填写施工内容，出勤人员从项目花名册勾选，工时默认 10 小时。</p>
+                  <h2 className="text-base font-semibold text-[var(--foreground)]">今日录入</h2>
+                  <p className="mt-1 text-xs text-[var(--color-text-3)]">按项目填写施工内容，出勤人员从项目花名册勾选，工时默认 10 小时。</p>
                 </div>
-                <div className="grid grid-cols-3 gap-1 rounded-lg bg-slate-100 p-1 text-center sm:min-w-[360px]">
+                <div className="grid grid-cols-3 gap-1 rounded-lg bg-[var(--color-muted)] p-1 text-center sm:min-w-[360px]">
                   <div className="rounded-md bg-white px-3 py-2">
-                    <div className="text-lg font-semibold tabular-nums text-slate-950">{submitProjectCount}</div>
-                    <div className="mt-0.5 text-[11px] font-medium text-slate-500">项目</div>
+                    <div className="text-lg font-semibold tabular-nums text-[var(--foreground)]">{submitProjectCount}</div>
+                    <div className="mt-0.5 text-[11px] font-medium text-[var(--color-text-3)]">项目</div>
                   </div>
                   <div className="rounded-md bg-white px-3 py-2">
-                    <div className="text-lg font-semibold tabular-nums text-slate-950">{attendanceTotal}</div>
-                    <div className="mt-0.5 text-[11px] font-medium text-slate-500">出勤</div>
+                    <div className="text-lg font-semibold tabular-nums text-[var(--foreground)]">{attendanceTotal}</div>
+                    <div className="mt-0.5 text-[11px] font-medium text-[var(--color-text-3)]">出勤</div>
                   </div>
                   <div className="rounded-md bg-white px-3 py-2">
-                    <div className="text-lg font-semibold tabular-nums text-slate-950">{attachmentTotal}</div>
-                    <div className="mt-0.5 text-[11px] font-medium text-slate-500">照片</div>
+                    <div className="text-lg font-semibold tabular-nums text-[var(--foreground)]">{attachmentTotal}</div>
+                    <div className="mt-0.5 text-[11px] font-medium text-[var(--color-text-3)]">照片</div>
                   </div>
                 </div>
               </div>
             </div>
             <div className="grid gap-3 p-4 sm:p-5 md:grid-cols-[220px_1fr]">
               <div>
-                <label className="mb-1 block text-sm font-medium text-slate-800">日志日期 <span className="text-red-500">*</span></label>
+                <label className="mb-1 block text-sm font-medium text-[var(--foreground)]">日志日期 <span className="text-red-500">*</span></label>
                 <input
                   type="date"
                   value={logDate}
                   onChange={e => setLogDate(e.target.value)}
-                  className="h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
+                  className="h-11 w-full rounded-lg border border-[var(--border)] bg-white px-3 text-sm text-[var(--foreground)] outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
                 />
               </div>
               <div className={`rounded-xl border px-4 py-3 text-sm ${
@@ -771,12 +771,12 @@ function NewConstructionLogPageContent() {
             </div>
 
             {/* Weather Section */}
-            <div className="mx-4 mb-4 rounded-xl border border-slate-200 bg-slate-50/80 p-4 sm:mx-5 sm:mb-5">
+            <div className="mx-4 mb-4 rounded-xl border border-[var(--border)] bg-[var(--color-muted)]/80 p-4 sm:mx-5 sm:mb-5">
               <div className="mb-3 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Cloud className="h-4 w-4 text-blue-600" />
-                  <span className="text-sm font-medium text-slate-900">天气信息</span>
-                  {weatherLoading && <Loader2 className="h-3.5 w-3.5 animate-spin text-slate-400" />}
+                  <span className="text-sm font-medium text-[var(--foreground)]">天气信息</span>
+                  {weatherLoading && <Loader2 className="h-3.5 w-3.5 animate-spin text-[var(--color-text-3)]" />}
                 </div>
                 <button
                   type="button"
@@ -806,24 +806,24 @@ function NewConstructionLogPageContent() {
               {weather ? (
                 <div className="grid gap-3 sm:grid-cols-4">
                   <div className="rounded-lg bg-white px-3 py-2 shadow-[inset_0_0_0_1px_rgba(148,163,184,0.18)]">
-                    <div className="text-xs text-slate-500">天气状况</div>
-                    <div className="mt-1 text-sm font-medium text-slate-950">{weather.condition || '-'}</div>
+                    <div className="text-xs text-[var(--color-text-3)]">天气状况</div>
+                    <div className="mt-1 text-sm font-medium text-[var(--foreground)]">{weather.condition || '-'}</div>
                   </div>
                   <div className="rounded-lg bg-white px-3 py-2 shadow-[inset_0_0_0_1px_rgba(148,163,184,0.18)]">
-                    <div className="text-xs text-slate-500">温度</div>
-                    <div className="mt-1 text-sm font-medium text-slate-950">{weather.temperature !== null ? `${weather.temperature}°C` : '-'}</div>
+                    <div className="text-xs text-[var(--color-text-3)]">温度</div>
+                    <div className="mt-1 text-sm font-medium text-[var(--foreground)]">{weather.temperature !== null ? `${weather.temperature}°C` : '-'}</div>
                   </div>
                   <div className="rounded-lg bg-white px-3 py-2 shadow-[inset_0_0_0_1px_rgba(148,163,184,0.18)]">
-                    <div className="text-xs text-slate-500">风力</div>
-                    <div className="mt-1 text-sm font-medium text-slate-950">{weather.wind || '-'}</div>
+                    <div className="text-xs text-[var(--color-text-3)]">风力</div>
+                    <div className="mt-1 text-sm font-medium text-[var(--foreground)]">{weather.wind || '-'}</div>
                   </div>
                   <div className="rounded-lg bg-white px-3 py-2 shadow-[inset_0_0_0_1px_rgba(148,163,184,0.18)]">
-                    <div className="text-xs text-slate-500">湿度</div>
-                    <div className="mt-1 text-sm font-medium text-slate-950">{weather.humidity !== null ? `${weather.humidity}%` : '-'}</div>
+                    <div className="text-xs text-[var(--color-text-3)]">湿度</div>
+                    <div className="mt-1 text-sm font-medium text-[var(--foreground)]">{weather.humidity !== null ? `${weather.humidity}%` : '-'}</div>
                   </div>
                 </div>
               ) : (
-                <div className="rounded-lg bg-white px-3 py-4 text-center text-sm text-slate-500">
+                <div className="rounded-lg bg-white px-3 py-4 text-center text-sm text-[var(--color-text-3)]">
                   {weatherLoading ? '正在获取天气信息...' : '暂无天气信息'}
                 </div>
               )}
@@ -831,12 +831,12 @@ function NewConstructionLogPageContent() {
 
             {canScheduleSubmit && (
               <div className="mx-4 mb-4 rounded-xl border border-blue-100 bg-blue-50/60 p-3 sm:mx-5 sm:mb-5">
-                <label className="flex items-center gap-2 text-sm font-medium text-slate-900">
+                <label className="flex items-center gap-2 text-sm font-medium text-[var(--foreground)]">
                   <input
                     type="checkbox"
                     checked={scheduleEnabled}
                     onChange={event => setScheduleEnabled(event.target.checked)}
-                    className="h-4 w-4 rounded border-slate-300 text-blue-600"
+                    className="h-4 w-4 rounded border-[var(--border)] text-blue-600"
                   />
                   <CalendarClock className="h-4 w-4 text-blue-600" />
                   预约提交
@@ -847,7 +847,7 @@ function NewConstructionLogPageContent() {
                       type="datetime-local"
                       value={scheduledSubmitAt}
                       onChange={event => setScheduledSubmitAt(event.target.value)}
-                      className="h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
+                      className="h-11 w-full rounded-lg border border-[var(--border)] bg-white px-3 text-sm outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
                     />
                     <div className={`rounded-xl border px-4 py-3 text-sm ${
                       scheduledWindow.status === 'late'
@@ -901,19 +901,19 @@ function NewConstructionLogPageContent() {
               ? 'border-l-emerald-500'
               : draftStatus === 'warning'
                 ? 'border-l-amber-500'
-                : 'border-l-slate-300';
+                : 'border-l-[var(--border)]';
 
             return (
-              <section key={draft.id} className={`mobile-form-section overflow-hidden rounded-xl border border-l-4 border-slate-200 bg-white shadow-sm ${draftStatusLine}`}>
-                <div className="flex flex-col items-start justify-between gap-3 border-b border-slate-100 bg-slate-50/80 px-4 py-3 sm:flex-row sm:items-center sm:px-5">
+              <section key={draft.id} className={`mobile-form-section overflow-hidden rounded-xl border border-l-4 border-[var(--border)] bg-white shadow-sm ${draftStatusLine}`}>
+                <div className="flex flex-col items-start justify-between gap-3 border-b border-[var(--border)] bg-[var(--color-muted)]/80 px-4 py-3 sm:flex-row sm:items-center sm:px-5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="text-base font-semibold text-slate-950">项目明细 {index + 1}</h2>
+                    <h2 className="text-base font-semibold text-[var(--foreground)]">项目明细 {index + 1}</h2>
                     <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs ${
                       draftSubmitSummaries[index]?.status === 'ready'
                         ? 'bg-emerald-50 font-medium text-emerald-700 ring-1 ring-emerald-100'
                         : draftSubmitSummaries[index]?.status === 'warning'
                           ? 'bg-amber-50 font-medium text-amber-700 ring-1 ring-amber-100'
-                          : 'bg-slate-100 font-medium text-slate-500 ring-1 ring-slate-200'
+                          : 'bg-[var(--color-muted)] font-medium text-[var(--color-text-3)] ring-1 ring-[var(--border)]'
                     }`}>
                       {draftSubmitSummaries[index]?.status === 'ready' ? <CheckCircle2 className="h-3 w-3" /> : <AlertCircle className="h-3 w-3" />}
                       {draftSubmitSummaries[index]?.label}
@@ -923,44 +923,44 @@ function NewConstructionLogPageContent() {
                     type="button"
                     onClick={() => removeDraft(draft.id)}
                     disabled={drafts.length === 1}
-                    className="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-xs font-medium text-red-600 hover:bg-red-50 disabled:cursor-not-allowed disabled:text-slate-300 disabled:hover:bg-transparent"
+                    className="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-xs font-medium text-red-600 hover:bg-red-50 disabled:cursor-not-allowed disabled:text-[var(--color-text-3)] disabled:hover:bg-transparent"
                   >
                     <Trash2 className="h-3.5 w-3.5" />删除
                   </button>
                 </div>
 
                 <div className="space-y-5 p-4 sm:p-5">
-                <div className="grid gap-3 rounded-lg bg-slate-50/70 p-3 ring-1 ring-slate-200 md:grid-cols-2">
+                <div className="grid gap-3 rounded-lg bg-[var(--color-muted)]/70 p-3 ring-1 ring-[var(--border)] md:grid-cols-2">
                   <div>
-                    <label className="mb-1 block text-sm font-medium text-slate-800">项目 <span className="text-red-500">*</span></label>
+                    <label className="mb-1 block text-sm font-medium text-[var(--foreground)]">项目 <span className="text-red-500">*</span></label>
                     <select
                       value={draft.project_id}
                       onChange={e => updateDraftProject(draft.id, e.target.value)}
-                      className="h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
+                      className="h-11 w-full rounded-lg border border-[var(--border)] bg-white px-3 text-sm text-[var(--foreground)] outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
                     >
                       <option value="">请选择项目</option>
                       {projects.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
                     </select>
                   </div>
                   <div>
-                    <label className="mb-1 block text-sm font-medium text-slate-800">施工部位</label>
+                    <label className="mb-1 block text-sm font-medium text-[var(--foreground)]">施工部位</label>
                     <input
                       value={draft.location}
                       onChange={e => updateDraft(draft.id, { location: e.target.value })}
                       placeholder="例如：3#楼标准层、地下室底板"
-                      className="h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
+                      className="h-11 w-full rounded-lg border border-[var(--border)] bg-white px-3 text-sm text-[var(--foreground)] outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
                     />
                   </div>
                 </div>
 
-                <div className="rounded-lg bg-white p-3 ring-1 ring-slate-200">
-                  <label className="mb-2 block text-sm font-medium text-slate-800">施工内容 <span className="text-red-500">*</span></label>
+                <div className="rounded-lg bg-white p-3 ring-1 ring-[var(--border)]">
+                  <label className="mb-2 block text-sm font-medium text-[var(--foreground)]">施工内容 <span className="text-red-500">*</span></label>
                   <textarea
                     value={draft.content}
                     onChange={e => updateDraft(draft.id, { content: e.target.value })}
                     placeholder="记录今天实际完成的施工内容，例如：1#楼3层模板安装、钢筋绑扎、材料进场、现场协调事项。"
                     rows={4}
-                    className="min-h-[132px] w-full rounded-lg border border-slate-200 bg-slate-50/60 p-3 text-sm leading-6 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:bg-white focus:ring-2 focus:ring-blue-100"
+                    className="min-h-[132px] w-full rounded-lg border border-[var(--border)] bg-[var(--color-muted)]/60 p-3 text-sm leading-6 text-[var(--foreground)] outline-none transition placeholder:text-[var(--color-text-3)] focus:border-blue-400 focus:bg-white focus:ring-2 focus:ring-blue-100"
                   />
                   {draftSubmitSummaries[index]?.warnings.some(message => message.includes('出勤')) && (
                     <div className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-700">
@@ -969,28 +969,28 @@ function NewConstructionLogPageContent() {
                   )}
                 </div>
 
-                <div className="rounded-lg bg-white p-3 ring-1 ring-slate-200">
+                <div className="rounded-lg bg-white p-3 ring-1 ring-[var(--border)]">
                   <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                    <label className="flex items-center gap-2 text-sm font-medium text-slate-800">
+                    <label className="flex items-center gap-2 text-sm font-medium text-[var(--foreground)]">
                       <ClipboardList className="h-4 w-4 text-blue-600" />
                       进度确认
                     </label>
-                    <span className="text-xs text-slate-500">
+                    <span className="text-xs text-[var(--color-text-3)]">
                       已确认 {draft.progress_entries.filter(entry => entry.selected).length} / {progressTasks.length}
                     </span>
                   </div>
 
                   {!draft.project_id ? (
-                    <div className="rounded-lg bg-slate-50 px-3 py-4 text-center text-sm text-slate-500">选择项目后自动带出当天计划任务</div>
+                    <div className="rounded-lg bg-[var(--color-muted)] px-3 py-4 text-center text-sm text-[var(--color-text-3)]">选择项目后自动带出当天计划任务</div>
                   ) : loadingProgressTasks ? (
-                    <div className="flex items-center justify-center gap-2 rounded-lg bg-slate-50 py-6 text-sm text-slate-500">
+                    <div className="flex items-center justify-center gap-2 rounded-lg bg-[var(--color-muted)] py-6 text-sm text-[var(--color-text-3)]">
                       <Loader2 className="h-4 w-4 animate-spin" />
                       正在匹配进度计划...
                     </div>
                   ) : progressTasksError ? (
                     <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-700">{progressTasksError}</div>
                   ) : progressTasks.length === 0 ? (
-                    <div className="rounded-lg bg-slate-50 px-3 py-4 text-center text-sm text-slate-500">当天暂无匹配的计划任务，可先正常提交施工日志</div>
+                    <div className="rounded-lg bg-[var(--color-muted)] px-3 py-4 text-center text-sm text-[var(--color-text-3)]">当天暂无匹配的计划任务，可先正常提交施工日志</div>
                   ) : (
                     <div className="space-y-2">
                       {progressTasks.map((task) => {
@@ -1000,7 +1000,7 @@ function NewConstructionLogPageContent() {
                           <div
                             key={task.id}
                             className={`rounded-lg border p-3 transition ${
-                              selected ? 'border-blue-300 bg-blue-50/60' : 'border-slate-200 bg-slate-50/70'
+                              selected ? 'border-blue-300 bg-blue-50/60' : 'border-[var(--border)] bg-[var(--color-muted)]/70'
                             }`}
                           >
                             <button
@@ -1009,20 +1009,20 @@ function NewConstructionLogPageContent() {
                               className="flex w-full items-start gap-3 text-left"
                             >
                               <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border text-xs ${
-                                selected ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-300 bg-white'
+                                selected ? 'border-blue-600 bg-blue-600 text-white' : 'border-[var(--border)] bg-white'
                               }`}>
                                 {selected ? '✓' : ''}
                               </span>
                               <span className="min-w-0 flex-1">
-                                <span className="block text-sm font-semibold text-slate-900">{getProgressTaskLabel(task)}</span>
-                                <span className="mt-1 block text-xs text-slate-500">
+                                <span className="block text-sm font-semibold text-[var(--foreground)]">{getProgressTaskLabel(task)}</span>
+                                <span className="mt-1 block text-xs text-[var(--color-text-3)]">
                                   {task.wbs || '未编 WBS'} · 计划 {task.plan_start_date} 至 {task.plan_end_date}
                                 </span>
-                                <span className="mt-1 block text-xs text-slate-500">
+                                <span className="mt-1 block text-xs text-[var(--color-text-3)]">
                                   匹配工程量：{task.matched_quantity || 0} {task.unit || ''} {task.quantity_item ? `· ${task.quantity_item}` : ''}
                                 </span>
                               </span>
-                              <span className="shrink-0 rounded-full bg-white px-2 py-1 text-xs font-medium text-slate-600">
+                              <span className="shrink-0 rounded-full bg-white px-2 py-1 text-xs font-medium text-[var(--color-text-2)]">
                                 当前 {task.actual_progress || 0}%
                               </span>
                             </button>
@@ -1030,7 +1030,7 @@ function NewConstructionLogPageContent() {
                             {selected && entry ? (
                               <div className="mt-3 grid gap-2 md:grid-cols-[150px_170px_1fr]">
                                 <label className="block">
-                                  <span className="mb-1 block text-xs font-medium text-slate-600">实际进度 %</span>
+                                  <span className="mb-1 block text-xs font-medium text-[var(--color-text-2)]">实际进度 %</span>
                                   <input
                                     type="number"
                                     min="0"
@@ -1038,11 +1038,11 @@ function NewConstructionLogPageContent() {
                                     step="0.01"
                                     value={entry.actual_progress}
                                     onChange={event => updateProgressEntry(draft.id, task.id, { actual_progress: event.target.value })}
-                                    className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
+                                    className="h-10 w-full rounded-lg border border-[var(--border)] bg-white px-3 text-sm text-[var(--foreground)] outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
                                   />
                                 </label>
                                 <label className="block">
-                                  <span className="mb-1 block text-xs font-medium text-slate-600">本次完成量</span>
+                                  <span className="mb-1 block text-xs font-medium text-[var(--color-text-2)]">本次完成量</span>
                                   <input
                                     type="number"
                                     min="0"
@@ -1050,16 +1050,16 @@ function NewConstructionLogPageContent() {
                                     value={entry.completed_quantity}
                                     onChange={event => updateProgressEntry(draft.id, task.id, { completed_quantity: event.target.value })}
                                     placeholder={task.unit || '数量'}
-                                    className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
+                                    className="h-10 w-full rounded-lg border border-[var(--border)] bg-white px-3 text-sm text-[var(--foreground)] outline-none transition placeholder:text-[var(--color-text-3)] focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
                                   />
                                 </label>
                                 <label className="block">
-                                  <span className="mb-1 block text-xs font-medium text-slate-600">进度备注</span>
+                                  <span className="mb-1 block text-xs font-medium text-[var(--color-text-2)]">进度备注</span>
                                   <input
                                     value={entry.remark}
                                     onChange={event => updateProgressEntry(draft.id, task.id, { remark: event.target.value })}
                                     placeholder="如少报原因、现场完成范围、待确认事项"
-                                    className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
+                                    className="h-10 w-full rounded-lg border border-[var(--border)] bg-white px-3 text-sm text-[var(--foreground)] outline-none transition placeholder:text-[var(--color-text-3)] focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
                                   />
                                 </label>
                               </div>
@@ -1072,8 +1072,8 @@ function NewConstructionLogPageContent() {
                 </div>
 
                 {/* Tomorrow Plan Section */}
-                <div className="rounded-lg bg-white p-3 ring-1 ring-slate-200">
-                  <label className="mb-2 flex items-center gap-2 text-sm font-medium text-slate-800">
+                <div className="rounded-lg bg-white p-3 ring-1 ring-[var(--border)]">
+                  <label className="mb-2 flex items-center gap-2 text-sm font-medium text-[var(--foreground)]">
                     <CalendarClock className="h-4 w-4 text-blue-600" />
                     明日计划
                   </label>
@@ -1082,15 +1082,15 @@ function NewConstructionLogPageContent() {
                     onChange={e => updateDraft(draft.id, { tomorrow_plan: e.target.value })}
                     placeholder="请输入明日施工计划，如：明日计划进行2层梁板钢筋绑扎..."
                     rows={2}
-                    className="w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm leading-6 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:bg-white focus:ring-2 focus:ring-blue-100"
+                    className="w-full rounded-lg border border-[var(--border)] bg-[var(--color-muted)]/70 px-3 py-2 text-sm leading-6 text-[var(--foreground)] outline-none transition placeholder:text-[var(--color-text-3)] focus:border-blue-400 focus:bg-white focus:ring-2 focus:ring-blue-100"
                   />
                 </div>
 
-                <div className="rounded-lg bg-white p-3 ring-1 ring-slate-200">
+                <div className="rounded-lg bg-white p-3 ring-1 ring-[var(--border)]">
                   <div className="mb-2 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
                     <div>
-                      <label className="block text-sm font-medium text-slate-800">出勤人员</label>
-                      <p className="mt-0.5 text-xs text-slate-500">
+                      <label className="block text-sm font-medium text-[var(--foreground)]">出勤人员</label>
+                      <p className="mt-0.5 text-xs text-[var(--color-text-3)]">
                         已选 {draft.attendance_worker_ids.length} 人，出勤人数将自动按勾选人数统计
                       </p>
                     </div>
@@ -1106,13 +1106,13 @@ function NewConstructionLogPageContent() {
                     )}
                   </div>
 
-                  <div className="rounded-xl bg-slate-50/80 p-3 ring-1 ring-slate-200">
+                  <div className="rounded-xl bg-[var(--color-muted)]/80 p-3 ring-1 ring-[var(--border)]">
                     <div className="grid gap-2 md:grid-cols-[180px_1fr]">
                       <select
                         value={draft.worker_work_type}
                         onChange={e => updateDraft(draft.id, { worker_work_type: e.target.value })}
                         disabled={loadingWorkers || options.workers.length === 0}
-                        className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100 disabled:bg-slate-100 disabled:text-slate-300"
+                        className="h-10 w-full rounded-lg border border-[var(--border)] bg-white px-3 text-sm outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100 disabled:bg-[var(--color-muted)] disabled:text-[var(--color-text-3)]"
                       >
                         <option value="">全部工种</option>
                         {workTypeOptions.map((workType) => (
@@ -1120,18 +1120,18 @@ function NewConstructionLogPageContent() {
                         ))}
                       </select>
                       <div className="relative">
-                        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-text-3)]" />
                         <input
                           value={draft.worker_search}
                           onChange={e => updateDraft(draft.id, { worker_search: e.target.value })}
                           placeholder="搜索姓名、工种、班组"
-                          className="h-10 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-sm outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
+                          className="h-10 w-full rounded-lg border border-[var(--border)] bg-white pl-9 pr-3 text-sm outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
                         />
                       </div>
                     </div>
 
                     {loadingWorkers ? (
-                      <div className="mt-3 flex items-center justify-center gap-2 rounded-lg bg-white py-8 text-sm text-slate-500">
+                      <div className="mt-3 flex items-center justify-center gap-2 rounded-lg bg-white py-8 text-sm text-[var(--color-text-3)]">
                         <Loader2 className="h-4 w-4 animate-spin" />
                         正在加载项目花名册...
                       </div>
@@ -1140,19 +1140,19 @@ function NewConstructionLogPageContent() {
                         出勤人员加载失败：{attendanceError}
                       </div>
                     ) : options.workers.length === 0 ? (
-                      <div className="mt-3 rounded-lg bg-white py-8 text-center text-sm text-slate-500">
+                      <div className="mt-3 rounded-lg bg-white py-8 text-center text-sm text-[var(--color-text-3)]">
                         当前项目暂无在场工人，请先在花名册维护工人档案
                       </div>
                     ) : (
                       <div className="mt-3 space-y-3">
                         <div>
-                          <div className="mb-2 flex items-center gap-2 text-xs font-medium text-slate-600">
+                          <div className="mb-2 flex items-center gap-2 text-xs font-medium text-[var(--color-text-2)]">
                             <UsersRound className="h-3.5 w-3.5 text-blue-600" />
                             {options.has_scope ? '我的负责人员' : '项目在场人员'}
                           </div>
                           <div className="grid max-h-72 gap-2 overflow-y-auto pr-1 md:max-h-56 md:grid-cols-2">
                             {visibleWorkers.length === 0 ? (
-                              <div className="rounded-lg bg-white p-3 text-sm text-slate-500 md:col-span-2">没有匹配的人员</div>
+                              <div className="rounded-lg bg-white p-3 text-sm text-[var(--color-text-3)] md:col-span-2">没有匹配的人员</div>
                             ) : visibleWorkers.map(worker => (
                               <button
                                 type="button"
@@ -1161,17 +1161,17 @@ function NewConstructionLogPageContent() {
                                   className={`flex min-h-[68px] items-start gap-3 rounded-lg border bg-white p-3 text-left transition ${
                                   selectedSet.has(worker.id)
                                     ? 'border-blue-300 bg-blue-50/60 ring-2 ring-blue-100'
-                                    : 'border-slate-200 hover:border-blue-200'
+                                    : 'border-[var(--border)] hover:border-blue-200'
                                 }`}
                               >
                                 <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border text-xs ${
-                                  selectedSet.has(worker.id) ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-300 bg-white'
+                                  selectedSet.has(worker.id) ? 'border-blue-600 bg-blue-600 text-white' : 'border-[var(--border)] bg-white'
                                 }`}>
                                   {selectedSet.has(worker.id) ? '✓' : ''}
                                 </span>
                                 <span className="min-w-0">
-                                  <span className="block truncate text-sm font-medium text-slate-900">{worker.name}</span>
-                                  <span className="mt-1 block truncate text-xs text-slate-500">
+                                  <span className="block truncate text-sm font-medium text-[var(--foreground)]">{worker.name}</span>
+                                  <span className="mt-1 block truncate text-xs text-[var(--color-text-3)]">
                                     {[worker.work_type, worker.team_name].filter(Boolean).join(' · ') || '未填写工种/班组'}
                                   </span>
                                 </span>
@@ -1182,10 +1182,10 @@ function NewConstructionLogPageContent() {
 
                         {options.has_scope && (
                           <div>
-                            <div className="mb-2 text-xs font-medium text-slate-600">项目花名册临时补选</div>
+                            <div className="mb-2 text-xs font-medium text-[var(--color-text-2)]">项目花名册临时补选</div>
                             <div className="grid max-h-64 gap-2 overflow-y-auto pr-1 md:max-h-44 md:grid-cols-2">
                               {otherWorkers.length === 0 ? (
-                                <div className="rounded-lg bg-white p-3 text-sm text-slate-500 md:col-span-2">没有更多可补选人员</div>
+                                <div className="rounded-lg bg-white p-3 text-sm text-[var(--color-text-3)] md:col-span-2">没有更多可补选人员</div>
                               ) : otherWorkers.map(worker => (
                                 <button
                                   type="button"
@@ -1194,17 +1194,17 @@ function NewConstructionLogPageContent() {
                                   className={`flex min-h-[68px] items-start gap-3 rounded-lg border bg-white p-3 text-left transition ${
                                     selectedSet.has(worker.id)
                                       ? 'border-blue-300 bg-blue-50/60 ring-2 ring-blue-100'
-                                      : 'border-slate-200 hover:border-blue-200'
+                                      : 'border-[var(--border)] hover:border-blue-200'
                                   }`}
                                 >
                                   <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border text-xs ${
-                                    selectedSet.has(worker.id) ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-300 bg-white'
+                                    selectedSet.has(worker.id) ? 'border-blue-600 bg-blue-600 text-white' : 'border-[var(--border)] bg-white'
                                   }`}>
                                     {selectedSet.has(worker.id) ? '✓' : ''}
                                   </span>
                                   <span className="min-w-0">
-                                    <span className="block truncate text-sm font-medium text-slate-900">{worker.name}</span>
-                                    <span className="mt-1 block truncate text-xs text-slate-500">
+                                    <span className="block truncate text-sm font-medium text-[var(--foreground)]">{worker.name}</span>
+                                    <span className="mt-1 block truncate text-xs text-[var(--color-text-3)]">
                                       {[worker.work_type, worker.team_name].filter(Boolean).join(' · ') || '未填写工种/班组'}
                                     </span>
                                   </span>
@@ -1215,17 +1215,17 @@ function NewConstructionLogPageContent() {
                         )}
 
                         {selectedWorkers.length > 0 && (
-                          <div className="rounded-lg bg-white p-3 ring-1 ring-slate-200">
+                          <div className="rounded-lg bg-white p-3 ring-1 ring-[var(--border)]">
                             <div className="mb-2 flex items-center justify-between gap-2">
-                              <p className="text-xs font-medium text-slate-900">已选人员工时</p>
-                              <span className="text-xs text-slate-500">可录入小数，单人每日不超过24小时</span>
+                              <p className="text-xs font-medium text-[var(--foreground)]">已选人员工时</p>
+                              <span className="text-xs text-[var(--color-text-3)]">可录入小数，单人每日不超过24小时</span>
                             </div>
                             <div className="grid gap-2 md:grid-cols-2">
                               {selectedWorkers.map(worker => (
-                                <label key={worker.id} className="flex items-center gap-2 rounded-lg bg-slate-50 px-3 py-2">
+                                <label key={worker.id} className="flex items-center gap-2 rounded-lg bg-[var(--color-muted)] px-3 py-2">
                                   <span className="min-w-0 flex-1">
-                                    <span className="block truncate text-sm font-medium text-slate-900">{worker.name}</span>
-                                    <span className="block truncate text-xs text-slate-500">
+                                    <span className="block truncate text-sm font-medium text-[var(--foreground)]">{worker.name}</span>
+                                    <span className="block truncate text-xs text-[var(--color-text-3)]">
                                       {[worker.work_type, worker.team_name].filter(Boolean).join(' · ') || '未填写工种/班组'}
                                     </span>
                                   </span>
@@ -1236,9 +1236,9 @@ function NewConstructionLogPageContent() {
                                     step="0.5"
                                     value={getWorkerHours(draft, worker.id)}
                                     onChange={event => updateAttendanceHours(draft.id, worker.id, event.target.value)}
-                                    className="h-9 w-20 rounded-lg border border-slate-200 bg-white px-2 text-right text-sm text-slate-900 outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
+                                    className="h-9 w-20 rounded-lg border border-[var(--border)] bg-white px-2 text-right text-sm text-[var(--foreground)] outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
                                   />
-                                  <span className="text-xs text-slate-600">小时</span>
+                                  <span className="text-xs text-[var(--color-text-2)]">小时</span>
                                 </label>
                               ))}
                             </div>
@@ -1255,21 +1255,21 @@ function NewConstructionLogPageContent() {
                   </div>
                 </div>
 
-                <div className="rounded-lg bg-white p-3 ring-1 ring-slate-200">
-                  <label className="mb-1 block text-sm font-medium text-slate-800">异常/问题</label>
+                <div className="rounded-lg bg-white p-3 ring-1 ring-[var(--border)]">
+                  <label className="mb-1 block text-sm font-medium text-[var(--foreground)]">异常/问题</label>
                   <input
                     value={draft.issues}
                     onChange={e => updateDraft(draft.id, { issues: e.target.value })}
                     placeholder="有无异常情况？"
-                    className="h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
+                    className="h-11 w-full rounded-lg border border-[var(--border)] bg-white px-3 text-sm text-[var(--foreground)] outline-none transition placeholder:text-[var(--color-text-3)] focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
                   />
                 </div>
 
-                <div className="rounded-lg bg-white p-3 ring-1 ring-slate-200">
+                <div className="rounded-lg bg-white p-3 ring-1 ring-[var(--border)]">
                   <div className="mb-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                      <label className="block text-sm font-medium text-slate-800">现场照片附件</label>
-                      <p className="mt-0.5 text-xs text-slate-500">可上传多张施工照片，提交后可在日志详情中查看</p>
+                      <label className="block text-sm font-medium text-[var(--foreground)]">现场照片附件</label>
+                      <p className="mt-0.5 text-xs text-[var(--color-text-3)]">可上传多张施工照片，提交后可在日志详情中查看</p>
                     </div>
                     <div className="grid grid-cols-2 gap-2 sm:flex sm:w-auto">
                       <label className="inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-lg border border-blue-200 bg-white px-3 text-xs font-medium text-blue-700 hover:bg-blue-50">
@@ -1301,20 +1301,20 @@ function NewConstructionLogPageContent() {
                   </div>
 
                   {draft.attachments.length > 0 ? (
-                    <div className="grid gap-2 rounded-xl border border-slate-200 bg-slate-50/70 p-3 sm:grid-cols-2 md:grid-cols-3">
+                    <div className="grid gap-2 rounded-xl border border-[var(--border)] bg-[var(--color-muted)]/70 p-3 sm:grid-cols-2 md:grid-cols-3">
                       {draft.attachments.map((attachment, attachmentIndex) => (
-                        <div key={attachment.storageKey} className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+                        <div key={attachment.storageKey} className="overflow-hidden rounded-lg border border-[var(--border)] bg-white">
                           {attachment.url ? (
                             <img
                               src={attachment.url}
                               alt={`施工照片${attachmentIndex + 1}`}
-                              className="h-28 w-full bg-slate-100 object-cover"
+                              className="h-28 w-full bg-[var(--color-muted)] object-cover"
                             />
                           ) : (
-                            <div className="flex h-28 items-center justify-center bg-slate-100 text-xs text-slate-500">照片已上传</div>
+                            <div className="flex h-28 items-center justify-center bg-[var(--color-muted)] text-xs text-[var(--color-text-3)]">照片已上传</div>
                           )}
                           <div className="flex items-center justify-between gap-2 px-2 py-2">
-                            <span className="min-w-0 truncate text-xs text-slate-600">{attachment.name || `照片${attachmentIndex + 1}`}</span>
+                            <span className="min-w-0 truncate text-xs text-[var(--color-text-2)]">{attachment.name || `照片${attachmentIndex + 1}`}</span>
                             <button
                               type="button"
                               onClick={() => removeAttachment(draft.id, attachment.storageKey)}
@@ -1328,7 +1328,7 @@ function NewConstructionLogPageContent() {
                       ))}
                     </div>
                   ) : (
-                    <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50/80 px-4 py-6 text-center text-sm text-slate-500">
+                    <div className="rounded-xl border border-dashed border-[var(--border)] bg-[var(--color-muted)]/80 px-4 py-6 text-center text-sm text-[var(--color-text-3)]">
                       暂未上传现场照片
                     </div>
                   )}
@@ -1348,7 +1348,7 @@ function NewConstructionLogPageContent() {
             </div>
           )}
 
-          <div className="construction-log-submit-bar flex flex-col items-stretch justify-between gap-3 rounded-xl bg-white/95 p-3 shadow-sm ring-1 ring-slate-200/90 backdrop-blur sm:sticky sm:bottom-3 sm:z-20 sm:flex-row sm:items-center sm:p-4">
+          <div className="construction-log-submit-bar flex flex-col items-stretch justify-between gap-3 rounded-xl bg-white/95 p-3 shadow-sm ring-1 ring-[var(--border)]/90 backdrop-blur sm:sticky sm:bottom-3 sm:z-20 sm:flex-row sm:items-center sm:p-4">
             <button
               type="button"
               onClick={addDraft}
@@ -1357,8 +1357,8 @@ function NewConstructionLogPageContent() {
               <Plus className="h-4 w-4" />添加项目明细
             </button>
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-              <div className="text-xs text-slate-500 sm:text-right">
-                <span className="font-medium text-slate-700">
+              <div className="text-xs text-[var(--color-text-3)] sm:text-right">
+                <span className="font-medium text-[var(--color-text-2)]">
                   {readyDraftCount > 0 ? `已准备 ${readyDraftCount} 个项目明细` : '请先填写项目和施工内容'}
                 </span>
                 <span className="mt-0.5 block">出勤 {attendanceTotal} 人，照片 {attachmentTotal} 张</span>
@@ -1366,7 +1366,7 @@ function NewConstructionLogPageContent() {
               <button
                 type="submit"
                 disabled={submitDisabled}
-                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300 sm:w-auto sm:min-w-[160px]"
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-[var(--border)] sm:w-auto sm:min-w-[160px]"
               >
                 {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                 {submitLabel}

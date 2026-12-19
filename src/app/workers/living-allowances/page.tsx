@@ -190,10 +190,10 @@ function statusBadge(status?: string) {
     return <Badge className="border-sky-200 bg-sky-50 text-sky-700">待核对</Badge>;
   }
   if (status === 'pending') {
-    return <Badge className="border-slate-200 bg-slate-50 text-slate-600">待拆分</Badge>;
+    return <Badge className="border-[var(--border)] bg-[var(--color-muted)] text-[var(--color-text-2)]">待拆分</Badge>;
   }
   if (status === 'unmatched') {
-    return <Badge className="border-slate-200 bg-slate-50 text-slate-600">待核对</Badge>;
+    return <Badge className="border-[var(--border)] bg-[var(--color-muted)] text-[var(--color-text-2)]">待核对</Badge>;
   }
   return <Badge className="border-orange-200 bg-orange-50 text-orange-700">待扣工资</Badge>;
 }
@@ -352,7 +352,7 @@ export default function LivingAllowancesPage() {
   }, [keyword, records]);
 
   const stats = [
-    { label: '本期生活费', value: `¥${money(summary.totalAmount)}`, tone: 'text-slate-900' },
+    { label: '本期生活费', value: `¥${money(summary.totalAmount)}`, tone: 'text-[var(--foreground)]' },
     { label: '待扣工资', value: `¥${money(summary.pendingAmount)}`, tone: 'text-orange-600' },
     { label: '已进工资表', value: `¥${money(summary.deductedAmount)}`, tone: 'text-emerald-600' },
     {
@@ -773,15 +773,15 @@ export default function LivingAllowancesPage() {
   };
 
   return (
-    <div className="min-h-full bg-slate-50 px-3 py-4 sm:px-5 lg:px-6">
+    <div className="min-h-full bg-[var(--color-muted)] px-3 py-4 sm:px-5 lg:px-6">
       <div className="mx-auto flex max-w-[1600px] flex-col gap-4">
-        <div className="flex flex-col gap-3 rounded-lg border border-slate-200 bg-white px-4 py-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 rounded-lg border border-[var(--border)] bg-white px-4 py-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-2">
               <ReceiptText className="h-5 w-5 text-blue-600" />
-              <h1 className="text-lg font-semibold text-slate-950">生活费发放台账</h1>
+              <h1 className="text-lg font-semibold text-[var(--foreground)]">生活费发放台账</h1>
             </div>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-[var(--color-text-3)]">
               先登记生活费，工资表导入时自动处理预支款；回单原图仅用于查询核对，不会再次扣款。
             </p>
           </div>
@@ -805,7 +805,7 @@ export default function LivingAllowancesPage() {
           {stats.map(item => (
             <Card key={item.label} className="gap-2 rounded-lg py-4 shadow-sm">
               <CardContent className="px-4">
-                <p className="text-xs text-slate-500">{item.label}</p>
+                <p className="text-xs text-[var(--color-text-3)]">{item.label}</p>
                 <p className={cn('mt-2 text-2xl font-semibold', item.tone)}>{item.value}</p>
               </CardContent>
             </Card>
@@ -879,14 +879,14 @@ export default function LivingAllowancesPage() {
                     </TableHeader>
                     <TableBody>
                       {loading ? (
-                        <TableRow><TableCell colSpan={8} className="h-28 text-center text-slate-500">加载中...</TableCell></TableRow>
+                        <TableRow><TableCell colSpan={8} className="h-28 text-center text-[var(--color-text-3)]">加载中...</TableCell></TableRow>
                       ) : filteredRecords.length === 0 ? (
-                        <TableRow><TableCell colSpan={8} className="h-28 text-center text-slate-500">暂无生活费记录</TableCell></TableRow>
+                        <TableRow><TableCell colSpan={8} className="h-28 text-center text-[var(--color-text-3)]">暂无生活费记录</TableCell></TableRow>
                       ) : filteredRecords.map(record => (
                         <TableRow key={record.id}>
                           <TableCell>
-                            <div className="font-medium text-slate-900">{record.worker_name}</div>
-                            <div className="text-xs text-slate-500">{record.worker_work_type || '-'}</div>
+                            <div className="font-medium text-[var(--foreground)]">{record.worker_name}</div>
+                            <div className="text-xs text-[var(--color-text-3)]">{record.worker_work_type || '-'}</div>
                           </TableCell>
                           <TableCell>{record.project_name || '-'}</TableCell>
                           <TableCell>{record.allowance_date}</TableCell>
@@ -898,7 +898,7 @@ export default function LivingAllowancesPage() {
                             ) : '手工录入'}
                           </TableCell>
                           <TableCell>{statusBadge(record.status)}</TableCell>
-                          <TableCell className="max-w-[240px] truncate text-slate-500">{record.remark || record.transaction_no || '-'}</TableCell>
+                          <TableCell className="max-w-[240px] truncate text-[var(--color-text-3)]">{record.remark || record.transaction_no || '-'}</TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
@@ -907,22 +907,22 @@ export default function LivingAllowancesPage() {
 
                 <div className="grid gap-3 p-3 lg:hidden">
                   {filteredRecords.map(record => (
-                    <div key={record.id} className="rounded-lg border border-slate-200 bg-white p-3">
+                    <div key={record.id} className="rounded-lg border border-[var(--border)] bg-white p-3">
                       <div className="flex items-start justify-between gap-3">
                         <div>
-                          <p className="font-semibold text-slate-900">{record.worker_name}</p>
-                          <p className="text-xs text-slate-500">{record.project_name || '-'} · {record.year_month}</p>
+                          <p className="font-semibold text-[var(--foreground)]">{record.worker_name}</p>
+                          <p className="text-xs text-[var(--color-text-3)]">{record.project_name || '-'} · {record.year_month}</p>
                         </div>
                         {statusBadge(record.status)}
                       </div>
                       <div className="mt-3 flex items-end justify-between">
-                        <div className="text-xs text-slate-500">发放日期 {record.allowance_date}</div>
+                        <div className="text-xs text-[var(--color-text-3)]">发放日期 {record.allowance_date}</div>
                         <div className="text-lg font-semibold text-orange-600">¥{money(record.amount)}</div>
                       </div>
                     </div>
                   ))}
                   {!loading && filteredRecords.length === 0 && (
-                    <div className="rounded-lg border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">暂无生活费记录</div>
+                    <div className="rounded-lg border border-dashed border-[var(--border)] bg-white p-8 text-center text-sm text-[var(--color-text-3)]">暂无生活费记录</div>
                   )}
                 </div>
               </CardContent>
@@ -951,13 +951,13 @@ export default function LivingAllowancesPage() {
                       </TableHeader>
                       <TableBody>
                         {receipts.length === 0 ? (
-                          <TableRow><TableCell colSpan={6} className="h-28 text-center text-slate-500">暂无回单</TableCell></TableRow>
+                          <TableRow><TableCell colSpan={6} className="h-28 text-center text-[var(--color-text-3)]">暂无回单</TableCell></TableRow>
                         ) : receipts.map(receipt => (
                           <TableRow key={receipt.id}>
                             <TableCell>{receipt.receipt_date}</TableCell>
                             <TableCell>{receipt.project_name || '-'}</TableCell>
                             <TableCell>
-                              <div className="max-w-[260px] truncate font-medium text-slate-900">{receipt.file_name || '回单文件'}</div>
+                              <div className="max-w-[260px] truncate font-medium text-[var(--foreground)]">{receipt.file_name || '回单文件'}</div>
                               {receipt.url && (
                                 <a className="inline-flex items-center gap-1 text-xs text-blue-600 hover:underline" href={receipt.url} target="_blank" rel="noreferrer">
                                   查看原图 <ExternalLink className="h-3 w-3" />
@@ -968,11 +968,11 @@ export default function LivingAllowancesPage() {
                             <TableCell>
                               <div className="flex flex-col items-start gap-1">
                                 {statusBadge(receipt.split_status)}
-                                <span className="text-xs text-slate-500">
+                                <span className="text-xs text-[var(--color-text-3)]">
                                   已核对 {receipt.reconciled_count ?? receipt.matched_count ?? 0}/{receipt.item_count || 0}
                                 </span>
                                 {(receipt.item_count || 0) > 0 && (
-                                  <span className="text-xs text-slate-500">
+                                  <span className="text-xs text-[var(--color-text-3)]">
                                     一致 {receipt.amount_matched_count || 0} · 差异 {receipt.amount_mismatch_count || 0}
                                     {(receipt.salary_not_found_count || 0) > 0 ? ` · 无工资 ${receipt.salary_not_found_count}` : ''}
                                     {(receipt.salary_duplicate_count || 0) > 0 ? ` · 工资重复 ${receipt.salary_duplicate_count}` : ''}
@@ -1141,8 +1141,8 @@ export default function LivingAllowancesPage() {
           </DialogHeader>
 
           {selectedReceipt?.url && (
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm">
-              <span className="inline-flex items-center gap-2 text-slate-600">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--color-muted)] px-3 py-2 text-sm">
+              <span className="inline-flex items-center gap-2 text-[var(--color-text-2)]">
                 <FileImage className="h-4 w-4 text-blue-600" />
                 可使用智能拆分自动识别回单明细，也可手工录入
               </span>
@@ -1190,10 +1190,10 @@ export default function LivingAllowancesPage() {
                     回单笔数 {autoSplitInfo.declaredCount}，识别 {splitRows.length} 笔（差 {autoSplitInfo.itemCountDiff > 0 ? '+' : ''}{autoSplitInfo.itemCountDiff}）
                   </span>
                 )}
-                <span className="text-slate-600">
+                <span className="text-[var(--color-text-2)]">
                   自动匹配 {autoSplitInfo.autoMatched} 人，{autoSplitInfo.unmatched} 人待人工选择
                 </span>
-                <span className="text-xs text-slate-500">
+                <span className="text-xs text-[var(--color-text-3)]">
                   {autoSplitInfo.source === 'ai' ? 'AI 识别' : '规则识别'}
                   {autoSplitInfo.purpose ? ` · 用途：${autoSplitInfo.purpose}` : ''}
                 </span>
@@ -1211,7 +1211,7 @@ export default function LivingAllowancesPage() {
             </div>
           )}
 
-          <div className="max-h-[58vh] overflow-auto rounded-lg border border-slate-200">
+          <div className="max-h-[58vh] overflow-auto rounded-lg border border-[var(--border)]">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -1259,22 +1259,22 @@ export default function LivingAllowancesPage() {
                       <Input type="number" step="0.01" value={row.amount} onChange={(event) => updateSplitRow(index, { amount: event.target.value })} disabled={isProtectedSplitRow(row)} />
                     </TableCell>
                     <TableCell>
-                      <div className="space-y-1 text-xs leading-5 text-slate-600">
+                      <div className="space-y-1 text-xs leading-5 text-[var(--color-text-2)]">
                         <div>
                           工资预支款：
-                          <span className="font-medium text-slate-900">
+                          <span className="font-medium text-[var(--foreground)]">
                             {row.salary_found ? `¥${money(row.salary_advance_pay)}` : '未找到'}
                           </span>
                         </div>
                         <div>
                           本笔生活费：
-                          <span className="font-medium text-slate-900">
+                          <span className="font-medium text-[var(--foreground)]">
                             {row.allowance_record_found ? `¥${money(row.allowance_record_amount)}` : '未找到'}
                           </span>
                         </div>
                         <div>
                           本月累计生活费：
-                          <span className="font-medium text-slate-900">
+                          <span className="font-medium text-[var(--foreground)]">
                             {row.allowance_record_count ? `¥${money(row.allowance_month_total)}` : '未找到'}
                           </span>
                         </div>
@@ -1330,7 +1330,7 @@ export default function LivingAllowancesPage() {
                       <div className="space-y-1">
                         {statusBadge(row.match_status)}
                         {matchStatusHint(row.match_status) && (
-                          <div className="max-w-[180px] text-xs leading-4 text-slate-500">
+                          <div className="max-w-[180px] text-xs leading-4 text-[var(--color-text-3)]">
                             {matchStatusHint(row.match_status)}
                           </div>
                         )}

@@ -1634,7 +1634,7 @@ function MiscMaterialsContent() {
                   </thead>
                   <tbody>
                     {materials.map((material) => (
-                      <tr key={material.id} className="border-b hover:bg-gray-50" style={{ borderColor: 'var(--border)' }}>
+                      <tr key={material.id} className="border-b hover:bg-[var(--color-muted)]" style={{ borderColor: 'var(--border)' }}>
                         <td className="py-3 px-4">
                           <span className="text-sm" style={{ color: 'var(--foreground)' }}>
                             {material.projects?.name || '-'}

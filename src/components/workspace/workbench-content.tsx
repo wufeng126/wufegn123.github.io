@@ -218,7 +218,7 @@ const todoVisuals: Record<TodoKey, { icon: BrandIconName; tone: Tone; valueTone:
   monthlyReportsPending: { icon: 'doc', tone: 'emerald', valueTone: 'text-emerald-700' },
   visasPending: { icon: 'doc', tone: 'amber', valueTone: 'text-amber-700' },
   knowledgePending: { icon: 'book', tone: 'violet', valueTone: 'text-violet-700' },
-  businessNotificationsPending: { icon: 'wrench', tone: 'slate', valueTone: 'text-slate-700' },
+  businessNotificationsPending: { icon: 'wrench', tone: 'slate', valueTone: 'text-[var(--color-text-2)]' },
 };
 
 function toneClass(tone: Tone) {
@@ -228,7 +228,7 @@ function toneClass(tone: Tone) {
     amber: 'bg-amber-50 text-amber-700 ring-amber-100',
     rose: 'bg-rose-50 text-rose-700 ring-rose-100',
     violet: 'bg-violet-50 text-violet-700 ring-violet-100',
-    slate: 'bg-slate-100 text-slate-700 ring-slate-200',
+    slate: 'bg-[var(--color-muted)] text-[var(--color-text-2)] ring-[var(--border)]',
     teal: 'bg-teal-50 text-teal-700 ring-teal-100',
   };
   return map[tone];
@@ -291,8 +291,8 @@ function ActionCard({ item, large = false }: { item: QuickEntry; large?: boolean
             <div className="flex items-start gap-4">
               <BrandIconContainer name={item.icon} size={24} className="rounded-xl" />
               <div className="min-w-0">
-                <h2 className="text-2xl font-semibold tracking-normal text-slate-950 md:text-3xl">{item.title}</h2>
-                <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">{item.desc}</p>
+                <h2 className="text-2xl font-semibold tracking-normal text-[var(--foreground)] md:text-3xl">{item.title}</h2>
+                <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--color-text-3)]">{item.desc}</p>
               </div>
             </div>
           </div>
@@ -313,10 +313,10 @@ function ActionCard({ item, large = false }: { item: QuickEntry; large?: boolean
       <BrandIconContainer name={item.icon} size={18} className="mt-0.5 rounded-lg p-1.5 shadow-none" />
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between gap-2">
-          <div className="truncate text-sm font-semibold text-slate-950 group-hover:text-primary">{item.title}</div>
-          <ChevronRight className="h-4 w-4 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-primary" strokeWidth={1.8} />
+          <div className="truncate text-sm font-semibold text-[var(--foreground)] group-hover:text-primary">{item.title}</div>
+          <ChevronRight className="h-4 w-4 shrink-0 text-[var(--color-text-3)] transition group-hover:translate-x-0.5 group-hover:text-primary" strokeWidth={1.8} />
         </div>
-        <p className="mt-1 line-clamp-2 text-sm leading-6 text-slate-500">{item.desc}</p>
+        <p className="mt-1 line-clamp-2 text-sm leading-6 text-[var(--color-text-3)]">{item.desc}</p>
       </div>
     </Link>
   );
@@ -390,19 +390,19 @@ export default function WorkbenchContent() {
   );
 
   return (
-    <div className="mobile-task-page mobile-workbench min-h-full bg-background p-4 text-slate-950 md:p-6">
+    <div className="mobile-task-page mobile-workbench min-h-full bg-background p-4 text-[var(--foreground)] md:p-6">
       <div className="mx-auto max-w-[1440px] space-y-6">
         <section className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
           <div className="flex min-w-0 flex-col gap-6">
             <section className="space-y-4">
               <ActionCard item={roleWorkbench.primary} large />
-              <div className="rounded-xl border border-slate-200 bg-white p-3">
-                <div className="flex items-center justify-between border-b border-slate-100 px-2 pb-3">
+              <div className="rounded-xl border border-[var(--border)] bg-white p-3">
+                <div className="flex items-center justify-between border-b border-[var(--border)] px-2 pb-3">
                   <div>
-                    <h2 className="text-base font-semibold text-slate-950">高频入口</h2>
-                    <p className="mt-1 text-sm text-slate-500">保留当前岗位最常用的操作，减少导航来回找。</p>
+                    <h2 className="text-base font-semibold text-[var(--foreground)]">高频入口</h2>
+                    <p className="mt-1 text-sm text-[var(--color-text-3)]">保留当前岗位最常用的操作，减少导航来回找。</p>
                   </div>
-                  <span className="rounded-md bg-slate-100 px-2 py-1 text-xs font-medium text-slate-500">{entryCount} 个</span>
+                  <span className="rounded-md bg-[var(--color-muted)] px-2 py-1 text-xs font-medium text-[var(--color-text-3)]">{entryCount} 个</span>
                 </div>
                 <div className="grid gap-1.5 pt-2 sm:grid-cols-2 lg:grid-cols-3">
                   {roleWorkbench.quickEntries.map((item) => (
@@ -412,18 +412,18 @@ export default function WorkbenchContent() {
               </div>
             </section>
 
-            <section className="rounded-xl border border-slate-200 bg-white">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
+            <section className="rounded-xl border border-[var(--border)] bg-white">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] px-5 py-4">
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent text-primary ring-1 ring-accent">
                     <AlertCircle className="h-5 w-5" strokeWidth={1.8} />
                   </div>
                   <div>
                     <h2 className="font-semibold">{roleWorkbench.todoTitle}</h2>
-                    <p className="mt-1 text-sm text-slate-500">{roleWorkbench.todoDesc}</p>
+                    <p className="mt-1 text-sm text-[var(--color-text-3)]">{roleWorkbench.todoDesc}</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-2 rounded-md bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-600">
+                <div className="flex items-center gap-2 rounded-md bg-[var(--color-muted)] px-3 py-1.5 text-xs font-medium text-[var(--color-text-2)]">
                   {loading ? <Loader2 className="h-4 w-4 animate-spin text-primary" /> : <CheckCircle2 className="h-4 w-4 text-emerald-600" />}
                   {loading ? '加载中' : `${pendingTotal} 项`}
                 </div>
@@ -448,15 +448,15 @@ export default function WorkbenchContent() {
                         <BrandIconContainer name={visual.icon} size={18} className="mt-0.5 rounded-lg p-1.5 shadow-none" />
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-sm font-semibold text-slate-950">{item.label}</span>
+                            <span className="text-sm font-semibold text-[var(--foreground)]">{item.label}</span>
                             <span className={`text-xl font-semibold tabular-nums ${visual.valueTone}`}>
                               {loading ? '-' : item.count}
                             </span>
-                            <span className="text-xs text-slate-400">{item.unit}</span>
+                            <span className="text-xs text-[var(--color-text-3)]">{item.unit}</span>
                           </div>
-                          <p className="mt-0.5 text-sm leading-6 text-slate-500">{item.desc}</p>
+                          <p className="mt-0.5 text-sm leading-6 text-[var(--color-text-3)]">{item.desc}</p>
                           {item.dingtalkChannels?.length ? (
-                            <p className="mt-0.5 text-xs text-slate-400">
+                            <p className="mt-0.5 text-xs text-[var(--color-text-3)]">
                               钉钉对应：{item.dingtalkChannels.join(' / ')}
                             </p>
                           ) : null}
@@ -474,34 +474,34 @@ export default function WorkbenchContent() {
           </div>
 
           <aside className="flex flex-col gap-5">
-            <section className="rounded-xl border border-slate-200 bg-white">
-              <div className="border-b border-slate-100 px-5 py-4">
+            <section className="rounded-xl border border-[var(--border)] bg-white">
+              <div className="border-b border-[var(--border)] px-5 py-4">
                 <h2 className="font-semibold">{roleWorkbench.noticeTitle}</h2>
-                <p className="mt-1 text-sm text-slate-500">{roleWorkbench.noticeDesc}</p>
+                <p className="mt-1 text-sm text-[var(--color-text-3)]">{roleWorkbench.noticeDesc}</p>
               </div>
-              <div className="divide-y divide-slate-100 p-2">
+              <div className="divide-y divide-[var(--border)] p-2">
                 {loading ? (
-                  <div className="flex items-center gap-2 px-3 py-4 text-sm text-slate-500">
+                  <div className="flex items-center gap-2 px-3 py-4 text-sm text-[var(--color-text-3)]">
                     <Loader2 className="h-4 w-4 animate-spin text-primary" />
                     正在读取真实待办
                   </div>
                 ) : dingtalkSummaryItems.length ? (
                   dingtalkSummaryItems.map((item) => (
-                    <Link key={item.key} href={item.href} className="block rounded-lg p-3 transition hover:bg-slate-50">
+                    <Link key={item.key} href={item.href} className="block rounded-lg p-3 transition hover:bg-[var(--color-muted)]">
                       <div className="flex items-start gap-3">
                         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent text-primary ring-1 ring-accent">
                           <MessageSquareText className="h-4 w-4" strokeWidth={1.8} />
                         </span>
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <p className="text-sm font-semibold text-slate-950">{item.label}</p>
+                            <p className="text-sm font-semibold text-[var(--foreground)]">{item.label}</p>
                             <span className="rounded-md bg-accent px-2 py-0.5 text-xs font-semibold text-primary">
                               {item.count}{item.unit}
                             </span>
                           </div>
-                          <p className="mt-1 line-clamp-2 text-sm leading-6 text-slate-500">{item.desc}</p>
+                          <p className="mt-1 line-clamp-2 text-sm leading-6 text-[var(--color-text-3)]">{item.desc}</p>
                           {item.dingtalkChannels?.length ? (
-                            <p className="mt-2 text-xs text-slate-400">钉钉对应：{item.dingtalkChannels.join(' / ')}</p>
+                            <p className="mt-2 text-xs text-[var(--color-text-3)]">钉钉对应：{item.dingtalkChannels.join(' / ')}</p>
                           ) : null}
                           <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-primary">
                             {item.action}
@@ -512,7 +512,7 @@ export default function WorkbenchContent() {
                     </Link>
                   ))
                 ) : (
-                  <div className="px-3 py-5 text-sm leading-6 text-slate-500">
+                  <div className="px-3 py-5 text-sm leading-6 text-[var(--color-text-3)]">
                     当前身份暂无需要钉钉提醒的待办。
                   </div>
                 )}

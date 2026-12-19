@@ -699,7 +699,7 @@ export default function WorkerSalariesPage() {
                                   />
                                   <div className="flex flex-col">
                                     <span>{w.name}</span>
-                                    <span className="text-xs text-gray-500">工种: {w.work_type || '未设置'}{w.project_name ? ` | 项目: ${w.project_name}` : ''}</span>
+                                    <span className="text-xs text-[var(--color-text-3)]">工种: {w.work_type || '未设置'}{w.project_name ? ` | 项目: ${w.project_name}` : ''}</span>
                                   </div>
                                 </CommandItem>
                               ))}
@@ -758,7 +758,7 @@ export default function WorkerSalariesPage() {
                 ) : null}
                 <div><Label className="text-sm" style={{ color: 'var(--foreground)' }}>备注</Label><Input value={formData.remark} onChange={(e) => setFormData({ ...formData, remark: e.target.value })} className="mt-1.5" /></div>
                 <div className="grid grid-cols-2 gap-3 pt-3 border-t sm:flex sm:justify-end" style={{ borderColor: 'var(--border)' }}>
-                  <Button type="button" variant="outline" onClick={() => setDialogOpen(false)} className="border-gray-300">取消</Button>
+                  <Button type="button" variant="outline" onClick={() => setDialogOpen(false)} className="border-[var(--border)]">取消</Button>
                   <Button type="submit" className="btn-primary">保存</Button>
                 </div>
               </form>
@@ -874,7 +874,7 @@ export default function WorkerSalariesPage() {
             </div>
             <div className="space-y-3 md:hidden">
               {projectSummary.map((item, index) => (
-                <div key={item.project_id || index} className="rounded-lg border border-gray-100 bg-gray-50/70 p-3">
+                <div key={item.project_id || index} className="rounded-lg border border-[var(--border)] bg-[var(--color-muted)]/70 p-3">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="truncate text-sm font-semibold" style={{ color: 'var(--foreground)' }}>{item.project_name}</p>
@@ -971,7 +971,7 @@ export default function WorkerSalariesPage() {
                       <div key={projectName} className="border rounded-lg overflow-hidden" style={{ borderColor: 'var(--border)' }}>
                         {/* 项目标题行 - 可折叠 */}
                         <div
-                          className="flex flex-col gap-3 px-4 py-3 cursor-pointer hover:bg-gray-50 transition-colors sm:flex-row sm:items-center sm:justify-between sm:py-2.5"
+                          className="flex flex-col gap-3 px-4 py-3 cursor-pointer hover:bg-[var(--color-muted)] transition-colors sm:flex-row sm:items-center sm:justify-between sm:py-2.5"
                           style={{ background: 'var(--color-muted)' }}
                           onClick={() => {
                             const newCollapsed = new Set(mainCollapsedProjects);
@@ -984,7 +984,7 @@ export default function WorkerSalariesPage() {
                           }}
                         >
                           <div className="flex min-w-0 items-center gap-3">
-                            <span className={`transition-transform text-gray-400 text-xs ${isCollapsed ? '' : 'rotate-180'}`}>▼</span>
+                            <span className={`transition-transform text-[var(--color-text-3)] text-xs ${isCollapsed ? '' : 'rotate-180'}`}>▼</span>
                             <Checkbox
                               checked={allSelected}
                               onCheckedChange={() => {
@@ -1054,7 +1054,7 @@ export default function WorkerSalariesPage() {
                                       salary.payment_status === 'overpaid' ? 'bg-red-50 text-red-700' :
                                       salary.payment_status === 'paid' ? 'bg-green-50 text-green-700' :
                                       salary.payment_status === 'partial' ? 'bg-orange-50 text-orange-700' :
-                                      'bg-gray-50 text-gray-500'
+                                      'bg-[var(--color-muted)] text-[var(--color-text-3)]'
                                     }`}>
                                       {salary.payment_status === 'overpaid' ? '超额发放' : salary.payment_status === 'paid' ? '已发清' : salary.payment_status === 'partial' ? '部分发放' : '未发放'}
                                     </span>
@@ -1071,7 +1071,7 @@ export default function WorkerSalariesPage() {
                           </Table>
                           <div className="space-y-2 bg-white p-3 md:hidden">
                             {projectSalaries.map((salary) => (
-                              <div key={salary.id} className="rounded-lg border border-gray-100 p-3" style={{ background: selectedIds.has(salary.id) ? '#E8F3FF' : '#FFFFFF' }}>
+                              <div key={salary.id} className="rounded-lg border border-[var(--border)] p-3" style={{ background: selectedIds.has(salary.id) ? '#E8F3FF' : '#FFFFFF' }}>
                                 <div className="flex items-start gap-3">
                                   <Checkbox checked={selectedIds.has(salary.id)} onCheckedChange={() => handleSelectOne(salary.id)} className="mt-1" />
                                   <div className="min-w-0 flex-1">
@@ -1084,7 +1084,7 @@ export default function WorkerSalariesPage() {
                                         salary.payment_status === 'overpaid' ? 'bg-red-50 text-red-700' :
                                         salary.payment_status === 'paid' ? 'bg-green-50 text-green-700' :
                                         salary.payment_status === 'partial' ? 'bg-orange-50 text-orange-700' :
-                                        'bg-gray-50 text-gray-500'
+                                        'bg-[var(--color-muted)] text-[var(--color-text-3)]'
                                       }`}>
                                         {salary.payment_status === 'overpaid' ? '超额发放' : salary.payment_status === 'paid' ? '已发清' : salary.payment_status === 'partial' ? '部分发放' : '未发放'}
                                       </span>
@@ -1192,7 +1192,7 @@ export default function WorkerSalariesPage() {
               <div><Label className="text-sm" style={{ color: 'var(--foreground)' }}>新值</Label><Input type="number" step="0.01" value={batchEditValue} onChange={(e) => setBatchEditValue(e.target.value)} className="mt-1.5" /></div>
             ) : null}
             <div className="grid grid-cols-2 gap-3 border-t pt-3 sm:flex sm:justify-end" style={{ borderColor: 'var(--border)' }}>
-              <Button type="button" variant="outline" onClick={() => setBatchEditDialogOpen(false)} className="border-gray-300">取消</Button>
+              <Button type="button" variant="outline" onClick={() => setBatchEditDialogOpen(false)} className="border-[var(--border)]">取消</Button>
               <Button type="submit" disabled={!batchEditField} className="btn-primary">确认修改</Button>
             </div>
           </form>
@@ -1208,12 +1208,12 @@ export default function WorkerSalariesPage() {
               数据管理 - 清除错误数据
             </DialogTitle>
           </DialogHeader>
-          <p className="text-sm text-gray-500 -mt-2">
+          <p className="text-sm text-[var(--color-text-3)] -mt-2">
             选择要删除的工资记录（建议先导出数据备份后再操作）
           </p>
           {dataManagerLoading ? (
             <div className="flex items-center justify-center py-8">
-              <div className="text-gray-500">加载中...</div>
+              <div className="text-[var(--color-text-3)]">加载中...</div>
             </div>
           ) : (
             <>
@@ -1229,7 +1229,7 @@ export default function WorkerSalariesPage() {
                   const projects = Object.keys(grouped).sort();
                   
                   return projects.length === 0 ? (
-                    <div className="text-center text-gray-500 py-8">暂无数据</div>
+                    <div className="text-center text-[var(--color-text-3)] py-8">暂无数据</div>
                   ) : (
                     <div className="space-y-3">
                       {projects.map((projectName) => {
@@ -1243,7 +1243,7 @@ export default function WorkerSalariesPage() {
                           <div key={projectName} className="border rounded-lg overflow-hidden">
                             {/* 项目标题行 - 可折叠 */}
                             <div 
-                              className="flex cursor-pointer flex-col gap-3 bg-gray-50 px-4 py-3 transition-colors hover:bg-gray-100 sm:flex-row sm:items-center sm:justify-between"
+                              className="flex cursor-pointer flex-col gap-3 bg-[var(--color-muted)] px-4 py-3 transition-colors hover:bg-[var(--color-muted)] sm:flex-row sm:items-center sm:justify-between"
                               onClick={() => {
                                 // 切换折叠/展开状态
                                 const newCollapsed = new Set(collapsedProjects);
@@ -1258,7 +1258,7 @@ export default function WorkerSalariesPage() {
                               <div className="flex min-w-0 items-center gap-3">
                                 {/* 单独的折叠箭头，不触发勾选 */}
                                 <button 
-                                  className="w-5 h-5 flex items-center justify-center text-gray-400 hover:text-gray-600"
+                                  className="w-5 h-5 flex items-center justify-center text-[var(--color-text-3)] hover:text-[var(--color-text-2)]"
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     // 切换折叠/展开状态
@@ -1287,11 +1287,11 @@ export default function WorkerSalariesPage() {
                                   }}
                                   onClick={(e) => e.stopPropagation()}
                                 />
-                                <span className="truncate font-medium text-gray-800">{projectName}</span>
-                                <span className="shrink-0 text-sm text-gray-500">({projectSalaries.length}条记录)</span>
+                                <span className="truncate font-medium text-[var(--foreground)]">{projectName}</span>
+                                <span className="shrink-0 text-sm text-[var(--color-text-3)]">({projectSalaries.length}条记录)</span>
                               </div>
                               <div className="flex items-center gap-4 sm:justify-end">
-                                <span className="text-sm text-gray-500">实发合计: <span className="font-medium text-green-600">{formatCurrency(projectTotal)}</span></span>
+                                <span className="text-sm text-[var(--color-text-3)]">实发合计: <span className="font-medium text-green-600">{formatCurrency(projectTotal)}</span></span>
                               </div>
                             </div>
                             {/* 项目内明细表格 - 根据折叠状态显示/隐藏 */}
@@ -1318,27 +1318,27 @@ export default function WorkerSalariesPage() {
                                       <TableCell className="text-right">{salary.work_hours}</TableCell>
                                       <TableCell className="text-right">{formatCurrency(salary.gross_pay)}</TableCell>
                                       <TableCell className="text-right font-medium" style={{ color: '#00B42A' }}>{formatCurrency(salary.net_pay)}</TableCell>
-                                      <TableCell className="text-gray-400 text-sm">{salary.remark || '-'}</TableCell>
+                                      <TableCell className="text-[var(--color-text-3)] text-sm">{salary.remark || '-'}</TableCell>
                                     </TableRow>
                                   ))}
                                 </TableBody>
                               </Table>
                               <div className="space-y-2 bg-white p-3 md:hidden">
                                 {projectSalaries.map((salary) => (
-                                  <div key={salary.id} className={`rounded-lg border p-3 ${deleteSelectedIds.has(salary.id) ? 'border-red-100 bg-red-50' : 'border-gray-100 bg-white'}`}>
+                                  <div key={salary.id} className={`rounded-lg border p-3 ${deleteSelectedIds.has(salary.id) ? 'border-red-100 bg-red-50' : 'border-[var(--border)] bg-white'}`}>
                                     <div className="flex items-start gap-3">
                                       <Checkbox checked={deleteSelectedIds.has(salary.id)} onCheckedChange={() => handleDeleteSelectOne(salary.id)} className="mt-1" />
                                       <div className="min-w-0 flex-1">
                                         <div className="flex items-start justify-between gap-3">
                                           <div className="min-w-0">
-                                            <p className="truncate text-sm font-semibold text-gray-900">{salary.worker_name}</p>
-                                            <p className="mt-0.5 text-xs text-gray-500">{salary.year_month} · 工时 {salary.work_hours}</p>
+                                            <p className="truncate text-sm font-semibold text-[var(--foreground)]">{salary.worker_name}</p>
+                                            <p className="mt-0.5 text-xs text-[var(--color-text-3)]">{salary.year_month} · 工时 {salary.work_hours}</p>
                                           </div>
                                           <p className="shrink-0 text-sm font-semibold" style={{ color: '#00B42A' }}>{formatCurrency(salary.net_pay)}</p>
                                         </div>
                                         <div className="mt-2 grid grid-cols-2 gap-2 text-xs">
-                                          <div><span className="text-gray-500">应发 </span><span className="font-medium">{formatCurrency(salary.gross_pay)}</span></div>
-                                          <div><span className="text-gray-500">备注 </span><span className="text-gray-600">{salary.remark || '-'}</span></div>
+                                          <div><span className="text-[var(--color-text-3)]">应发 </span><span className="font-medium">{formatCurrency(salary.gross_pay)}</span></div>
+                                          <div><span className="text-[var(--color-text-3)]">备注 </span><span className="text-[var(--color-text-2)]">{salary.remark || '-'}</span></div>
                                         </div>
                                       </div>
                                     </div>
@@ -1355,11 +1355,11 @@ export default function WorkerSalariesPage() {
                 })()}
               </div>
               <div className="flex flex-col gap-3 pt-4 border-t sm:flex-row sm:items-center sm:justify-between" style={{ borderColor: 'var(--border)' }}>
-                <div className="text-sm text-gray-500">
+                <div className="text-sm text-[var(--color-text-3)]">
                   共 {allSalaries.length} 条记录，已选择 {deleteSelectedIds.size} 条（跨 {(() => { const groups = new Set(Array.from(deleteSelectedIds).map(id => allSalaries.find(s => s.id === id)?.project_name)); return groups.size; })()} 个项目）
                 </div>
                 <div className="grid grid-cols-2 gap-3 sm:flex">
-                  <Button type="button" variant="outline" onClick={() => setDataManagerOpen(false)} className="border-gray-300">取消</Button>
+                  <Button type="button" variant="outline" onClick={() => setDataManagerOpen(false)} className="border-[var(--border)]">取消</Button>
                   <Button type="button" variant="destructive" onClick={handleDataManagerDelete} disabled={deleteSelectedIds.size === 0}>
                     <Trash2 className="w-4 h-4 mr-1.5" />确认删除 ({deleteSelectedIds.size})
                   </Button>
@@ -1380,10 +1380,10 @@ export default function WorkerSalariesPage() {
             {(importing || importResult?.pending) ? (
               <div className="flex min-h-[260px] flex-col items-center justify-center rounded-lg border border-blue-100 bg-blue-50/70 text-center">
                 <Loader2 className="mb-3 h-8 w-8 animate-spin text-blue-600" />
-                <div className="text-base font-medium text-gray-900">正在解析并导入工资表</div>
-                <div className="mt-1 text-sm text-gray-600">请稍候，导入完成后这里会自动显示处理结果。</div>
+                <div className="text-base font-medium text-[var(--foreground)]">正在解析并导入工资表</div>
+                <div className="mt-1 text-sm text-[var(--color-text-2)]">请稍候，导入完成后这里会自动显示处理结果。</div>
                 {importResult?.fileName && (
-                  <div className="mt-3 max-w-full truncate rounded-full bg-white px-3 py-1 text-xs text-gray-500">
+                  <div className="mt-3 max-w-full truncate rounded-full bg-white px-3 py-1 text-xs text-[var(--color-text-3)]">
                     {importResult.fileName}
                   </div>
                 )}

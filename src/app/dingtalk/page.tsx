@@ -294,8 +294,8 @@ export default function DingTalkPage() {
                 <BrandLogo size={40} />
               </div>
               <div>
-                <h1 className="text-lg font-semibold text-gray-900">建筑劳务管理系统</h1>
-                <p className="text-xs text-gray-500">钉钉工作台入口</p>
+                <h1 className="text-lg font-semibold text-[var(--foreground)]">建筑劳务管理系统</h1>
+                <p className="text-xs text-[var(--color-text-3)]">钉钉工作台入口</p>
               </div>
             </div>
 
@@ -303,7 +303,7 @@ export default function DingTalkPage() {
             {loginState === 'detecting' && (
               <div className="text-center py-8">
                 <Loader2 className="w-8 h-8 text-[var(--color-primary)] animate-spin mx-auto mb-4" />
-                <p className="text-sm text-gray-600">正在检测运行环境...</p>
+                <p className="text-sm text-[var(--color-text-2)]">正在检测运行环境...</p>
               </div>
             )}
 
@@ -317,8 +317,8 @@ export default function DingTalkPage() {
                     <Smartphone className="w-6 h-6 text-[var(--color-primary)]" />
                   </div>
                 </div>
-                <p className="text-base font-medium text-gray-900 mb-2">正在通过钉钉登录</p>
-                <p className="text-sm text-gray-500">请稍候，正在获取授权信息...</p>
+                <p className="text-base font-medium text-[var(--foreground)] mb-2">正在通过钉钉登录</p>
+                <p className="text-sm text-[var(--color-text-3)]">请稍候，正在获取授权信息...</p>
               </div>
             )}
 
@@ -330,8 +330,8 @@ export default function DingTalkPage() {
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
-                <p className="text-base font-medium text-gray-900 mb-2">登录成功</p>
-                <p className="text-sm text-gray-500">正在跳转到系统首页...</p>
+                <p className="text-base font-medium text-[var(--foreground)] mb-2">登录成功</p>
+                <p className="text-sm text-[var(--color-text-3)]">正在跳转到系统首页...</p>
               </div>
             )}
 
@@ -361,8 +361,8 @@ export default function DingTalkPage() {
                   </button>
                   <button
                     onClick={() => router.push('/login')}
-                    className="w-full h-10 rounded-lg border border-gray-200 text-gray-700 text-sm font-medium
-                      hover:bg-gray-50 transition-colors"
+                    className="w-full h-10 rounded-lg border border-[var(--border)] text-[var(--color-text-2)] text-sm font-medium
+                      hover:bg-[var(--color-muted)] transition-colors"
                   >
                     使用账号密码登录
                   </button>
@@ -383,9 +383,9 @@ export default function DingTalkPage() {
                   </div>
                 </div>
 
-                <div className="bg-gray-50 rounded-lg p-4 mb-6">
-                  <p className="text-xs text-gray-500 mb-2">使用方式：</p>
-                  <ol className="text-xs text-gray-600 space-y-1.5">
+                <div className="bg-[var(--color-muted)] rounded-lg p-4 mb-6">
+                  <p className="text-xs text-[var(--color-text-3)] mb-2">使用方式：</p>
+                  <ol className="text-xs text-[var(--color-text-2)] space-y-1.5">
                     <li className="flex items-start gap-2">
                       <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[var(--color-primary)] text-white text-[10px] flex-shrink-0 mt-0.5">1</span>
                       在钉钉工作台找到本应用
@@ -415,7 +415,7 @@ export default function DingTalkPage() {
         </div>
 
         {/* 底部提示 */}
-        <p className="text-center text-xs text-gray-400 mt-6">
+        <p className="text-center text-xs text-[var(--color-text-3)] mt-6">
           建筑劳务管理系统 &middot; 钉钉 H5 微应用
         </p>
       </div>

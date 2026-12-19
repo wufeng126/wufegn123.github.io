@@ -258,14 +258,14 @@ function toneForImportance(value: string) {
   if (value === '必须结算') return 'bg-emerald-50 text-emerald-700 ring-emerald-100';
   if (value === '争议风险') return 'bg-rose-50 text-rose-700 ring-rose-100';
   if (value === '重点关注') return 'bg-blue-50 text-blue-700 ring-blue-100';
-  return 'bg-muted text-muted-foreground ring-slate-200';
+  return 'bg-muted text-muted-foreground ring-[var(--border)]';
 }
 
 function toneForStatus(value: string) {
   if (value === '已进入结算') return 'bg-cyan-50 text-cyan-700 ring-cyan-100';
   if (value === '已形成签证') return 'bg-violet-50 text-violet-700 ring-violet-100';
   if (value === '待补资料') return 'bg-amber-50 text-amber-700 ring-amber-100';
-  if (value === '已关闭') return 'bg-muted text-muted-foreground ring-slate-200';
+  if (value === '已关闭') return 'bg-muted text-muted-foreground ring-[var(--border)]';
   return 'bg-orange-50 text-orange-700 ring-orange-100';
 }
 
@@ -273,14 +273,14 @@ function toneForHandlingResult(value: string | null | undefined) {
   if (value === '走签证') return 'bg-violet-50 text-violet-700 ring-violet-100';
   if (value === '走补充协议') return 'bg-indigo-50 text-indigo-700 ring-indigo-100';
   if (value === '纳入结算') return 'bg-cyan-50 text-cyan-700 ring-cyan-100';
-  if (value === '无需处理') return 'bg-muted text-muted-foreground ring-slate-200';
+  if (value === '无需处理') return 'bg-muted text-muted-foreground ring-[var(--border)]';
   return 'bg-amber-50 text-amber-700 ring-amber-100';
 }
 
 function toneForAmount(value: string) {
   if (value === '可能增加收入') return 'bg-emerald-50 text-emerald-700 ring-emerald-100';
   if (value === '可能减少收入') return 'bg-rose-50 text-rose-700 ring-rose-100';
-  return 'bg-muted text-muted-foreground ring-slate-200';
+  return 'bg-muted text-muted-foreground ring-[var(--border)]';
 }
 
 /* ===== 超期断裂检测（防忘记核心） ===== */
@@ -302,7 +302,7 @@ function dotColorForStatus(value: string, overdue: number | null): string {
       ? 'border-rose-600 bg-rose-500'
       : 'border-amber-500 bg-amber-400';
   }
-  if (value === '已关闭') return 'border-border bg-slate-300';
+  if (value === '已关闭') return 'border-border bg-[var(--border)]';
   if (value === '已进入结算') return 'border-emerald-500 bg-emerald-400';
   if (value === '已形成签证') return 'border-violet-500 bg-violet-400';
   if (value === '待补资料') return 'border-amber-500 bg-amber-400';
@@ -1752,7 +1752,7 @@ export default function EvidenceChainPage() {
                         onClick={() => toggleTag(tag)}
                         className={cx(
                           'rounded-md px-2.5 py-1.5 text-xs font-medium ring-1',
-                          checked ? 'bg-blue-50 text-blue-700 ring-blue-100' : 'bg-white text-muted-foreground ring-slate-200'
+                          checked ? 'bg-blue-50 text-blue-700 ring-blue-100' : 'bg-white text-muted-foreground ring-[var(--border)]'
                         )}
                       >
                         <Tag className="mr-1 inline h-3.5 w-3.5" />

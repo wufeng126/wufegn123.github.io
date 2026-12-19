@@ -1011,7 +1011,7 @@ export default function VisasPage() {
       case '已驳回':
         return 'bg-red-50 text-red-600 border-red-200';
       default:
-        return 'bg-gray-50 text-gray-600 border-gray-200';
+        return 'bg-[var(--color-muted)] text-[var(--color-text-2)] border-[var(--border)]';
     }
   };
 
@@ -1087,7 +1087,7 @@ export default function VisasPage() {
             className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
               selectedStatus === 'all' 
                 ? 'text-white shadow-md' 
-                : 'hover:bg-gray-100'
+                : 'hover:bg-[var(--color-muted)]'
             }`}
             style={selectedStatus === 'all' ? { background: 'var(--color-primary-gradient)' } : { color: 'var(--color-text-2)' }}
           >
@@ -1315,7 +1315,7 @@ export default function VisasPage() {
                     className={`flex items-center justify-between p-2.5 rounded-lg transition-all cursor-pointer ${
                       selectedProjectId === project.id.toString() 
                         ? 'bg-blue-50 ring-1 ring-blue-200' 
-                        : 'hover:bg-gray-50'
+                        : 'hover:bg-[var(--color-muted)]'
                     }`}
                     onClick={() => handleProjectClick(project.id)}
                   >
@@ -1967,20 +1967,20 @@ export default function VisasPage() {
             {/* 附件上传区域 */}
             <div className="space-y-2">
               <Label>附件上传</Label>
-              <div className="border-2 border-dashed border-gray-200 rounded-lg p-4">
+              <div className="border-2 border-dashed border-[var(--border)] rounded-lg p-4">
                 <div className="flex items-center justify-between">
                   <div className="flex-1">
-                    <p className="text-sm text-gray-500 mb-2">支持图片、PDF、Word、Excel 格式，单个文件不超过 10MB</p>
+                    <p className="text-sm text-[var(--color-text-3)] mb-2">支持图片、PDF、Word、Excel 格式，单个文件不超过 10MB</p>
                     {addDialogAttachments.length > 0 && (
                       <div className="space-y-2">
                         {addDialogAttachments.map((file, index) => (
-                          <div key={index} className="flex items-center gap-2 text-sm p-2 bg-gray-50 rounded">
+                          <div key={index} className="flex items-center gap-2 text-sm p-2 bg-[var(--color-muted)] rounded">
                             <FileText className="w-4 h-4 text-blue-500" />
                             <span className="flex-1 truncate">{file.name}</span>
-                            <span className="text-gray-400">{(file.size / 1024 / 1024).toFixed(2)} MB</span>
+                            <span className="text-[var(--color-text-3)]">{(file.size / 1024 / 1024).toFixed(2)} MB</span>
                             <button
                               onClick={() => removeAddDialogAttachment(index)}
-                              className="text-gray-400 hover:text-red-500"
+                              className="text-[var(--color-text-3)] hover:text-red-500"
                             >
                               ✕
                             </button>

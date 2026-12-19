@@ -319,7 +319,7 @@ export default function ImportHistoryPage() {
                       </span>
                     </div>
                     <div className="mt-3 grid grid-cols-4 gap-2 text-center text-xs">
-                      <div className="rounded-md bg-gray-50 p-2">
+                      <div className="rounded-md bg-[var(--color-muted)] p-2">
                         <div style={{ color: '#86909C' }}>总数</div>
                         <div className="mt-1 font-semibold" style={{ color: '#1D2129' }}>{record.total_count}</div>
                       </div>

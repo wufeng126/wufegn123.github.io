@@ -779,7 +779,7 @@ function ComprehensiveExpenseContent() {
                   {fullStats.projectDetails.length > 0 ? (
                     <div className="space-y-2">
                       {fullStats.projectDetails.slice(0, 10).map((project, idx) => (
-                        <div key={project.id} className="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50">
+                        <div key={project.id} className="flex items-center gap-3 p-2 rounded-lg hover:bg-[var(--color-muted)]">
                           <span className="w-6 h-6 flex items-center justify-center text-xs font-bold rounded-full" 
                             style={{ background: idx < 3 ? 'var(--color-primary)' : 'var(--border)', color: idx < 3 ? '#FFFFFF' : 'var(--color-text-3)' }}>
                             {idx + 1}

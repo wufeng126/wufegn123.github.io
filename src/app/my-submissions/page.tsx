@@ -38,7 +38,7 @@ type SettlementRow = {
 };
 
 const REPORT_STATUS: Record<string, { label: string; className: string; step: number }> = {
-  draft: { label: '填写中', className: 'bg-slate-100 text-slate-600', step: 1 },
+  draft: { label: '填写中', className: 'bg-[var(--color-muted)] text-[var(--color-text-2)]', step: 1 },
   rejected: { label: '已驳回', className: 'bg-red-50 text-red-600', step: 1 },
   pending_manager: { label: '待项目经理补充', className: 'bg-amber-50 text-amber-700', step: 2 },
   pending_boss: { label: '待老板审批', className: 'bg-blue-50 text-blue-700', step: 3 },
@@ -46,7 +46,7 @@ const REPORT_STATUS: Record<string, { label: string; className: string; step: nu
 };
 
 const SETTLEMENT_STATUS: Record<string, { label: string; className: string }> = {
-  draft: { label: '草稿', className: 'bg-slate-100 text-slate-600' },
+  draft: { label: '草稿', className: 'bg-[var(--color-muted)] text-[var(--color-text-2)]' },
   pending: { label: '待审批', className: 'bg-amber-50 text-amber-700' },
   reviewed: { label: '已通过', className: 'bg-emerald-50 text-emerald-700' },
   confirmed: { label: '已通过', className: 'bg-emerald-50 text-emerald-700' },

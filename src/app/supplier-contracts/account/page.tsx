@@ -573,21 +573,21 @@ export default function SupplierRosterPage() {
               </Table>
               <div className="space-y-3 p-3 md:hidden">
                 {loading ? (
-                  <div className="rounded-lg border border-gray-100 py-8 text-center text-sm text-muted-foreground">加载中...</div>
+                  <div className="rounded-lg border border-[var(--border)] py-8 text-center text-sm text-muted-foreground">加载中...</div>
                 ) : filteredSuppliers.length === 0 ? (
-                  <div className="rounded-lg border border-gray-100 py-8 text-center text-sm text-muted-foreground">暂无供应商数据</div>
+                  <div className="rounded-lg border border-[var(--border)] py-8 text-center text-sm text-muted-foreground">暂无供应商数据</div>
                 ) : filteredSuppliers.map((supplier) => (
-                  <article key={supplier.id} className="rounded-lg border border-gray-100 bg-white p-3">
+                  <article key={supplier.id} className="rounded-lg border border-[var(--border)] bg-white p-3">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-gray-900">{supplier.name}</p>
+                        <p className="truncate text-sm font-semibold text-[var(--foreground)]">{supplier.name}</p>
                         <p className="mt-1 truncate text-xs text-muted-foreground">{supplier.contact || '-'} / {supplier.phone || '-'}</p>
                       </div>
                       <Badge variant={supplier.type === 'supplier' ? 'default' : 'secondary'} className="shrink-0">
                         {supplier.type === 'supplier' ? '供应商' : '班组'}
                       </Badge>
                     </div>
-                    <div className="mt-3 flex items-center justify-between rounded-md bg-gray-50 px-3 py-2 text-xs">
+                    <div className="mt-3 flex items-center justify-between rounded-md bg-[var(--color-muted)] px-3 py-2 text-xs">
                       <span className="text-muted-foreground">合同状态</span>
                       {supplier.has_contract ? (
                         <span className="inline-flex items-center rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">已签合同</span>
@@ -595,7 +595,7 @@ export default function SupplierRosterPage() {
                         <span className="inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700">待签合同</span>
                       )}
                     </div>
-                    <div className="mt-3 grid grid-cols-4 gap-2 border-t border-gray-100 pt-3">
+                    <div className="mt-3 grid grid-cols-4 gap-2 border-t border-[var(--border)] pt-3">
                       <Button size="sm" variant="outline" onClick={() => goAddPayment(supplier)} className="px-0 text-green-700" title="新增付款">
                         <Wallet className="h-4 w-4" />
                       </Button>
@@ -757,7 +757,7 @@ export default function SupplierRosterPage() {
               />
             </div>
             {/* 财务管控字段区域 */}
-            <div className="border-t border-dashed border-gray-200 pt-4 mt-2">
+            <div className="border-t border-dashed border-[var(--border)] pt-4 mt-2">
               <div className="flex items-center gap-2 mb-3 text-sm font-medium text-orange-600">
                 <span className="px-2 py-0.5 bg-orange-100 rounded text-orange-700">财务管控字段</span>
               </div>

@@ -369,7 +369,7 @@ export default function WorkerSalaryQueryPage() {
         <div className="flex items-center justify-center h-64">
           <div className="text-center">
             <div className="w-12 h-12 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mx-auto"></div>
-            <p className="mt-4 text-gray-500">加载中...</p>
+            <p className="mt-4 text-[var(--color-text-3)]">加载中...</p>
           </div>
         </div>
       </div>
@@ -382,13 +382,13 @@ export default function WorkerSalaryQueryPage() {
         {/* 页面标题 */}
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-3">
+            <h1 className="text-2xl font-bold text-[var(--foreground)] flex items-center gap-3">
               <div className="p-2 rounded-lg bg-gradient-to-br from-green-500 to-emerald-600">
                 <FileSpreadsheet className="w-6 h-6 text-white" />
               </div>
               工资查询
             </h1>
-            <p className="text-gray-500 mt-1 ml-11">按人按月汇总工人工资，显示已发、未付及详细工资项</p>
+            <p className="text-[var(--color-text-3)] mt-1 ml-11">按人按月汇总工人工资，显示已发、未付及详细工资项</p>
           </div>
           <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
             <Button variant="outline" onClick={fetchData} className="gap-2">
@@ -411,8 +411,8 @@ export default function WorkerSalaryQueryPage() {
           <CardContent className="py-4">
             <div className="grid gap-3 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-center">
               <div className="flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-gray-400" />
-                <span className="text-sm text-gray-500">年份</span>
+                <Calendar className="w-4 h-4 text-[var(--color-text-3)]" />
+                <span className="text-sm text-[var(--color-text-3)]">年份</span>
                 <Select value={filterYear} onValueChange={setFilterYear}>
                   <SelectTrigger className="w-full sm:w-28">
                     <SelectValue />
@@ -426,7 +426,7 @@ export default function WorkerSalaryQueryPage() {
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="text-sm text-gray-500">项目</span>
+                <span className="text-sm text-[var(--color-text-3)]">项目</span>
                 <Select value={filterProject} onValueChange={setFilterProject}>
                   <SelectTrigger className="w-full sm:w-40">
                     <SelectValue placeholder="全部项目" />
@@ -441,7 +441,7 @@ export default function WorkerSalaryQueryPage() {
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="text-sm text-gray-500">工人</span>
+                <span className="text-sm text-[var(--color-text-3)]">工人</span>
                 <Select value={filterWorker} onValueChange={setFilterWorker}>
                   <SelectTrigger className="w-full sm:w-40">
                     <SelectValue placeholder="全部工人" />
@@ -456,13 +456,13 @@ export default function WorkerSalaryQueryPage() {
               </div>
 
               <div className="flex items-center gap-2 lg:flex-1 lg:max-w-xs">
-                <Search className="w-4 h-4 text-gray-400" />
+                <Search className="w-4 h-4 text-[var(--color-text-3)]" />
                 <input
                   type="text"
                   placeholder="搜索姓名..."
                   value={searchName}
                   onChange={(e) => setSearchName(e.target.value)}
-                  className="flex-1 px-3 py-1.5 border border-gray-200 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="flex-1 px-3 py-1.5 border border-[var(--border)] rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
             </div>
@@ -504,14 +504,14 @@ export default function WorkerSalaryQueryPage() {
               </div>
             </CardContent>
           </Card>
-          <Card className={stats.totalUnpaid > 0 ? "border-red-200 bg-red-50" : "border-gray-200 bg-gray-50"}>
+          <Card className={stats.totalUnpaid > 0 ? "border-red-200 bg-red-50" : "border-[var(--border)] bg-[var(--color-muted)]"}>
             <CardContent className="py-3">
               <div className="flex items-center justify-between">
                 <div>
-                  <span className={`text-sm ${stats.totalUnpaid > 0 ? 'text-red-600' : 'text-gray-600'}`}>年度未付合计</span>
-                  <p className={`text-2xl font-bold mt-1 ${stats.totalUnpaid > 0 ? 'text-red-700' : 'text-gray-700'}`}>¥{formatCurrency(stats.totalUnpaid)}</p>
+                  <span className={`text-sm ${stats.totalUnpaid > 0 ? 'text-red-600' : 'text-[var(--color-text-2)]'}`}>年度未付合计</span>
+                  <p className={`text-2xl font-bold mt-1 ${stats.totalUnpaid > 0 ? 'text-red-700' : 'text-[var(--color-text-2)]'}`}>¥{formatCurrency(stats.totalUnpaid)}</p>
                 </div>
-                <AlertCircle className={`w-8 h-8 ${stats.totalUnpaid > 0 ? 'text-red-400' : 'text-gray-400'}`} />
+                <AlertCircle className={`w-8 h-8 ${stats.totalUnpaid > 0 ? 'text-red-400' : 'text-[var(--color-text-3)]'}`} />
               </div>
             </CardContent>
           </Card>
@@ -602,21 +602,21 @@ export default function WorkerSalaryQueryPage() {
                             onClick={() => toggleExpand(worker.summary_key)}
                           >
                             <TableCell className="sticky left-0 bg-card z-10 w-12">
-                              <button className="p-1 hover:bg-gray-100 rounded">
+                              <button className="p-1 hover:bg-[var(--color-muted)] rounded">
                                 {isExpanded ? (
-                                  <ChevronDown className="w-4 h-4 text-gray-400" />
+                                  <ChevronDown className="w-4 h-4 text-[var(--color-text-3)]" />
                                 ) : (
-                                  <ChevronRight className="w-4 h-4 text-gray-400" />
+                                  <ChevronRight className="w-4 h-4 text-[var(--color-text-3)]" />
                                 )}
                               </button>
                             </TableCell>
                             <TableCell className="sticky left-12 bg-card z-10 font-medium">
                               {worker.worker_name}
                             </TableCell>
-                            <TableCell className="text-gray-500">
+                            <TableCell className="text-[var(--color-text-3)]">
                               {worker.work_type || '-'}
                             </TableCell>
-                            <TableCell className="text-gray-500">
+                            <TableCell className="text-[var(--color-text-3)]">
                               {worker.project_name}
                             </TableCell>
                             <TableCell className="text-right bg-blue-50/50">
@@ -625,16 +625,16 @@ export default function WorkerSalaryQueryPage() {
                             <TableCell className="text-right bg-purple-50/50">
                               {formatNumber(worker.paid)}
                             </TableCell>
-                            <TableCell className={`text-right ${worker.unpaid > 0 ? 'text-red-600 font-semibold bg-red-50/50' : 'text-gray-500'}`}>
+                            <TableCell className={`text-right ${worker.unpaid > 0 ? 'text-red-600 font-semibold bg-red-50/50' : 'text-[var(--color-text-3)]'}`}>
                               {formatNumber(worker.unpaid)}
                             </TableCell>
-                            <TableCell className="text-right text-gray-500">
+                            <TableCell className="text-right text-[var(--color-text-3)]">
                               {formatNumber(worker.total_tax)}
                             </TableCell>
-                            <TableCell className="text-right text-gray-500">
+                            <TableCell className="text-right text-[var(--color-text-3)]">
                               {formatNumber(worker.total_advance)}
                             </TableCell>
-                            <TableCell className="text-right text-gray-500">
+                            <TableCell className="text-right text-[var(--color-text-3)]">
                               {formatNumber(worker.total_insurance)}
                             </TableCell>
                             <TableCell className="text-right font-bold text-green-600 bg-green-50/50">
@@ -652,7 +652,7 @@ export default function WorkerSalaryQueryPage() {
                                   </div>
                                   <Table className="bg-card rounded border">
                                     <TableHeader>
-                                      <TableRow className="bg-gray-50 text-xs">
+                                      <TableRow className="bg-[var(--color-muted)] text-xs">
                                         <TableHead className="text-center py-1">月份</TableHead>
                                         <TableHead className="text-center py-1">工时</TableHead>
                                         <TableHead className="text-center py-1">工价</TableHead>
@@ -679,7 +679,7 @@ export default function WorkerSalaryQueryPage() {
                                           <TableCell className="text-right py-1 text-orange-500">{formatNumber(record.labor_insurance)}</TableCell>
                                           <TableCell className="text-right py-1 text-red-500">{formatNumber(record.deduction || 0)}</TableCell>
                                           <TableCell className="text-right py-1 font-semibold text-green-600">{formatNumber(record.net_pay)}</TableCell>
-                                          <TableCell className="py-1 text-gray-400 max-w-32 truncate">{record.remark || '-'}</TableCell>
+                                          <TableCell className="py-1 text-[var(--color-text-3)] max-w-32 truncate">{record.remark || '-'}</TableCell>
                                         </TableRow>
                                       ))}
                                     </TableBody>
@@ -693,9 +693,9 @@ export default function WorkerSalaryQueryPage() {
                     })
                   ) : (
                     <TableRow>
-                      <TableCell colSpan={11} className="text-center py-12 text-gray-400">
+                      <TableCell colSpan={11} className="text-center py-12 text-[var(--color-text-3)]">
                         <div className="flex flex-col items-center gap-2">
-                          <FileSpreadsheet className="w-12 h-12 text-gray-300" />
+                          <FileSpreadsheet className="w-12 h-12 text-[var(--color-text-3)]" />
                           <p>暂无工资数据</p>
                           <p className="text-sm">请先在&quot;月度工资&quot;中录入工资数据</p>
                         </div>
@@ -710,7 +710,7 @@ export default function WorkerSalaryQueryPage() {
                       <TableCell></TableCell>
                       <TableCell className="text-right bg-blue-50">{formatNumber(stats.totalGrossPay)}</TableCell>
                       <TableCell className="text-right bg-purple-50">{formatNumber(stats.totalPaid)}</TableCell>
-                      <TableCell className={`text-right ${stats.totalUnpaid > 0 ? 'bg-red-50 text-red-600' : 'text-gray-500'}`}>
+                      <TableCell className={`text-right ${stats.totalUnpaid > 0 ? 'bg-red-50 text-red-600' : 'text-[var(--color-text-3)]'}`}>
                         {formatNumber(stats.totalUnpaid)}
                       </TableCell>
                       <TableCell className="text-right">{formatNumber(stats.totalTax)}</TableCell>

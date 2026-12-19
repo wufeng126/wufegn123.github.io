@@ -2015,3 +2015,79 @@ html { font-variant-numeric: tabular-nums; }
     page-break-inside: auto !important;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+ * UI 统一层 v1（2026-12 UI/UX 专项）
+ * 说明：历史页面曾用 slate/gray 硬编码灰阶，现已统一替换为设计 token。
+ * 本层只补充全局可访问性与表格规范工具类，不改变任何业务逻辑。
+ * ═══════════════════════════════════════════════════════════════════ */
+
+/* 1) 键盘焦点可见（鼠标点击不出现，Tab 导航清晰可见） */
+:where(a, button, [role="button"], [role="tab"], [role="menuitem"], summary, input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-primary, #165DFF);
+  outline-offset: 2px;
+}
+
+/* 2) 表格规范：给 <table> 或滚动容器加 .table-sticky 即固定表头 */
+.table-sticky thead tr,
+.table-sticky [data-slot="table-header"] tr {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--card, #fff);
+}
+.table-sticky thead th {
+  box-shadow: inset 0 -1px 0 var(--border, #E8EAED);
+}
+
+/* 3) 数字统一等宽（金额列可加 .num 右对齐 + 等宽） */
+.num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* 4) 统一卡片圆角/描边层级（新组件用） */
+.ui-card {
+  background: var(--card, #fff);
+  border: 1px solid var(--border, #E8EAED);
+  border-radius: 12px;
+}
+
+/* 5) 移动端触控目标：给行内图标按钮加 .touch-target 即保证 40px */
+@media (pointer: coarse) {
+  .touch-target {
+    min-width: 40px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* 6) 统一滚动条（细、浅灰，避免 Windows 默认粗滚动条破坏密度） */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #D1D5DB;
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #9CA3AF;
+}
+
+/* 7) 数字和标题平衡换行，避免长中文标题孤字 */
+h1, h2, h3 {
+  text-wrap: pretty;
+}
+
+/* 8) 设计 token 别名：Tailwind v4 @theme inline 不一定会把色板变量输出到 :root，
+      而多处代码使用了 var(--color-primary)/var(--color-muted)，这里补齐。 */
+:root {
+  --color-primary: var(--primary, #165DFF);
+  --color-muted: var(--muted, #F5F7F9);
+  --color-card: var(--card, #FFFFFF);
+  --color-destructive: var(--destructive, #F53F3F);
+}

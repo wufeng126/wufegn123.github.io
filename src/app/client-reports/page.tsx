@@ -427,8 +427,8 @@ export default function ClientReportsPage() {
     <div className="space-y-5">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div>
-          <h1 className="text-xl font-semibold text-gray-900 tracking-tight">产值结算</h1>
-          <p className="text-sm text-gray-500 mt-0.5">管理产值结算、开票金额、扣款和按比例付款</p>
+          <h1 className="text-xl font-semibold text-[var(--foreground)] tracking-tight">产值结算</h1>
+          <p className="text-sm text-[var(--color-text-3)] mt-0.5">管理产值结算、开票金额、扣款和按比例付款</p>
         </div>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:flex lg:flex-wrap lg:justify-end">
           <Button variant="outline" onClick={downloadTemplate} className="w-full lg:w-auto">
@@ -551,7 +551,7 @@ export default function ClientReportsPage() {
                       onChange={(e) => setNewForm({ ...newForm, tax_rate: e.target.value })}
                       placeholder="如 9"
                     />
-                    <p className="text-xs mt-1 text-gray-400">默认从项目继承，可修改</p>
+                    <p className="text-xs mt-1 text-[var(--color-text-3)]">默认从项目继承，可修改</p>
                   </div>
                 </div>
                 <div>
@@ -680,7 +680,7 @@ export default function ClientReportsPage() {
               style={{ height: 320 }}
             />
           ) : (
-            <div className="text-center py-8 text-gray-500">暂无数据</div>
+            <div className="text-center py-8 text-[var(--color-text-3)]">暂无数据</div>
           )}
         </CardContent>
       </Card>
@@ -692,7 +692,7 @@ export default function ClientReportsPage() {
         </CardHeader>
         <CardContent>
           {loading ? (
-            <div className="text-center py-8 text-gray-500">加载中...</div>
+            <div className="text-center py-8 text-[var(--color-text-3)]">加载中...</div>
           ) : reports.length > 0 ? (
             <>
               <div className="hidden md:block overflow-x-auto">
@@ -741,10 +741,10 @@ export default function ClientReportsPage() {
                         <TableCell className="text-right text-red-600">
                           {formatCurrency(report.deduction_amount)}
                         </TableCell>
-                        <TableCell className="text-right text-gray-600">
+                        <TableCell className="text-right text-[var(--color-text-2)]">
                           {formatCurrency(report.proportional_payment)}
                         </TableCell>
-                        <TableCell className="text-gray-500">{report.remark || '-'}</TableCell>
+                        <TableCell className="text-[var(--color-text-3)]">{report.remark || '-'}</TableCell>
                         <TableCell className="text-center">
                           <div className="flex justify-center gap-2">
                             <Button
@@ -779,8 +779,8 @@ export default function ClientReportsPage() {
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <div className="truncate font-medium text-gray-900">{report.project_name}</div>
-                        <div className="mt-1 text-xs text-gray-500">{report.report_date?.split('T')[0] || '-'}</div>
+                        <div className="truncate font-medium text-[var(--foreground)]">{report.project_name}</div>
+                        <div className="mt-1 text-xs text-[var(--color-text-3)]">{report.report_date?.split('T')[0] || '-'}</div>
                       </div>
                       <span className="shrink-0 rounded px-2 py-0.5 text-xs" style={{ background: '#E8F3FF', color: '#165DFF' }}>
                         税率 {report.tax_rate || 9}%
@@ -804,11 +804,11 @@ export default function ClientReportsPage() {
                         <div className="mt-1 font-semibold text-orange-700">{formatNumber(report.tax_amount)}</div>
                       </div>
                     </div>
-                    <div className="mt-3 grid grid-cols-2 gap-2 text-sm text-gray-600">
+                    <div className="mt-3 grid grid-cols-2 gap-2 text-sm text-[var(--color-text-2)]">
                       <div>扣款：<span className="font-medium text-red-600">{formatCurrency(report.deduction_amount)}</span></div>
-                      <div>按比例付款：<span className="font-medium text-gray-900">{formatCurrency(report.proportional_payment)}</span></div>
+                      <div>按比例付款：<span className="font-medium text-[var(--foreground)]">{formatCurrency(report.proportional_payment)}</span></div>
                     </div>
-                    {report.remark && <div className="mt-2 text-xs text-gray-500">备注：{report.remark}</div>}
+                    {report.remark && <div className="mt-2 text-xs text-[var(--color-text-3)]">备注：{report.remark}</div>}
                     <div className="mt-3 grid grid-cols-2 gap-2 border-t pt-3 sm:flex sm:justify-end">
                       <Button variant="outline" size="sm" onClick={() => handleEdit(report)} className="h-8">
                         <Pencil className="mr-1 h-3.5 w-3.5" />
@@ -824,7 +824,7 @@ export default function ClientReportsPage() {
               </div>
             </>
           ) : (
-            <div className="text-center py-8 text-gray-500">
+            <div className="text-center py-8 text-[var(--color-text-3)]">
               暂无结算数据
             </div>
           )}
@@ -897,10 +897,10 @@ export default function ClientReportsPage() {
             <DialogTitle>编辑产值结算</DialogTitle>
           </DialogHeader>
           <div className="space-y-4 py-4">
-            <div className="p-3 rounded-lg bg-gray-50 border">
+            <div className="p-3 rounded-lg bg-[var(--color-muted)] border">
               <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">项目：</span>
-                <span className="font-medium text-gray-900">{editingReport?.project_name}</span>
+                <span className="text-sm text-[var(--color-text-2)]">项目：</span>
+                <span className="font-medium text-[var(--foreground)]">{editingReport?.project_name}</span>
               </div>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">

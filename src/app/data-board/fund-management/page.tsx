@@ -476,12 +476,12 @@ export default function FundManagementDashboard() {
                     </td>
                     <td className="px-4 py-3 text-right tabular-nums">{formatCurrency(row.settlement)}</td>
                     <td className="px-4 py-3 text-right tabular-nums text-green-600">{formatCurrency(row.payment)}</td>
-                    <td className={`px-4 py-3 text-right tabular-nums ${row.unpaid > 0 ? 'text-red-600 font-medium' : 'text-gray-500'}`}>
+                    <td className={`px-4 py-3 text-right tabular-nums ${row.unpaid > 0 ? 'text-red-600 font-medium' : 'text-[var(--color-text-3)]'}`}>
                       {formatCurrency(row.unpaid)}
                     </td>
                     <td className="px-4 py-3 text-right">
                       <div className="flex items-center justify-end gap-2">
-                        <div className="w-16 bg-gray-200 rounded-full h-1.5">
+                        <div className="w-16 bg-[var(--border)] rounded-full h-1.5">
                           <div
                             className={`h-1.5 rounded-full ${paymentRate >= 100 ? 'bg-green-500' : paymentRate >= 50 ? 'bg-yellow-500' : 'bg-red-500'}`}
                             style={{ width: `${Math.min(paymentRate, 100)}%` }}
@@ -514,7 +514,7 @@ export default function FundManagementDashboard() {
                 <td className="px-4 py-3">合计</td>
                 <td className="px-4 py-3 text-right tabular-nums">{formatCurrency(stats.totalSettlement)}</td>
                 <td className="px-4 py-3 text-right tabular-nums text-green-600">{formatCurrency(stats.totalPayment)}</td>
-                <td className={`px-4 py-3 text-right tabular-nums ${stats.totalUnpaid > 0 ? 'text-red-600' : 'text-gray-500'}`}>
+                <td className={`px-4 py-3 text-right tabular-nums ${stats.totalUnpaid > 0 ? 'text-red-600' : 'text-[var(--color-text-3)]'}`}>
                   {formatCurrency(stats.totalUnpaid)}
                 </td>
                 <td className="px-4 py-3 text-right tabular-nums">{stats.avgPaymentRate.toFixed(1)}%</td>
@@ -567,11 +567,11 @@ export default function FundManagementDashboard() {
                     <div className="mt-1 font-semibold text-red-700">{formatCurrency(row.unpaid)}</div>
                   </div>
                   <div className="rounded bg-muted/50 p-2">
-                    <div className="text-gray-500">状态</div>
+                    <div className="text-[var(--color-text-3)]">状态</div>
                     <div className="mt-1 font-semibold">{row.unpaid <= 0 ? '已结清' : '待回款'}</div>
                   </div>
                 </div>
-                <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-gray-200">
+                <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[var(--border)]">
                   <div
                     className={`h-full rounded-full ${paymentRate >= 100 ? 'bg-green-500' : paymentRate >= 50 ? 'bg-yellow-500' : 'bg-red-500'}`}
                     style={{ width: `${Math.min(paymentRate, 100)}%` }}

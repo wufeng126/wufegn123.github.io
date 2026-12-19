@@ -162,8 +162,8 @@ function MixerLoading({ label }: { label?: string }) {
   return (
     <div className="flex flex-col items-center gap-3">
       <div className="relative h-16 w-16" style={{ animation: "bl-mixer-rock 1.2s ease-in-out infinite", transformOrigin: "50% 100%" }}>
-        <div className="absolute inset-0 flex items-center justify-center rounded-full border-4 border-slate-300">
-          <div className="h-6 w-6 rounded-full bg-slate-200" style={{ background: "repeating-conic-gradient(#CBD5E1 0 15%, #94A3B8 15% 30%)" }} />
+        <div className="absolute inset-0 flex items-center justify-center rounded-full border-4 border-[var(--border)]">
+          <div className="h-6 w-6 rounded-full bg-[var(--border)]" style={{ background: "repeating-conic-gradient(#CBD5E1 0 15%, #94A3B8 15% 30%)" }} />
         </div>
         <div className="absolute left-1/2 top-0 h-3 w-2 -translate-x-1/2 rounded-t bg-slate-400" />
       </div>

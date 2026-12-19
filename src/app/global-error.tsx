@@ -46,21 +46,21 @@ export default function GlobalError({
 
   return (
     <html lang="zh-CN">
-      <body className="min-h-screen bg-slate-50 text-slate-900">
+      <body className="min-h-screen bg-[var(--color-muted)] text-[var(--foreground)]">
         <main className="flex min-h-screen items-center justify-center px-6 py-12">
-          <section className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+          <section className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-white p-8 text-center shadow-sm">
             <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-amber-50 text-amber-600">
               !
             </div>
             <h1 className="text-lg font-semibold">页面暂时没有加载完成</h1>
-            <p className="mt-2 text-sm leading-6 text-slate-500">
+            <p className="mt-2 text-sm leading-6 text-[var(--color-text-3)]">
               可能是网络波动或页面刚完成更新，请重新加载后继续使用。
             </p>
             <div className="mt-6 flex justify-center gap-3">
               <button
                 type="button"
                 onClick={() => reset()}
-                className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+                className="rounded-lg border border-[var(--border)] px-4 py-2 text-sm font-medium text-[var(--color-text-2)] transition hover:bg-[var(--color-muted)]"
               >
                 重试
               </button>

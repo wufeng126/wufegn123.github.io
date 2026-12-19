@@ -88,11 +88,11 @@ function getWeatherIcon(condition: string | null | undefined) {
 }
 
 function getWeatherColor(condition: string | null | undefined) {
-  if (!condition) return 'text-slate-400';
+  if (!condition) return 'text-[var(--color-text-3)]';
   if (condition.includes('晴')) return 'text-amber-500';
   if (condition.includes('雨') || condition.includes('雪')) return 'text-blue-500';
   if (condition.includes('雷')) return 'text-violet-500';
-  return 'text-slate-400';
+  return 'text-[var(--color-text-3)]';
 }
 
 type Project = {
@@ -134,15 +134,15 @@ function getPrimaryLogId(day: CalendarDay) {
 function CalendarMetric({
   label,
   value,
-  tone = 'text-slate-950',
+  tone = 'text-[var(--foreground)]',
 }: {
   label: string;
   value: string | number;
   tone?: string;
 }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white px-3 py-3 shadow-sm">
-      <div className="text-xs font-medium text-slate-500">{label}</div>
+    <div className="rounded-xl border border-[var(--border)] bg-white px-3 py-3 shadow-sm">
+      <div className="text-xs font-medium text-[var(--color-text-3)]">{label}</div>
       <div className={`mt-1 text-xl font-semibold tabular-nums ${tone}`}>{value}</div>
     </div>
   );
@@ -156,7 +156,7 @@ function LegendItem({
   label: string;
 }) {
   return (
-    <span className="inline-flex items-center gap-1.5 text-xs text-slate-500">
+    <span className="inline-flex items-center gap-1.5 text-xs text-[var(--color-text-3)]">
       <span className={`h-2.5 w-2.5 rounded-sm ring-1 ${className}`} />
       {label}
     </span>
@@ -305,10 +305,10 @@ export default function ConstructionLogCalendar() {
   const selectedTemperature = selectedDay ? getDayTemperature(selectedDay) : null;
 
   return (
-    <div className="mx-auto max-w-[1360px] space-y-5 p-3 text-slate-700 sm:p-4 md:p-6">
-      <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-        <div className="border-b border-slate-100 bg-slate-50/80 px-4 py-3 sm:px-5">
-          <div className="inline-flex items-center gap-2 text-sm font-semibold text-slate-950">
+    <div className="mx-auto max-w-[1360px] space-y-5 p-3 text-[var(--color-text-2)] sm:p-4 md:p-6">
+      <section className="overflow-hidden rounded-xl border border-[var(--border)] bg-white shadow-sm">
+        <div className="border-b border-[var(--border)] bg-[var(--color-muted)]/80 px-4 py-3 sm:px-5">
+          <div className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--foreground)]">
             <CalendarDays className="h-4 w-4 text-blue-600" strokeWidth={1.8} />
             日历视图
           </div>
@@ -316,8 +316,8 @@ export default function ConstructionLogCalendar() {
         <div className="p-4 sm:p-5">
         <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
           <div className="min-w-0">
-            <h2 className="text-lg font-semibold text-slate-950">{selectedProjectName || '选择项目查看施工日志日历'}</h2>
-            <p className="mt-1 text-sm text-slate-500">{selectedProjectId ? `${selectedMonthLabel}，按日期查看提交、风险和出勤情况` : '先选择项目，再查看当月每一天的记录状态'}</p>
+            <h2 className="text-lg font-semibold text-[var(--foreground)]">{selectedProjectName || '选择项目查看施工日志日历'}</h2>
+            <p className="mt-1 text-sm text-[var(--color-text-3)]">{selectedProjectId ? `${selectedMonthLabel}，按日期查看提交、风险和出勤情况` : '先选择项目，再查看当月每一天的记录状态'}</p>
           </div>
 
           <div className="grid gap-2 md:grid-cols-[minmax(220px,320px)_auto]">
@@ -327,18 +327,18 @@ export default function ConstructionLogCalendar() {
                 setSelectedProjectId(e.target.value);
                 setSelectedDay(null);
               }}
-              className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              className="h-10 rounded-lg border border-[var(--border)] bg-white px-3 text-sm text-[var(--color-text-2)] outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
             >
               <option value="">请选择项目</option>
               {projects.map((p) => (
                 <option key={p.id} value={p.id}>{p.name}</option>
               ))}
             </select>
-            <div className="flex items-center rounded-lg bg-slate-100 p-1">
+            <div className="flex items-center rounded-lg bg-[var(--color-muted)] p-1">
               <button
                 type="button"
                 onClick={handlePrevMonth}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-500 transition hover:bg-white hover:text-slate-950"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[var(--color-text-3)] transition hover:bg-white hover:text-[var(--foreground)]"
                 aria-label="上个月"
               >
                 <ChevronLeft className="h-4 w-4" strokeWidth={1.8} />
@@ -346,14 +346,14 @@ export default function ConstructionLogCalendar() {
               <button
                 type="button"
                 onClick={handleToday}
-                className="h-8 rounded-md px-3 text-xs font-medium text-slate-600 transition hover:bg-white hover:text-blue-700"
+                className="h-8 rounded-md px-3 text-xs font-medium text-[var(--color-text-2)] transition hover:bg-white hover:text-blue-700"
               >
                 今天
               </button>
               <button
                 type="button"
                 onClick={handleNextMonth}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-500 transition hover:bg-white hover:text-slate-950"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[var(--color-text-3)] transition hover:bg-white hover:text-[var(--foreground)]"
                 aria-label="下个月"
               >
                 <ChevronRight className="h-4 w-4" strokeWidth={1.8} />
@@ -371,17 +371,17 @@ export default function ConstructionLogCalendar() {
       )}
 
       {!selectedProjectId ? (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">
-          <CalendarDays className="mx-auto h-10 w-10 text-slate-300" strokeWidth={1.6} />
-          <p className="mt-3 text-sm font-medium text-slate-700">请选择项目</p>
-          <p className="mt-1 text-xs text-slate-500">选择后会展示该项目当月施工日志提交情况。</p>
+        <div className="rounded-xl border border-dashed border-[var(--border)] bg-white p-10 text-center">
+          <CalendarDays className="mx-auto h-10 w-10 text-[var(--color-text-3)]" strokeWidth={1.6} />
+          <p className="mt-3 text-sm font-medium text-[var(--color-text-2)]">请选择项目</p>
+          <p className="mt-1 text-xs text-[var(--color-text-3)]">选择后会展示该项目当月施工日志提交情况。</p>
         </div>
       ) : loading ? (
         <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
           {[0, 1, 2, 3, 4].map(item => (
-            <div key={item} className="h-[82px] animate-pulse rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
-              <div className="h-3 w-16 rounded bg-slate-100" />
-              <div className="mt-3 h-6 w-12 rounded bg-slate-200" />
+            <div key={item} className="h-[82px] animate-pulse rounded-xl border border-[var(--border)] bg-white p-3 shadow-sm">
+              <div className="h-3 w-16 rounded bg-[var(--color-muted)]" />
+              <div className="mt-3 h-6 w-12 rounded bg-[var(--border)]" />
             </div>
           ))}
         </div>
@@ -397,27 +397,27 @@ export default function ConstructionLogCalendar() {
 
       {selectedProjectId && (
         <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
-          <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-            <div className="flex flex-col gap-3 border-b border-slate-100 bg-slate-50/80 px-4 py-3 md:flex-row md:items-center md:justify-between">
+          <section className="overflow-hidden rounded-xl border border-[var(--border)] bg-white shadow-sm">
+            <div className="flex flex-col gap-3 border-b border-[var(--border)] bg-[var(--color-muted)]/80 px-4 py-3 md:flex-row md:items-center md:justify-between">
               <div className="flex items-center gap-2">
-                <h3 className="text-sm font-semibold text-slate-950">{selectedMonthLabel}</h3>
-                {loading && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-500">加载中...</span>}
+                <h3 className="text-sm font-semibold text-[var(--foreground)]">{selectedMonthLabel}</h3>
+                {loading && <span className="rounded-full bg-[var(--color-muted)] px-2 py-0.5 text-xs text-[var(--color-text-3)]">加载中...</span>}
               </div>
               <div className="flex flex-wrap gap-3">
                 <LegendItem className="bg-emerald-100 ring-emerald-200" label="已提交" />
                 <LegendItem className="bg-amber-100 ring-amber-200" label="未提交" />
                 <LegendItem className="bg-rose-100 ring-rose-200" label="有风险" />
-                <LegendItem className="bg-slate-100 ring-slate-200" label="暂无记录" />
+                <LegendItem className="bg-[var(--color-muted)] ring-[var(--border)]" label="暂无记录" />
               </div>
             </div>
 
             <div className="overflow-x-auto">
             <div className="min-w-[680px]">
-            <div className="grid grid-cols-7 border-b border-slate-100 bg-slate-50">
+            <div className="grid grid-cols-7 border-b border-[var(--border)] bg-[var(--color-muted)]">
               {WEEKDAYS.map((day, i) => (
                 <div
                   key={day}
-                  className={`py-2 text-center text-xs font-medium ${i === 0 || i === 6 ? 'text-slate-400' : 'text-slate-500'}`}
+                  className={`py-2 text-center text-xs font-medium ${i === 0 || i === 6 ? 'text-[var(--color-text-3)]' : 'text-[var(--color-text-3)]'}`}
                 >
                   {day}
                 </div>
@@ -426,17 +426,17 @@ export default function ConstructionLogCalendar() {
 
             <div className="grid grid-cols-7">
               {loading ? (
-                <div className="col-span-7 grid grid-cols-7 gap-px bg-slate-100 p-px">
+                <div className="col-span-7 grid grid-cols-7 gap-px bg-[var(--color-muted)] p-px">
                   {Array.from({ length: 35 }).map((_, item) => (
                     <div key={item} className="min-h-[108px] animate-pulse bg-white p-2">
-                      <div className="h-5 w-6 rounded bg-slate-100" />
-                      <div className="mt-3 h-5 w-16 rounded bg-slate-100" />
+                      <div className="h-5 w-6 rounded bg-[var(--color-muted)]" />
+                      <div className="mt-3 h-5 w-16 rounded bg-[var(--color-muted)]" />
                     </div>
                   ))}
                 </div>
               ) : calendarGrid.map((day, i) => {
                 if (!day) {
-                  return <div key={`empty-${i}`} className="min-h-[112px] border-b border-r border-slate-100 bg-slate-50/70" />;
+                  return <div key={`empty-${i}`} className="min-h-[112px] border-b border-r border-[var(--border)] bg-[var(--color-muted)]/70" />;
                 }
 
                 const riskCount = getDayRiskCount(day);
@@ -447,7 +447,7 @@ export default function ConstructionLogCalendar() {
                 const hasRisk = riskCount > 0;
                 const hasLate = Boolean(day.isLate);
                 const isSelected = selectedDay?.date === day.date;
-                let cellClass = 'bg-white hover:bg-slate-50';
+                let cellClass = 'bg-white hover:bg-[var(--color-muted)]';
                 if (day.hasLog) cellClass = hasRisk ? 'bg-rose-50/70 hover:bg-rose-50' : 'bg-emerald-50/60 hover:bg-emerald-50';
                 else if (isPast(day.date)) cellClass = 'bg-amber-50/60 hover:bg-amber-50';
                 if (isSelected) cellClass += ' shadow-[inset_0_0_0_2px_rgb(37,99,235)]';
@@ -456,11 +456,11 @@ export default function ConstructionLogCalendar() {
                   <button
                     key={day.date}
                     type="button"
-                    className={`min-h-[108px] border-b border-r border-slate-100 p-2 text-left transition ${cellClass}`}
+                    className={`min-h-[108px] border-b border-r border-[var(--border)] p-2 text-left transition ${cellClass}`}
                     onClick={() => setSelectedDay(day)}
                   >
                     <div className="flex items-center justify-between gap-1">
-                      <span className={`inline-flex h-6 min-w-6 items-center justify-center rounded-md text-sm font-semibold tabular-nums ${isToday(day.date) ? 'bg-blue-600 px-1.5 text-white' : 'text-slate-700'}`}>
+                      <span className={`inline-flex h-6 min-w-6 items-center justify-center rounded-md text-sm font-semibold tabular-nums ${isToday(day.date) ? 'bg-blue-600 px-1.5 text-white' : 'text-[var(--color-text-2)]'}`}>
                         {day.day}
                       </span>
                       {weather && (
@@ -479,13 +479,13 @@ export default function ConstructionLogCalendar() {
                             {hasRisk ? `${riskCount}条风险` : hasLate ? '补交' : '已提交'}
                           </span>
                           {logCount > 1 && (
-                            <span className="flex items-center gap-1 text-xs text-slate-500">
+                            <span className="flex items-center gap-1 text-xs text-[var(--color-text-3)]">
                               <FileText className="h-3 w-3" strokeWidth={1.8} />
                               {logCount}条
                             </span>
                           )}
                           {headcount > 0 && (
-                            <span className="flex items-center gap-1 text-xs text-slate-500">
+                            <span className="flex items-center gap-1 text-xs text-[var(--color-text-3)]">
                               <Users className="h-3 w-3" strokeWidth={1.8} />
                               {headcount}人
                             </span>
@@ -494,7 +494,7 @@ export default function ConstructionLogCalendar() {
                       ) : isPast(day.date) ? (
                         <span className="inline-flex rounded-md bg-amber-100 px-1.5 py-0.5 text-[11px] font-medium text-amber-700">未提交</span>
                       ) : (
-                        <span className="inline-flex rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] text-slate-500">暂无记录</span>
+                        <span className="inline-flex rounded-md bg-[var(--color-muted)] px-1.5 py-0.5 text-[11px] text-[var(--color-text-3)]">暂无记录</span>
                       )}
                     </div>
                   </button>
@@ -505,15 +505,15 @@ export default function ConstructionLogCalendar() {
             </div>
           </section>
 
-          <aside className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm xl:sticky xl:top-4 xl:self-start">
-            <div className="border-b border-slate-100 bg-slate-50/80 px-4 py-3">
+          <aside className="overflow-hidden rounded-xl border border-[var(--border)] bg-white shadow-sm xl:sticky xl:top-4 xl:self-start">
+            <div className="border-b border-[var(--border)] bg-[var(--color-muted)]/80 px-4 py-3">
               <div className="flex items-center justify-between gap-3">
-                <div className="text-sm font-semibold text-slate-950">日期详情</div>
+                <div className="text-sm font-semibold text-[var(--foreground)]">日期详情</div>
                 {selectedDay && (
                   <button
                     type="button"
                     onClick={() => setSelectedDay(null)}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-white hover:text-slate-700"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--color-text-3)] transition hover:bg-white hover:text-[var(--color-text-2)]"
                     aria-label="关闭日期详情"
                   >
                     <X className="h-4 w-4" strokeWidth={1.8} />
@@ -526,33 +526,33 @@ export default function ConstructionLogCalendar() {
               <div className="space-y-4">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="text-xs text-slate-500">当前日期</p>
-                    <h3 className="mt-1 text-lg font-semibold text-slate-950">{selectedDay.date}</h3>
+                    <p className="text-xs text-[var(--color-text-3)]">当前日期</p>
+                    <h3 className="mt-1 text-lg font-semibold text-[var(--foreground)]">{selectedDay.date}</h3>
                   </div>
                 </div>
 
                 {selectedDay.hasLog && selectedLogId ? (
                   <>
-                    <div className="space-y-2 rounded-lg bg-slate-50/80 p-3 text-sm ring-1 ring-slate-200">
+                    <div className="space-y-2 rounded-lg bg-[var(--color-muted)]/80 p-3 text-sm ring-1 ring-[var(--border)]">
                       <div className="flex items-center justify-between">
-                        <span className="text-slate-500">状态</span>
+                        <span className="text-[var(--color-text-3)]">状态</span>
                         <span className={`rounded-full px-2 py-0.5 text-xs font-medium ring-1 ${selectedRiskCount > 0 ? 'bg-rose-50 text-rose-700 ring-rose-100' : 'bg-emerald-50 text-emerald-700 ring-emerald-100'}`}>
                           {selectedRiskCount > 0 ? '有风险' : selectedDay.isLate ? '补交' : '已提交'}
                         </span>
                       </div>
                       <div className="flex items-center justify-between">
-                        <span className="text-slate-500">日志</span>
-                        <span className="font-medium text-slate-900">{getDayLogCount(selectedDay)} 条</span>
+                        <span className="text-[var(--color-text-3)]">日志</span>
+                        <span className="font-medium text-[var(--foreground)]">{getDayLogCount(selectedDay)} 条</span>
                       </div>
                       {selectedHeadcount > 0 && (
                         <div className="flex items-center justify-between">
-                          <span className="text-slate-500">出勤</span>
-                          <span className="font-medium text-slate-900">{selectedHeadcount} 人</span>
+                          <span className="text-[var(--color-text-3)]">出勤</span>
+                          <span className="font-medium text-[var(--foreground)]">{selectedHeadcount} 人</span>
                         </div>
                       )}
                       {selectedWeather && (
                         <div className="flex items-center justify-between">
-                          <span className="text-slate-500">天气</span>
+                          <span className="text-[var(--color-text-3)]">天气</span>
                           <span className={getWeatherColor(selectedWeather)}>
                             {selectedWeather}
                             {selectedTemperature != null && ` ${selectedTemperature}°C`}
@@ -568,21 +568,21 @@ export default function ConstructionLogCalendar() {
                     </div>
                     {selectedLogs.length > 1 && (
                       <div className="space-y-2">
-                        <p className="text-xs font-medium text-slate-500">当天日志</p>
+                        <p className="text-xs font-medium text-[var(--color-text-3)]">当天日志</p>
                         <div className="space-y-2">
                           {selectedLogs.map((log) => (
                             <Link
                               key={log.id}
                               href={`/construction-logs/${log.id}`}
-                              className="block rounded-lg border border-slate-200 bg-white p-3 text-sm transition hover:border-blue-200 hover:bg-blue-50"
+                              className="block rounded-lg border border-[var(--border)] bg-white p-3 text-sm transition hover:border-blue-200 hover:bg-blue-50"
                             >
                               <div className="flex items-center justify-between gap-2">
-                                <span className="font-medium text-slate-900">{log.userName || '提交人'}</span>
-                                <span className={`rounded-full px-2 py-0.5 text-[11px] ${log.hasRisk ? 'bg-rose-50 text-rose-700' : 'bg-slate-100 text-slate-500'}`}>
+                                <span className="font-medium text-[var(--foreground)]">{log.userName || '提交人'}</span>
+                                <span className={`rounded-full px-2 py-0.5 text-[11px] ${log.hasRisk ? 'bg-rose-50 text-rose-700' : 'bg-[var(--color-muted)] text-[var(--color-text-3)]'}`}>
                                   {log.hasRisk ? '风险' : log.submissionStatus === 'late' ? '补交' : log.status || '已提交'}
                                 </span>
                               </div>
-                              <p className="mt-2 line-clamp-2 text-xs leading-5 text-slate-500">{log.content || '暂无施工内容摘要'}</p>
+                              <p className="mt-2 line-clamp-2 text-xs leading-5 text-[var(--color-text-3)]">{log.content || '暂无施工内容摘要'}</p>
                             </Link>
                           ))}
                         </div>
@@ -598,7 +598,7 @@ export default function ConstructionLogCalendar() {
                   </>
                 ) : (
                   <>
-                    <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50 p-4 text-sm text-slate-500">
+                    <div className="rounded-lg border border-dashed border-[var(--border)] bg-[var(--color-muted)] p-4 text-sm text-[var(--color-text-3)]">
                       {isPast(selectedDay.date) ? '这一天还没有施工日志记录。' : '这一天暂时没有记录，可直接创建日志。'}
                     </div>
                     {!isPast(selectedDay.date) && (
@@ -615,9 +615,9 @@ export default function ConstructionLogCalendar() {
               </div>
             ) : (
               <div className="py-8 text-center">
-                <CalendarDays className="mx-auto h-9 w-9 text-slate-300" strokeWidth={1.6} />
-                <p className="mt-3 text-sm font-medium text-slate-700">点击日期查看详情</p>
-                <p className="mt-1 text-xs leading-5 text-slate-500">可以快速查看当天是否提交、是否存在风险，以及进入日志详情。</p>
+                <CalendarDays className="mx-auto h-9 w-9 text-[var(--color-text-3)]" strokeWidth={1.6} />
+                <p className="mt-3 text-sm font-medium text-[var(--color-text-2)]">点击日期查看详情</p>
+                <p className="mt-1 text-xs leading-5 text-[var(--color-text-3)]">可以快速查看当天是否提交、是否存在风险，以及进入日志详情。</p>
               </div>
             )}
             </div>

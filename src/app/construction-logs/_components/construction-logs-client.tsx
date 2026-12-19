@@ -142,7 +142,7 @@ function riskBadgeClass(level?: RiskLevel | null) {
 function statusClass(status: WorkflowStatus) {
   if (status === 'pending') return 'border-amber-200 bg-amber-50 text-amber-700';
   if (status === 'confirmed') return 'border-emerald-200 bg-emerald-50 text-emerald-700';
-  return 'border-slate-200 bg-slate-100 text-slate-600';
+  return 'border-[var(--border)] bg-[var(--color-muted)] text-[var(--color-text-2)]';
 }
 
 function riskLevelWeight(level?: RiskLevel | null) {
@@ -160,7 +160,7 @@ function logStatusLabel(log: LogItem) {
 
 function logStatusClass(log: LogItem) {
   if (log.status === 'pending') return 'bg-blue-50 text-blue-700 ring-1 ring-blue-100';
-  if (log.status === 'cancelled') return 'bg-slate-100 text-slate-500 ring-1 ring-slate-200';
+  if (log.status === 'cancelled') return 'bg-[var(--color-muted)] text-[var(--color-text-3)] ring-1 ring-[var(--border)]';
   return log.submission_status === 'late' ? 'bg-amber-50 text-amber-700 ring-1 ring-amber-100' : 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100';
 }
 
@@ -281,12 +281,12 @@ function MetricItem({
   tone: string;
 }) {
   return (
-    <div className="rounded-xl bg-white px-4 py-3 shadow-sm ring-1 ring-slate-200/80">
+    <div className="rounded-xl bg-white px-4 py-3 shadow-sm ring-1 ring-[var(--border)]/80">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-medium text-slate-500">{label}</span>
+        <span className="text-xs font-medium text-[var(--color-text-3)]">{label}</span>
         <Icon className={`h-4 w-4 ${tone}`} strokeWidth={1.8} />
       </div>
-      <p className="mt-1 text-xl font-semibold tabular-nums text-slate-950">{value}</p>
+      <p className="mt-1 text-xl font-semibold tabular-nums text-[var(--foreground)]">{value}</p>
     </div>
   );
 }
@@ -307,7 +307,7 @@ function TabButton({
       className={`inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium transition ${
         active
           ? 'bg-blue-600 text-white shadow-sm'
-          : 'text-slate-500 hover:bg-white hover:text-slate-950'
+          : 'text-[var(--color-text-3)] hover:bg-white hover:text-[var(--foreground)]'
       } focus:outline-none focus:ring-2 focus:ring-blue-100`}
     >
       <Icon className="h-4 w-4" strokeWidth={1.8} />
@@ -735,17 +735,17 @@ export default function ConstructionLogsClient() {
   }
 
   return (
-    <div className="mobile-task-page construction-log-list-page min-h-full bg-transparent p-3 text-slate-950 sm:p-4 md:p-6">
+    <div className="mobile-task-page construction-log-list-page min-h-full bg-transparent p-3 text-[var(--foreground)] sm:p-4 md:p-6">
       <div className="mx-auto max-w-[1280px] space-y-6">
-        <header className="mobile-page-header rounded-xl border border-slate-200 bg-white px-4 py-4 shadow-sm sm:px-5">
+        <header className="mobile-page-header rounded-xl border border-[var(--border)] bg-white px-4 py-4 shadow-sm sm:px-5">
           <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
             <div className="min-w-0">
-              <div className="flex items-center gap-2 text-xs text-slate-500">
+              <div className="flex items-center gap-2 text-xs text-[var(--color-text-3)]">
                 <ClipboardList className="h-3.5 w-3.5" strokeWidth={1.8} />
                 <span>施工管理 / 现场记录</span>
               </div>
-              <h1 className="mt-2 text-2xl font-semibold tracking-normal text-slate-950 md:text-3xl">施工日志</h1>
-              <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">现场记录、风险提醒、提交统计集中查看，最新记录和待确认风险优先展示。</p>
+              <h1 className="mt-2 text-2xl font-semibold tracking-normal text-[var(--foreground)] md:text-3xl">施工日志</h1>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--color-text-3)]">现场记录、风险提醒、提交统计集中查看，最新记录和待确认风险优先展示。</p>
             </div>
             <div className="mobile-hero-actions grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
             <Link href="/construction-logs/scan" className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-blue-200 bg-white px-4 text-sm font-medium text-blue-700 shadow-sm transition hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-100">
@@ -767,12 +767,12 @@ export default function ConstructionLogsClient() {
         </section>
 
         {message && (
-          <div className="rounded-lg border border-blue-100 bg-white px-4 py-3 text-sm text-slate-600">
+          <div className="rounded-lg border border-blue-100 bg-white px-4 py-3 text-sm text-[var(--color-text-2)]">
             {message}
           </div>
         )}
 
-        <div className="mobile-tab-strip overflow-x-auto rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
+        <div className="mobile-tab-strip overflow-x-auto rounded-xl border border-[var(--border)] bg-white p-1 shadow-sm">
           <div className="flex min-w-max gap-1">
           {RISK_POOL_ENABLED && (<TabButton active={tab === 'risks'} onClick={() => setTab('risks')} icon={AlertTriangle}>风险池</TabButton>)}
           <TabButton active={tab === 'stats'} onClick={() => setTab('stats')} icon={BarChart3}>提交统计</TabButton>
@@ -785,11 +785,11 @@ export default function ConstructionLogsClient() {
 
         {RISK_POOL_ENABLED && tab === 'risks' && (
           <div className="space-y-3">
-            <section className="mobile-filter-panel overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-              <div className="flex flex-col gap-3 border-b border-slate-100 bg-slate-50/80 px-4 py-3 lg:flex-row lg:items-center lg:justify-between">
+            <section className="mobile-filter-panel overflow-hidden rounded-xl border border-[var(--border)] bg-white shadow-sm">
+              <div className="flex flex-col gap-3 border-b border-[var(--border)] bg-[var(--color-muted)]/80 px-4 py-3 lg:flex-row lg:items-center lg:justify-between">
                 <div>
-                  <h2 className="font-semibold text-slate-950">风险提醒</h2>
-                  <p className="mt-1 text-xs text-slate-500">当前显示 {filteredRisks.length}/{risks.length} 条，待确认风险会优先排在前面</p>
+                  <h2 className="font-semibold text-[var(--foreground)]">风险提醒</h2>
+                  <p className="mt-1 text-xs text-[var(--color-text-3)]">当前显示 {filteredRisks.length}/{risks.length} 条，待确认风险会优先排在前面</p>
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-xs sm:flex sm:flex-wrap">
                   <span className="rounded-full bg-amber-50 px-3 py-1.5 font-medium text-amber-700 ring-1 ring-amber-100">待确认 {pendingRisks}</span>
@@ -800,19 +800,19 @@ export default function ConstructionLogsClient() {
                 <select
                   value={riskProjectId}
                   onChange={event => setRiskProjectId(event.target.value)}
-                  className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                  className="h-10 rounded-lg border border-[var(--border)] bg-white px-3 text-sm text-[var(--color-text-2)] outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 >
                   <option value="all">全部项目</option>
                   {projects.map(project => <option key={project.id} value={String(project.id)}>{project.name}</option>)}
                 </select>
-                <select value={riskStatus} onChange={event => setRiskStatus(event.target.value as 'all' | WorkflowStatus)} className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+                <select value={riskStatus} onChange={event => setRiskStatus(event.target.value as 'all' | WorkflowStatus)} className="h-10 rounded-lg border border-[var(--border)] bg-white px-3 text-sm text-[var(--color-text-2)] outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
                   <option value="all">全部状态</option>
                   {Object.entries(STATUS_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                 </select>
                 <select
                   value={riskLevelFilter}
                   onChange={event => setRiskLevelFilter(event.target.value as RiskLevelFilter)}
-                  className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                  className="h-10 rounded-lg border border-[var(--border)] bg-white px-3 text-sm text-[var(--color-text-2)] outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 >
                   <option value="all">全部等级</option>
                   <option value="high">高风险</option>
@@ -820,12 +820,12 @@ export default function ConstructionLogsClient() {
                   <option value="low">低风险</option>
                 </select>
                 <label className="relative block">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-text-3)]" />
                   <input
                     value={riskKeyword}
                     onChange={event => setRiskKeyword(event.target.value)}
                     placeholder="搜索项目、部位、内容、建议"
-                    className="h-10 w-full rounded-lg border border-slate-200 pl-9 pr-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    className="h-10 w-full rounded-lg border border-[var(--border)] pl-9 pr-3 text-sm text-[var(--color-text-2)] outline-none transition placeholder:text-[var(--color-text-3)] focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                   />
                 </label>
                 {hasActiveRiskFilter && (
@@ -836,7 +836,7 @@ export default function ConstructionLogsClient() {
                       setRiskLevelFilter('all');
                       setRiskKeyword('');
                     }}
-                    className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-600 transition hover:border-blue-200 hover:text-blue-700"
+                    className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[var(--border)] bg-white px-3 text-xs font-medium text-[var(--color-text-2)] transition hover:border-blue-200 hover:text-blue-700"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                     重置
@@ -846,18 +846,18 @@ export default function ConstructionLogsClient() {
             </section>
 
             {riskLoading ? (
-              <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">加载中...</div>
+              <div className="rounded-xl border border-[var(--border)] bg-white p-8 text-center text-sm text-[var(--color-text-3)]">加载中...</div>
             ) : risks.length === 0 ? (
-              <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">暂无符合条件的风险记录</div>
+              <div className="rounded-xl border border-[var(--border)] bg-white p-8 text-center text-sm text-[var(--color-text-3)]">暂无符合条件的风险记录</div>
             ) : filteredRisks.length === 0 ? (
-              <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">没有符合筛选条件的风险提醒</div>
+              <div className="rounded-xl border border-[var(--border)] bg-white p-8 text-center text-sm text-[var(--color-text-3)]">没有符合筛选条件的风险提醒</div>
             ) : filteredRisks.map(risk => {
               const isPending = risk.workflow_status === 'pending';
               return (
-              <div id={`risk-item-${risk.log_id}`} key={risk.log_id} className={`rounded-xl border border-l-4 bg-white p-4 shadow-sm transition ${isPending ? 'border-amber-200 border-l-amber-400 hover:border-amber-300 hover:bg-amber-50/20' : 'border-slate-200 border-l-slate-300 hover:border-blue-200 hover:border-l-blue-300'}`}>
+              <div id={`risk-item-${risk.log_id}`} key={risk.log_id} className={`rounded-xl border border-l-4 bg-white p-4 shadow-sm transition ${isPending ? 'border-amber-200 border-l-amber-400 hover:border-amber-300 hover:bg-amber-50/20' : 'border-[var(--border)] border-l-[var(--border)] hover:border-blue-200 hover:border-l-blue-300'}`}>
                 <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                   <div className="min-w-0 flex-1">
-                    <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                    <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-[var(--color-text-3)]">
                       <span className={`rounded-full border px-2 py-0.5 font-medium ${statusClass(risk.workflow_status)}`}>
                         {risk.workflow_status_label || STATUS_LABELS[risk.workflow_status]}
                       </span>
@@ -867,28 +867,28 @@ export default function ConstructionLogsClient() {
                         </span>
                       )}
                       <span>{risk.project_name}</span>
-                      <span className="h-3 w-px bg-slate-200" />
+                      <span className="h-3 w-px bg-[var(--border)]" />
                       <span>{risk.log_date}</span>
                       <span>{risk.location || '未填部位'}</span>
                     </div>
-                    <p className="text-base font-semibold text-slate-950">{risk.risk_summary || '施工日志风险提醒'}</p>
-                    <p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-600">{risk.content}</p>
+                    <p className="text-base font-semibold text-[var(--foreground)]">{risk.risk_summary || '施工日志风险提醒'}</p>
+                    <p className="mt-2 line-clamp-3 text-sm leading-6 text-[var(--color-text-2)]">{risk.content}</p>
                     {risk.issues && <p className="mt-2 text-sm text-rose-700">异常：{risk.issues}</p>}
                     <div className="mt-2 flex flex-wrap gap-2">
                       {risk.risk_types.map(type => (
-                        <span key={type} className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
+                        <span key={type} className="rounded-full bg-[var(--color-muted)] px-2.5 py-1 text-xs font-medium text-[var(--color-text-2)]">
                           {RISK_TYPE_LABELS[type] || type}
                         </span>
                       ))}
                     </div>
                     {risk.risk_recommendation && (
-                      <p className="mt-3 rounded-lg bg-slate-50 px-3 py-2 text-xs leading-5 text-slate-600 ring-1 ring-slate-200">
+                      <p className="mt-3 rounded-lg bg-[var(--color-muted)] px-3 py-2 text-xs leading-5 text-[var(--color-text-2)] ring-1 ring-[var(--border)]">
                         跟进建议：{risk.risk_recommendation}
                       </p>
                     )}
                   </div>
                   <div className="mobile-card-actions flex flex-col gap-2 md:min-w-[150px]">
-                    <Link href={`/construction-logs/${risk.log_id}`} className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 text-sm font-medium text-slate-600 transition hover:border-blue-200 hover:text-blue-700">
+                    <Link href={`/construction-logs/${risk.log_id}`} className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-[var(--border)] px-3 text-sm font-medium text-[var(--color-text-2)] transition hover:border-blue-200 hover:text-blue-700">
                       <Eye className="h-3.5 w-3.5" />
                       查看详情
                     </Link>
@@ -899,7 +899,7 @@ export default function ConstructionLogsClient() {
                     <button
                       disabled={actionBusy === risk.log_id || !isPending}
                       onClick={() => handleRiskAction(risk.log_id, 'ignore')}
-                      className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-500 transition hover:border-slate-300 hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-60"
+                      className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-[var(--border)] bg-white px-3 text-sm font-medium text-[var(--color-text-3)] transition hover:border-[var(--border)] hover:text-[var(--color-text-2)] disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       忽略（无影响）
                     </button>
@@ -913,39 +913,39 @@ export default function ConstructionLogsClient() {
 
         {tab === 'stats' && (
           <div className="space-y-4">
-            <section className="mobile-filter-panel overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-              <div className="flex flex-col gap-3 border-b border-slate-100 bg-slate-50/80 px-4 py-3 md:flex-row md:items-center md:justify-between">
+            <section className="mobile-filter-panel overflow-hidden rounded-xl border border-[var(--border)] bg-white shadow-sm">
+              <div className="flex flex-col gap-3 border-b border-[var(--border)] bg-[var(--color-muted)]/80 px-4 py-3 md:flex-row md:items-center md:justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-slate-600 ring-1 ring-slate-200">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-[var(--color-text-2)] ring-1 ring-[var(--border)]">
                     <BarChart3 className="h-4 w-4" strokeWidth={1.8} />
                   </span>
                   <div>
-                    <h2 className="text-sm font-semibold text-slate-950">施工日志完整率统计</h2>
-                    <p className="mt-0.5 text-xs text-slate-500">按项目和人员查看当月提交情况</p>
+                    <h2 className="text-sm font-semibold text-[var(--foreground)]">施工日志完整率统计</h2>
+                    <p className="mt-0.5 text-xs text-[var(--color-text-3)]">按项目和人员查看当月提交情况</p>
                   </div>
                 </div>
                 <div className="grid gap-2 sm:flex sm:flex-wrap">
-                  <select value={statsProjectId} onChange={event => setStatsProjectId(event.target.value)} className="h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 sm:w-auto">
+                  <select value={statsProjectId} onChange={event => setStatsProjectId(event.target.value)} className="h-9 w-full rounded-lg border border-[var(--border)] bg-white px-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 sm:w-auto">
                     <option value="all">全部项目</option>
                     {projects.map(project => <option key={project.id} value={String(project.id)}>{project.name}</option>)}
                   </select>
-                  <input type="month" value={month} onChange={event => setMonth(event.target.value)} className="h-9 w-full rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 sm:w-auto" />
+                  <input type="month" value={month} onChange={event => setMonth(event.target.value)} className="h-9 w-full rounded-lg border border-[var(--border)] px-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 sm:w-auto" />
                 </div>
               </div>
             </section>
 
-            <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-              <div className="flex items-center justify-between gap-3 border-b border-slate-100 bg-slate-50/80 px-4 py-3">
+            <section className="overflow-hidden rounded-xl border border-[var(--border)] bg-white shadow-sm">
+              <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--color-muted)]/80 px-4 py-3">
                 <div className="flex items-center gap-2">
                   <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                  <h3 className="text-sm font-semibold text-slate-950">按项目统计</h3>
+                  <h3 className="text-sm font-semibold text-[var(--foreground)]">按项目统计</h3>
                 </div>
-                <span className="text-xs text-slate-500">{projectStats.length} 个项目</span>
+                <span className="text-xs text-[var(--color-text-3)]">{projectStats.length} 个项目</span>
               </div>
               <div className="hidden overflow-x-auto md:block">
                 <table className="w-full min-w-[760px] text-sm">
                   <thead>
-                    <tr className="bg-slate-50 text-slate-500">
+                    <tr className="bg-[var(--color-muted)] text-[var(--color-text-3)]">
                       <th className="px-4 py-3 text-left font-medium">项目</th>
                       <th className="px-4 py-3 text-center font-medium">完整率</th>
                       <th className="px-4 py-3 text-center font-medium">提交天数</th>
@@ -956,62 +956,62 @@ export default function ConstructionLogsClient() {
                   </thead>
                   <tbody>
                     {loading ? (
-                      <tr><td colSpan={6} className="py-8 text-center text-slate-500">加载中...</td></tr>
+                      <tr><td colSpan={6} className="py-8 text-center text-[var(--color-text-3)]">加载中...</td></tr>
                     ) : projectStats.length === 0 ? (
-                      <tr><td colSpan={6} className="py-8 text-center text-slate-500">本月暂无项目提交记录</td></tr>
+                      <tr><td colSpan={6} className="py-8 text-center text-[var(--color-text-3)]">本月暂无项目提交记录</td></tr>
                     ) : projectStats.map(item => (
-                      <tr key={item.project_id} className="border-t border-slate-100 transition hover:bg-slate-50">
-                        <td className="px-4 py-3 font-medium text-slate-950">{item.project_name || projectNameById.get(Number(item.project_id)) || `项目${item.project_id}`}</td>
+                      <tr key={item.project_id} className="border-t border-[var(--border)] transition hover:bg-[var(--color-muted)]">
+                        <td className="px-4 py-3 font-medium text-[var(--foreground)]">{item.project_name || projectNameById.get(Number(item.project_id)) || `项目${item.project_id}`}</td>
                         <td className="px-4 py-3 text-center">
                           <span className={`inline-flex h-7 min-w-[48px] items-center justify-center rounded-full px-2 text-sm font-bold ${item.completeness_rate >= 90 ? 'bg-emerald-50 text-emerald-700' : item.completeness_rate >= 60 ? 'bg-amber-50 text-amber-700' : 'bg-rose-50 text-rose-700'}`}>
                             {item.completeness_rate}%
                           </span>
                         </td>
-                        <td className="px-4 py-3 text-center text-slate-600">{item.submitted_days}/{item.expected_days} 天</td>
+                        <td className="px-4 py-3 text-center text-[var(--color-text-2)]">{item.submitted_days}/{item.expected_days} 天</td>
                         <td className="px-4 py-3 text-center font-semibold text-blue-700">{item.count}</td>
-                        <td className="px-4 py-3 text-center">{(item.risk_count || 0) > 0 ? <span className="text-amber-700">{item.risk_count}</span> : <span className="text-xs text-slate-300">无</span>}</td>
-                        <td className="px-4 py-3 text-center text-slate-500">{item.last_date || '-'}</td>
+                        <td className="px-4 py-3 text-center">{(item.risk_count || 0) > 0 ? <span className="text-amber-700">{item.risk_count}</span> : <span className="text-xs text-[var(--color-text-3)]">无</span>}</td>
+                        <td className="px-4 py-3 text-center text-[var(--color-text-3)]">{item.last_date || '-'}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-              <div className="divide-y divide-slate-100 md:hidden">
+              <div className="divide-y divide-[var(--border)] md:hidden">
                 {loading ? (
-                  <div className="p-6 text-center text-sm text-slate-500">加载中...</div>
+                  <div className="p-6 text-center text-sm text-[var(--color-text-3)]">加载中...</div>
                 ) : projectStats.length === 0 ? (
-                  <div className="p-6 text-center text-sm text-slate-500">本月暂无项目提交记录</div>
+                  <div className="p-6 text-center text-sm text-[var(--color-text-3)]">本月暂无项目提交记录</div>
                 ) : projectStats.map(item => (
                   <article key={item.project_id} className="space-y-3 bg-white p-4">
                     <div className="flex items-start justify-between gap-3">
-                      <h4 className="min-w-0 font-medium text-slate-950">{item.project_name || projectNameById.get(Number(item.project_id)) || `项目${item.project_id}`}</h4>
+                      <h4 className="min-w-0 font-medium text-[var(--foreground)]">{item.project_name || projectNameById.get(Number(item.project_id)) || `项目${item.project_id}`}</h4>
                       <span className={`inline-flex h-7 shrink-0 items-center justify-center rounded-full px-2 text-sm font-bold ${item.completeness_rate >= 90 ? 'bg-emerald-50 text-emerald-700' : item.completeness_rate >= 60 ? 'bg-amber-50 text-amber-700' : 'bg-rose-50 text-rose-700'}`}>
                         {item.completeness_rate}%
                       </span>
                     </div>
                     <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-                      <div><dt className="text-xs text-slate-500">提交天数</dt><dd className="mt-0.5 text-slate-600">{item.submitted_days}/{item.expected_days} 天</dd></div>
-                      <div><dt className="text-xs text-slate-500">提交次数</dt><dd className="mt-0.5 font-semibold text-blue-700">{item.count}</dd></div>
-                      <div><dt className="text-xs text-slate-500">风险日志</dt><dd className="mt-0.5 text-amber-700">{item.risk_count || 0}</dd></div>
-                      <div><dt className="text-xs text-slate-500">最近提交</dt><dd className="mt-0.5 text-slate-600">{item.last_date || '-'}</dd></div>
+                      <div><dt className="text-xs text-[var(--color-text-3)]">提交天数</dt><dd className="mt-0.5 text-[var(--color-text-2)]">{item.submitted_days}/{item.expected_days} 天</dd></div>
+                      <div><dt className="text-xs text-[var(--color-text-3)]">提交次数</dt><dd className="mt-0.5 font-semibold text-blue-700">{item.count}</dd></div>
+                      <div><dt className="text-xs text-[var(--color-text-3)]">风险日志</dt><dd className="mt-0.5 text-amber-700">{item.risk_count || 0}</dd></div>
+                      <div><dt className="text-xs text-[var(--color-text-3)]">最近提交</dt><dd className="mt-0.5 text-[var(--color-text-2)]">{item.last_date || '-'}</dd></div>
                     </dl>
                   </article>
                 ))}
               </div>
             </section>
 
-            <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-              <div className="flex items-center justify-between gap-3 border-b border-slate-100 bg-slate-50/80 px-4 py-3">
+            <section className="overflow-hidden rounded-xl border border-[var(--border)] bg-white shadow-sm">
+              <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--color-muted)]/80 px-4 py-3">
                 <div className="flex items-center gap-2">
                   <span className="h-2 w-2 rounded-full bg-blue-500" />
-                  <h3 className="text-sm font-semibold text-slate-950">按人员统计</h3>
+                  <h3 className="text-sm font-semibold text-[var(--foreground)]">按人员统计</h3>
                 </div>
-                <span className="text-xs text-slate-500">{stats.length} 人</span>
+                <span className="text-xs text-[var(--color-text-3)]">{stats.length} 人</span>
               </div>
               <div className="hidden overflow-x-auto md:block">
                 <table className="w-full min-w-[820px] text-sm">
                   <thead>
-                    <tr className="bg-slate-50 text-slate-500">
+                    <tr className="bg-[var(--color-muted)] text-[var(--color-text-3)]">
                       <th className="px-4 py-3 text-left font-medium">排名</th>
                       <th className="px-4 py-3 text-left font-medium">姓名</th>
                       <th className="px-4 py-3 text-center font-medium">完整率</th>
@@ -1024,21 +1024,21 @@ export default function ConstructionLogsClient() {
                   </thead>
                   <tbody>
                     {loading ? (
-                      <tr><td colSpan={8} className="py-8 text-center text-slate-500">加载中...</td></tr>
+                      <tr><td colSpan={8} className="py-8 text-center text-[var(--color-text-3)]">加载中...</td></tr>
                     ) : stats.length === 0 ? (
-                      <tr><td colSpan={8} className="py-8 text-center text-slate-500">本月暂无提交记录</td></tr>
+                      <tr><td colSpan={8} className="py-8 text-center text-[var(--color-text-3)]">本月暂无提交记录</td></tr>
                     ) : stats.map((item, index) => {
                       const missing = formatMissingDays(item.missing_days);
                       return (
-                      <tr key={item.user_id} className="border-t border-slate-100 transition hover:bg-slate-50">
-                        <td className="px-4 py-3 text-slate-500">{index + 1}</td>
-                        <td className="px-4 py-3 font-medium text-slate-950">{item.user_name}</td>
+                      <tr key={item.user_id} className="border-t border-[var(--border)] transition hover:bg-[var(--color-muted)]">
+                        <td className="px-4 py-3 text-[var(--color-text-3)]">{index + 1}</td>
+                        <td className="px-4 py-3 font-medium text-[var(--foreground)]">{item.user_name}</td>
                         <td className="px-4 py-3 text-center">
                           <span className={`inline-flex h-7 min-w-[48px] items-center justify-center rounded-full px-2 text-sm font-bold ${(item.completeness_rate || 0) >= 90 ? 'bg-emerald-50 text-emerald-700' : (item.completeness_rate || 0) >= 60 ? 'bg-amber-50 text-amber-700' : 'bg-rose-50 text-rose-700'}`}>
                             {item.completeness_rate || 0}%
                           </span>
                         </td>
-                        <td className="px-4 py-3 text-center text-slate-600">{item.submitted_days || 0}/{item.expected_days || 0} 天</td>
+                        <td className="px-4 py-3 text-center text-[var(--color-text-2)]">{item.submitted_days || 0}/{item.expected_days || 0} 天</td>
                         <td className="px-4 py-3 text-center"><span className="inline-flex h-7 min-w-[32px] items-center justify-center rounded-full bg-blue-50 px-2 text-sm font-bold text-blue-700">{item.count}</span></td>
                         <td className="px-4 py-3 text-center">
                           {missing.count > 0 ? (
@@ -1049,37 +1049,37 @@ export default function ConstructionLogsClient() {
                               {missing.text}{missing.count > 6 ? ` 等${missing.count}天` : ''}
                             </span>
                           ) : (
-                            <span className="text-xs text-slate-300">无</span>
+                            <span className="text-xs text-[var(--color-text-3)]">无</span>
                           )}
                         </td>
-                        <td className="px-4 py-3 text-center">{(item.risk_count || 0) > 0 ? <span className="inline-flex h-7 min-w-[32px] items-center justify-center rounded-full bg-amber-50 px-2 text-sm font-bold text-amber-700">{item.risk_count}</span> : <span className="text-xs text-slate-300">无</span>}</td>
-                        <td className="px-4 py-3 text-center text-slate-500">{item.last_date}</td>
+                        <td className="px-4 py-3 text-center">{(item.risk_count || 0) > 0 ? <span className="inline-flex h-7 min-w-[32px] items-center justify-center rounded-full bg-amber-50 px-2 text-sm font-bold text-amber-700">{item.risk_count}</span> : <span className="text-xs text-[var(--color-text-3)]">无</span>}</td>
+                        <td className="px-4 py-3 text-center text-[var(--color-text-3)]">{item.last_date}</td>
                       </tr>
                       );
                     })}
                   </tbody>
                 </table>
               </div>
-              <div className="divide-y divide-slate-100 md:hidden">
+              <div className="divide-y divide-[var(--border)] md:hidden">
                 {loading ? (
-                  <div className="p-6 text-center text-sm text-slate-500">加载中...</div>
+                  <div className="p-6 text-center text-sm text-[var(--color-text-3)]">加载中...</div>
                 ) : stats.length === 0 ? (
-                  <div className="p-6 text-center text-sm text-slate-500">本月暂无提交记录</div>
+                  <div className="p-6 text-center text-sm text-[var(--color-text-3)]">本月暂无提交记录</div>
                 ) : stats.map((item, index) => {
                   const missing = formatMissingDays(item.missing_days);
                   return (
                   <article key={item.user_id} className="space-y-3 bg-white p-4">
                     <div className="flex items-center justify-between gap-3">
-                      <div className="min-w-0"><span className="mr-2 text-xs text-slate-500">#{index + 1}</span><span className="font-medium text-slate-950">{item.user_name}</span></div>
+                      <div className="min-w-0"><span className="mr-2 text-xs text-[var(--color-text-3)]">#{index + 1}</span><span className="font-medium text-[var(--foreground)]">{item.user_name}</span></div>
                       <span className={`inline-flex h-7 shrink-0 items-center justify-center rounded-full px-2 text-sm font-bold ${(item.completeness_rate || 0) >= 90 ? 'bg-emerald-50 text-emerald-700' : (item.completeness_rate || 0) >= 60 ? 'bg-amber-50 text-amber-700' : 'bg-rose-50 text-rose-700'}`}>
                         {item.completeness_rate || 0}%
                       </span>
                     </div>
                     <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-                      <div><dt className="text-xs text-slate-500">提交天数</dt><dd className="mt-0.5 text-slate-600">{item.submitted_days || 0}/{item.expected_days || 0} 天</dd></div>
-                      <div><dt className="text-xs text-slate-500">提交次数</dt><dd className="mt-0.5 font-semibold text-blue-700">{item.count}</dd></div>
-                      <div><dt className="text-xs text-slate-500">风险日志</dt><dd className="mt-0.5 text-amber-700">{item.risk_count || 0}</dd></div>
-                      <div><dt className="text-xs text-slate-500">最近提交</dt><dd className="mt-0.5 text-slate-600">{item.last_date || '-'}</dd></div>
+                      <div><dt className="text-xs text-[var(--color-text-3)]">提交天数</dt><dd className="mt-0.5 text-[var(--color-text-2)]">{item.submitted_days || 0}/{item.expected_days || 0} 天</dd></div>
+                      <div><dt className="text-xs text-[var(--color-text-3)]">提交次数</dt><dd className="mt-0.5 font-semibold text-blue-700">{item.count}</dd></div>
+                      <div><dt className="text-xs text-[var(--color-text-3)]">风险日志</dt><dd className="mt-0.5 text-amber-700">{item.risk_count || 0}</dd></div>
+                      <div><dt className="text-xs text-[var(--color-text-3)]">最近提交</dt><dd className="mt-0.5 text-[var(--color-text-2)]">{item.last_date || '-'}</dd></div>
                     </dl>
                     {missing.count > 0 && (
                       <div className="rounded-lg bg-rose-50 px-3 py-2 text-xs text-rose-600">
@@ -1097,15 +1097,15 @@ export default function ConstructionLogsClient() {
 
         {tab === 'logs' && (
           <div className="space-y-3">
-            <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-              <div className="flex flex-col gap-2 border-b border-slate-100 bg-slate-50/80 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+            <section className="overflow-hidden rounded-xl border border-[var(--border)] bg-white shadow-sm">
+              <div className="flex flex-col gap-2 border-b border-[var(--border)] bg-[var(--color-muted)]/80 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-slate-600 ring-1 ring-slate-200">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-[var(--color-text-2)] ring-1 ring-[var(--border)]">
                     <Filter className="h-4 w-4" strokeWidth={1.8} />
                   </span>
                   <div>
-                    <h2 className="text-sm font-semibold text-slate-950">日志筛选</h2>
-                    <p className="mt-0.5 text-xs text-slate-500">当前显示 {filteredLogs.length}/{logs.length} 条，最新日期在上</p>
+                    <h2 className="text-sm font-semibold text-[var(--foreground)]">日志筛选</h2>
+                    <p className="mt-0.5 text-xs text-[var(--color-text-3)]">当前显示 {filteredLogs.length}/{logs.length} 条，最新日期在上</p>
                   </div>
                 </div>
                 {hasActiveLogFilter && (
@@ -1118,7 +1118,7 @@ export default function ConstructionLogsClient() {
                       setLogViewStatus('all');
                       setLogKeyword('');
                     }}
-                    className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-600 transition hover:border-blue-200 hover:text-blue-700"
+                    className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-[var(--border)] bg-white px-3 text-xs font-medium text-[var(--color-text-2)] transition hover:border-blue-200 hover:text-blue-700"
                   >
                     <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.8} />
                     重置筛选
@@ -1129,7 +1129,7 @@ export default function ConstructionLogsClient() {
                 <select
                   value={logProjectId}
                   onChange={event => setLogProjectId(event.target.value)}
-                  className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                  className="h-10 rounded-lg border border-[var(--border)] bg-white px-3 text-sm text-[var(--color-text-2)] outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 >
                   <option value="all">全部项目</option>
                   {projects.map(project => <option key={project.id} value={String(project.id)}>{project.name}</option>)}
@@ -1138,20 +1138,20 @@ export default function ConstructionLogsClient() {
                   type="date"
                   value={logDateFrom}
                   onChange={event => setLogDateFrom(event.target.value)}
-                  className="h-10 rounded-lg border border-slate-200 px-3 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                  className="h-10 rounded-lg border border-[var(--border)] px-3 text-sm text-[var(--color-text-2)] outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                   aria-label="开始日期"
                 />
                 <input
                   type="date"
                   value={logDateTo}
                   onChange={event => setLogDateTo(event.target.value)}
-                  className="h-10 rounded-lg border border-slate-200 px-3 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                  className="h-10 rounded-lg border border-[var(--border)] px-3 text-sm text-[var(--color-text-2)] outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                   aria-label="结束日期"
                 />
                 <select
                   value={logViewStatus}
                   onChange={event => setLogViewStatus(event.target.value as LogViewStatus)}
-                  className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                  className="h-10 rounded-lg border border-[var(--border)] bg-white px-3 text-sm text-[var(--color-text-2)] outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 >
                   <option value="all">全部状态</option>
                   <option value="risk">有风险</option>
@@ -1159,47 +1159,47 @@ export default function ConstructionLogsClient() {
                   <option value="pending">待提交</option>
                 </select>
                 <label className="relative block">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-text-3)]" />
                   <input
                     value={logKeyword}
                     onChange={event => setLogKeyword(event.target.value)}
                     placeholder="搜索项目、人员、部位、内容"
-                    className="h-10 w-full rounded-lg border border-slate-200 pl-9 pr-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    className="h-10 w-full rounded-lg border border-[var(--border)] pl-9 pr-3 text-sm text-[var(--color-text-2)] outline-none transition placeholder:text-[var(--color-text-3)] focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                   />
                 </label>
               </div>
             </section>
             {loading ? (
-              <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">加载中...</div>
+              <div className="rounded-xl border border-[var(--border)] bg-white p-8 text-center text-sm text-[var(--color-text-3)]">加载中...</div>
             ) : logs.length === 0 ? (
-              <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">暂无日志记录</div>
+              <div className="rounded-xl border border-[var(--border)] bg-white p-8 text-center text-sm text-[var(--color-text-3)]">暂无日志记录</div>
             ) : filteredLogs.length === 0 ? (
-              <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">没有符合筛选条件的日志</div>
+              <div className="rounded-xl border border-[var(--border)] bg-white p-8 text-center text-sm text-[var(--color-text-3)]">没有符合筛选条件的日志</div>
             ) : (
               <>
                 {visibleLogDateGroups.map((group, index) => (
-              <details key={group.date} open={index === 0} className="group overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-                <summary className="flex cursor-pointer list-none flex-col gap-3 px-4 py-4 transition hover:bg-slate-50 md:flex-row md:items-center md:justify-between [&::-webkit-details-marker]:hidden">
+              <details key={group.date} open={index === 0} className="group overflow-hidden rounded-xl border border-[var(--border)] bg-white shadow-sm">
+                <summary className="flex cursor-pointer list-none flex-col gap-3 px-4 py-4 transition hover:bg-[var(--color-muted)] md:flex-row md:items-center md:justify-between [&::-webkit-details-marker]:hidden">
                   <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-600">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[var(--color-muted)] text-[var(--color-text-2)]">
                       <CalendarDays className="h-5 w-5" strokeWidth={1.8} />
                     </span>
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h2 className="text-base font-semibold text-slate-950">{formatLogDateLabel(group.date)}</h2>
+                        <h2 className="text-base font-semibold text-[var(--foreground)]">{formatLogDateLabel(group.date)}</h2>
                         {index === 0 && <span className="rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700">最新</span>}
                       </div>
-                      <p className="mt-1 text-sm text-slate-500">
+                      <p className="mt-1 text-sm text-[var(--color-text-3)]">
                         共 {group.logs.length} 篇，涉及 {group.projectCount} 个项目，{group.submitterCount} 人提交
                       </p>
                       <div className="mt-2 flex flex-wrap gap-1.5">
                         {group.projectBreakdown.slice(0, 4).map(item => (
-                          <span key={item.name} className="rounded-full bg-white px-2 py-0.5 text-xs text-slate-600 ring-1 ring-slate-200">
+                          <span key={item.name} className="rounded-full bg-white px-2 py-0.5 text-xs text-[var(--color-text-2)] ring-1 ring-[var(--border)]">
                             {item.name} {item.count}篇
                           </span>
                         ))}
                         {group.projectBreakdown.length > 4 && (
-                          <span className="rounded-full bg-white px-2 py-0.5 text-xs text-slate-500 ring-1 ring-slate-200">
+                          <span className="rounded-full bg-white px-2 py-0.5 text-xs text-[var(--color-text-3)] ring-1 ring-[var(--border)]">
                             +{group.projectBreakdown.length - 4} 项目
                           </span>
                         )}
@@ -1210,16 +1210,16 @@ export default function ConstructionLogsClient() {
                     {group.pendingCount > 0 && <span className="rounded-full bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700">待提交 {group.pendingCount}</span>}
                     {group.lateCount > 0 && <span className="rounded-full bg-amber-50 px-2 py-1 text-xs font-medium text-amber-700">逾期 {group.lateCount}</span>}
                     {group.riskCount > 0 && <span className="rounded-full bg-rose-50 px-2 py-1 text-xs font-medium text-rose-700">风险 {group.riskCount}</span>}
-                    <ChevronDown className="h-4 w-4 text-slate-400 transition group-open:rotate-180" strokeWidth={1.8} />
+                    <ChevronDown className="h-4 w-4 text-[var(--color-text-3)] transition group-open:rotate-180" strokeWidth={1.8} />
                   </div>
                 </summary>
 
-                <div className="space-y-3 border-t border-slate-100 bg-slate-50/80 p-3 sm:p-4">
+                <div className="space-y-3 border-t border-[var(--border)] bg-[var(--color-muted)]/80 p-3 sm:p-4">
                   {group.logs.map(log => (
-                    <div key={log.id} className={`mobile-log-card rounded-lg border border-l-4 bg-white p-4 transition hover:border-blue-200 ${log.risk_level ? 'border-l-rose-300' : log.status === 'pending' ? 'border-l-blue-300' : 'border-l-slate-200'}`}>
-                      <div className="mb-1 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                    <div key={log.id} className={`mobile-log-card rounded-lg border border-l-4 bg-white p-4 transition hover:border-blue-200 ${log.risk_level ? 'border-l-rose-300' : log.status === 'pending' ? 'border-l-blue-300' : 'border-l-[var(--border)]'}`}>
+                      <div className="mb-1 flex flex-wrap items-center gap-2 text-xs text-[var(--color-text-3)]">
                         <span>{projectNameById.get(Number(log.project_id)) || `项目${log.project_id}`}</span>
-                        <span className="h-3 w-px bg-slate-200" />
+                        <span className="h-3 w-px bg-[var(--border)]" />
                         <span>{formatDateTime(log.submitted_at || log.updated_at || log.created_at) || log.log_date}</span>
                         <span>{log.user_name}</span>
                         <span className={`rounded-full px-2 py-0.5 ${logStatusClass(log)}`}>
@@ -1233,7 +1233,7 @@ export default function ConstructionLogsClient() {
                         )}
                         {log.location && <span>{log.location}</span>}
                       </div>
-                      <p className="text-sm leading-6 text-slate-800">{log.content}</p>
+                      <p className="text-sm leading-6 text-[var(--foreground)]">{log.content}</p>
                       {log.risk_level && (
                         <div className="mt-2 flex flex-wrap items-center gap-2">
                           <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium ${riskBadgeClass(log.risk_level)}`}>
@@ -1241,12 +1241,12 @@ export default function ConstructionLogsClient() {
                             {RISK_LEVEL_LABELS[log.risk_level]}风险
                           </span>
                           {(log.risk_types || []).slice(0, 4).map(type => (
-                            <span key={type} className="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-600">{RISK_TYPE_LABELS[type] || type}</span>
+                            <span key={type} className="rounded-full bg-[var(--color-muted)] px-2 py-0.5 text-xs text-[var(--color-text-2)]">{RISK_TYPE_LABELS[type] || type}</span>
                           ))}
-                          {log.risk_summary && <span className="text-xs text-slate-500">{log.risk_summary}</span>}
+                          {log.risk_summary && <span className="text-xs text-[var(--color-text-3)]">{log.risk_summary}</span>}
                         </div>
                       )}
-                      <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-3 text-xs text-slate-500">
+                      <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-3 text-xs text-[var(--color-text-3)]">
                         {log.headcount != null && <span>{log.headcount}人</span>}
                         {highRisks > 0 && log.risk_level === 'high' && <span className="text-rose-700">高风险需优先确认</span>}
                         {log.issues && <span className="text-rose-700">异常：{log.issues}</span>}
@@ -1279,7 +1279,7 @@ export default function ConstructionLogsClient() {
                 </div>
               </details>
                 ))}
-                <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-slate-300 bg-white p-4 text-sm text-slate-500">
+                <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-[var(--border)] bg-white p-4 text-sm text-[var(--color-text-3)]">
                   <span>已显示 {logs.length}/{logTotal || logs.length} 条施工日志</span>
                   {hasMoreLogs && (
                     <button
@@ -1299,21 +1299,21 @@ export default function ConstructionLogsClient() {
 
         {tab === 'submitters' && canManageSubmitters && (
           <div className="space-y-4">
-            <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-              <div className="flex flex-col gap-3 border-b border-slate-100 bg-slate-50/80 px-4 py-3 md:flex-row md:items-center md:justify-between">
+            <section className="overflow-hidden rounded-xl border border-[var(--border)] bg-white shadow-sm">
+              <div className="flex flex-col gap-3 border-b border-[var(--border)] bg-[var(--color-muted)]/80 px-4 py-3 md:flex-row md:items-center md:justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-slate-600 ring-1 ring-slate-200">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-[var(--color-text-2)] ring-1 ring-[var(--border)]">
                     <Settings2 className="h-4 w-4" strokeWidth={1.8} />
                   </span>
                   <div>
-                    <h2 className="text-sm font-semibold text-slate-950">施工日志提交人员设置</h2>
-                    <p className="mt-0.5 text-xs text-slate-500">选择项目后维护可提交人员</p>
+                    <h2 className="text-sm font-semibold text-[var(--foreground)]">施工日志提交人员设置</h2>
+                    <p className="mt-0.5 text-xs text-[var(--color-text-3)]">选择项目后维护可提交人员</p>
                   </div>
                 </div>
                 <select
                   value={submitterProjectId}
                   onChange={event => setSubmitterProjectId(event.target.value)}
-                  className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 md:w-72"
+                  className="h-10 w-full rounded-lg border border-[var(--border)] bg-white px-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 md:w-72"
                 >
                   <option value="">请选择项目</option>
                   {projects.map(project => <option key={project.id} value={String(project.id)}>{project.name}</option>)}
@@ -1321,20 +1321,20 @@ export default function ConstructionLogsClient() {
               </div>
             </section>
 
-            <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-              <div className="flex flex-col gap-3 border-b border-slate-100 bg-slate-50/80 px-4 py-3 md:flex-row md:items-center md:justify-between">
+            <section className="overflow-hidden rounded-xl border border-[var(--border)] bg-white shadow-sm">
+              <div className="flex flex-col gap-3 border-b border-[var(--border)] bg-[var(--color-muted)]/80 px-4 py-3 md:flex-row md:items-center md:justify-between">
                 <div className="min-w-0">
-                  <h3 className="text-sm font-semibold text-slate-950">
+                  <h3 className="text-sm font-semibold text-[var(--foreground)]">
                     {submitterConfigured ? `已配置 ${submitterIds.length} 人` : '默认全员可提交'}
                   </h3>
-                  <p className="mt-0.5 text-xs text-slate-500">清空勾选并保存，即恢复默认全员可提交。</p>
+                  <p className="mt-0.5 text-xs text-[var(--color-text-3)]">清空勾选并保存，即恢复默认全员可提交。</p>
                 </div>
                 <div className="flex flex-col gap-2 sm:flex-row">
                   <button
                     type="button"
                     onClick={() => setSubmitterIds(submitterUsers.map(item => item.id))}
                     disabled={submitterLoading || submitterUsers.length === 0}
-                    className="h-9 rounded-lg border border-slate-200 px-3 text-xs font-medium text-slate-600 hover:border-blue-200 hover:text-blue-700 disabled:opacity-50"
+                    className="h-9 rounded-lg border border-[var(--border)] px-3 text-xs font-medium text-[var(--color-text-2)] hover:border-blue-200 hover:text-blue-700 disabled:opacity-50"
                   >
                     全选
                   </button>
@@ -1342,7 +1342,7 @@ export default function ConstructionLogsClient() {
                     type="button"
                     onClick={() => setSubmitterIds([])}
                     disabled={submitterLoading}
-                    className="h-9 rounded-lg border border-slate-200 px-3 text-xs font-medium text-slate-600 hover:border-blue-200 hover:text-blue-700 disabled:opacity-50"
+                    className="h-9 rounded-lg border border-[var(--border)] px-3 text-xs font-medium text-[var(--color-text-2)] hover:border-blue-200 hover:text-blue-700 disabled:opacity-50"
                   >
                     恢复默认
                   </button>
@@ -1359,9 +1359,9 @@ export default function ConstructionLogsClient() {
 
               <div className="p-4 sm:p-5">
                 {submitterLoading ? (
-                  <div className="rounded-lg bg-slate-50 p-8 text-center text-sm text-slate-500 ring-1 ring-slate-200">正在加载人员...</div>
+                  <div className="rounded-lg bg-[var(--color-muted)] p-8 text-center text-sm text-[var(--color-text-3)] ring-1 ring-[var(--border)]">正在加载人员...</div>
                 ) : submitterUsers.length === 0 ? (
-                  <div className="rounded-lg bg-slate-50 p-8 text-center text-sm text-slate-500 ring-1 ring-slate-200">当前项目暂无可配置人员</div>
+                  <div className="rounded-lg bg-[var(--color-muted)] p-8 text-center text-sm text-[var(--color-text-3)] ring-1 ring-[var(--border)]">当前项目暂无可配置人员</div>
                 ) : (
                   <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
                     {submitterUsers.map(item => {
@@ -1372,17 +1372,17 @@ export default function ConstructionLogsClient() {
                           type="button"
                           onClick={() => toggleSubmitter(item.id)}
                           className={`flex items-center gap-3 rounded-lg border border-l-4 p-3 text-left transition ${
-                            checked ? 'border-blue-200 border-l-blue-500 bg-blue-50 ring-1 ring-blue-100' : 'border-slate-200 border-l-slate-200 bg-white hover:border-blue-200 hover:border-l-blue-300'
+                            checked ? 'border-blue-200 border-l-blue-500 bg-blue-50 ring-1 ring-blue-100' : 'border-[var(--border)] border-l-[var(--border)] bg-white hover:border-blue-200 hover:border-l-blue-300'
                           }`}
                         >
                           <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border text-xs ${
-                            checked ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-300 bg-white'
+                            checked ? 'border-blue-600 bg-blue-600 text-white' : 'border-[var(--border)] bg-white'
                           }`}>
                             {checked ? '✓' : ''}
                           </span>
                           <span className="min-w-0 flex-1">
-                            <span className="block truncate text-sm font-medium text-slate-950">{item.name || item.username || `用户${item.id}`}</span>
-                            <span className="mt-1 block truncate text-xs text-slate-500">{item.role || '项目人员'}</span>
+                            <span className="block truncate text-sm font-medium text-[var(--foreground)]">{item.name || item.username || `用户${item.id}`}</span>
+                            <span className="mt-1 block truncate text-xs text-[var(--color-text-3)]">{item.role || '项目人员'}</span>
                           </span>
                         </button>
                       );

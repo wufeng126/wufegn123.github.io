@@ -941,7 +941,7 @@ export default function SettlementPage() {
                         <span
                           className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium ${
                             isVoidedSettlement(s.status)
-                              ? 'bg-gray-100 text-gray-400 line-through'
+                              ? 'bg-[var(--color-muted)] text-[var(--color-text-3)] line-through'
                               : isReviewedSettlement(s.status)
                                 ? 'bg-emerald-50 text-emerald-700'
                                 : 'bg-amber-50 text-amber-700'
@@ -969,9 +969,9 @@ export default function SettlementPage() {
           </div>
           <div className="space-y-3 p-3 md:hidden">
             {loading ? (
-              <div className="rounded-lg border border-gray-100 py-8 text-center text-sm text-gray-500">加载中...</div>
+              <div className="rounded-lg border border-[var(--border)] py-8 text-center text-sm text-[var(--color-text-3)]">加载中...</div>
             ) : filteredSettlements.length === 0 ? (
-              <div className="rounded-lg border border-gray-100 py-8 text-center text-sm text-gray-500">暂无数据</div>
+              <div className="rounded-lg border border-[var(--border)] py-8 text-center text-sm text-[var(--color-text-3)]">暂无数据</div>
             ) : (
               filteredSettlements.map(s => (
                 <div
@@ -982,53 +982,53 @@ export default function SettlementPage() {
                   onKeyDown={(event) => {
                     if (event.key === 'Enter' || event.key === ' ') openSettlementDetail(s);
                   }}
-                  className="w-full rounded-lg border border-gray-100 bg-white p-3 text-left shadow-sm transition hover:border-blue-200 hover:bg-blue-50/30"
+                  className="w-full rounded-lg border border-[var(--border)] bg-white p-3 text-left shadow-sm transition hover:border-blue-200 hover:bg-blue-50/30"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-gray-900">{s.supplier_name || '-'}</p>
-                      <p className="mt-1 truncate font-mono text-xs text-gray-500">{s.settlement_no}</p>
+                      <p className="truncate text-sm font-semibold text-[var(--foreground)]">{s.supplier_name || '-'}</p>
+                      <p className="mt-1 truncate font-mono text-xs text-[var(--color-text-3)]">{s.settlement_no}</p>
                     </div>
                     <Badge variant={s.settlement_type === 'final' ? 'default' : 'secondary'} className="shrink-0">
                       {s.settlement_type === 'progress' ? '进度结算' : '总结算'}
                     </Badge>
                   </div>
-                  <div className="mt-2 space-y-1 text-xs text-gray-500">
+                  <div className="mt-2 space-y-1 text-xs text-[var(--color-text-3)]">
                     <div className="truncate">项目：{getProjectName(s)}</div>
                     <div className="truncate">合同：{s.contract?.contract_name || '-'}</div>
                   </div>
                   <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
                     <div>
-                      <p className="text-gray-500">本次结算</p>
-                      <p className="mt-0.5 font-semibold text-gray-900">{formatCurrency(s.settlement_amount)}</p>
+                      <p className="text-[var(--color-text-3)]">本次结算</p>
+                      <p className="mt-0.5 font-semibold text-[var(--foreground)]">{formatCurrency(s.settlement_amount)}</p>
                     </div>
                     <div>
-                      <p className="text-gray-500">本次应付</p>
+                      <p className="text-[var(--color-text-3)]">本次应付</p>
                       <p className="mt-0.5 font-semibold text-blue-600">{formatCurrency(s.payable_amount)}</p>
                     </div>
                     <div>
-                      <p className="text-gray-500">进度应付</p>
+                      <p className="text-[var(--color-text-3)]">进度应付</p>
                       <p className="mt-0.5 font-semibold text-blue-600">{formatCurrency(s.contract_total_payable_amount)}</p>
                     </div>
                     <div>
-                      <p className="text-gray-500">已付 / 进度未付</p>
+                      <p className="text-[var(--color-text-3)]">已付 / 进度未付</p>
                       <p className="mt-0.5 font-semibold text-green-600">{formatCurrency(s.contract_paid_amount)}</p>
                       <p className="mt-0.5 font-semibold text-orange-600">{formatCurrency(s.contract_progress_pending_amount)}</p>
                     </div>
                     <div>
-                      <p className="text-gray-500">合同100%未付</p>
+                      <p className="text-[var(--color-text-3)]">合同100%未付</p>
                       <p className="mt-0.5 font-semibold text-red-600">{formatCurrency(s.contract_final_pending_amount)}</p>
                     </div>
                     <div>
-                      <p className="text-gray-500">结算日期</p>
-                      <p className="mt-0.5 font-medium text-gray-900">{formatDate(s.settlement_date)}</p>
+                      <p className="text-[var(--color-text-3)]">结算日期</p>
+                      <p className="mt-0.5 font-medium text-[var(--foreground)]">{formatDate(s.settlement_date)}</p>
                     </div>
                   </div>
-                  <div className="mt-3 flex items-center justify-between gap-2 border-t border-gray-100 pt-3">
+                  <div className="mt-3 flex items-center justify-between gap-2 border-t border-[var(--border)] pt-3">
                     <span
                       className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium ${
                         isVoidedSettlement(s.status)
-                          ? 'bg-gray-100 text-gray-400 line-through'
+                          ? 'bg-[var(--color-muted)] text-[var(--color-text-3)] line-through'
                           : isReviewedSettlement(s.status)
                             ? 'bg-emerald-50 text-emerald-700'
                             : 'bg-amber-50 text-amber-700'
@@ -1063,7 +1063,7 @@ export default function SettlementPage() {
           </DialogHeader>
           {selectedSettlement && (
             <div className="space-y-5">
-              <div className="rounded-lg border border-gray-100 bg-gray-50/70 p-4">
+              <div className="rounded-lg border border-[var(--border)] bg-[var(--color-muted)]/70 p-4">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
@@ -1074,7 +1074,7 @@ export default function SettlementPage() {
                       <span
                         className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium ${
                           isVoidedSettlement(selectedSettlement.status)
-                            ? 'bg-gray-100 text-gray-400 line-through'
+                            ? 'bg-[var(--color-muted)] text-[var(--color-text-3)] line-through'
                             : isReviewedSettlement(selectedSettlement.status)
                               ? 'bg-emerald-50 text-emerald-700'
                               : 'bg-amber-50 text-amber-700'
@@ -1083,36 +1083,36 @@ export default function SettlementPage() {
                         {isVoidedSettlement(selectedSettlement.status) ? '已作废' : isReviewedSettlement(selectedSettlement.status) ? '已审核' : '待审核'}
                       </span>
                     </div>
-                    <div className="mt-2 text-sm text-gray-600">
+                    <div className="mt-2 text-sm text-[var(--color-text-2)]">
                       {getProjectName(selectedSettlement)} / {selectedSettlement.supplier_name || '-'}
                     </div>
-                    <div className="mt-1 truncate text-sm text-gray-500">
+                    <div className="mt-1 truncate text-sm text-[var(--color-text-3)]">
                       {selectedSettlement.contract?.contract_name || '-'}
                     </div>
                   </div>
-                  <div className="text-sm text-gray-500">
-                    结算日期：<span className="font-medium text-gray-900">{formatDate(selectedSettlement.settlement_date)}</span>
+                  <div className="text-sm text-[var(--color-text-3)]">
+                    结算日期：<span className="font-medium text-[var(--foreground)]">{formatDate(selectedSettlement.settlement_date)}</span>
                   </div>
                 </div>
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="rounded-lg border border-gray-100 p-3">
+                <div className="rounded-lg border border-[var(--border)] p-3">
                   <div className="text-xs text-muted-foreground">本次结算 / 本次应付</div>
                   <div className="mt-1 text-base font-semibold">{formatCurrency(selectedSettlement.settlement_amount)}</div>
                   <div className="mt-1 text-sm font-semibold text-blue-600">{formatCurrency(selectedSettlement.payable_amount)}</div>
                 </div>
-                <div className="rounded-lg border border-gray-100 p-3">
+                <div className="rounded-lg border border-[var(--border)] p-3">
                   <div className="text-xs text-muted-foreground">合同累计结算 / 进度应付</div>
                   <div className="mt-1 text-base font-semibold">{formatCurrency(selectedSettlement.contract_total_settlement_amount)}</div>
                   <div className="mt-1 text-sm font-semibold text-blue-600">{formatCurrency(selectedSettlement.contract_total_payable_amount)}</div>
                 </div>
-                <div className="rounded-lg border border-gray-100 p-3">
+                <div className="rounded-lg border border-[var(--border)] p-3">
                   <div className="text-xs text-muted-foreground">合同累计已付 / 付款比例</div>
                   <div className="mt-1 text-base font-semibold text-green-600">{formatCurrency(selectedSettlement.contract_paid_amount)}</div>
-                  <div className="mt-1 text-sm text-gray-600">{formatPercent(selectedSettlement.payment_ratio)}</div>
+                  <div className="mt-1 text-sm text-[var(--color-text-2)]">{formatPercent(selectedSettlement.payment_ratio)}</div>
                 </div>
-                <div className="rounded-lg border border-gray-100 p-3">
+                <div className="rounded-lg border border-[var(--border)] p-3">
                   <div className="text-xs text-muted-foreground">进度未付 / 100%未付</div>
                   <div className="mt-1 text-base font-semibold text-orange-600">{formatCurrency(selectedSettlement.contract_progress_pending_amount)}</div>
                   <div className="mt-1 text-sm font-semibold text-red-600">{formatCurrency(selectedSettlement.contract_final_pending_amount)}</div>
@@ -1120,7 +1120,7 @@ export default function SettlementPage() {
               </div>
 
               {selectedSettlement.remark && (
-                <div className="rounded-lg border border-gray-100 p-3 text-sm text-gray-600">
+                <div className="rounded-lg border border-[var(--border)] p-3 text-sm text-[var(--color-text-2)]">
                   <div className="mb-1 text-xs text-muted-foreground">备注</div>
                   {selectedSettlement.remark}
                 </div>
@@ -1141,7 +1141,7 @@ export default function SettlementPage() {
                     </Button>
                   </div>
                 </div>
-                <div className="overflow-x-auto rounded-lg border border-gray-100">
+                <div className="overflow-x-auto rounded-lg border border-[var(--border)]">
                   <Table>
                     <TableHeader>
                       <TableRow>
@@ -1454,10 +1454,10 @@ export default function SettlementPage() {
         <DialogContent className="max-h-[90vh] w-[calc(100vw-1.5rem)] overflow-y-auto sm:max-w-md">
           <DialogHeader>
             <DialogTitle>批量导入结算单</DialogTitle>
-            <p className="text-sm text-gray-500">请上传 Excel 文件，支持 .xlsx 和 .xls 格式</p>
+            <p className="text-sm text-[var(--color-text-3)]">请上传 Excel 文件，支持 .xlsx 和 .xls 格式</p>
           </DialogHeader>
           <div className="space-y-4 py-4">
-            <div className="border-2 border-dashed border-gray-200 rounded-lg p-6 text-center">
+            <div className="border-2 border-dashed border-[var(--border)] rounded-lg p-6 text-center">
               <input
                 type="file"
                 accept=".xlsx,.xls"
@@ -1471,13 +1471,13 @@ export default function SettlementPage() {
                 id="settlement-import-file"
               />
               <label htmlFor="settlement-import-file" className="cursor-pointer">
-                <Upload className="w-10 h-10 mx-auto text-gray-400 mb-2" />
-                <p className="text-sm text-gray-600">
+                <Upload className="w-10 h-10 mx-auto text-[var(--color-text-3)] mb-2" />
+                <p className="text-sm text-[var(--color-text-2)]">
                   {importFile ? importFile.name : '点击选择 Excel 文件'}
                 </p>
               </label>
             </div>
-            <div className="text-xs text-gray-500">
+            <div className="text-xs text-[var(--color-text-3)]">
               <p className="font-medium mb-1">Excel 文件应包含以下列：</p>
               <ul className="list-disc list-inside space-y-0.5">
                 <li>合同编号（必填，匹配已有合同）</li>

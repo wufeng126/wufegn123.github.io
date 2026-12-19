@@ -467,7 +467,7 @@ function CostCenterContent() {
           </button>
           <button 
             onClick={() => window.print()}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm transition-colors hover:bg-gray-100"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm transition-colors hover:bg-[var(--color-muted)]"
             style={{ color: 'var(--color-primary)', border: '1px solid var(--border)' }}
           >
             <Printer className="w-4 h-4" />
@@ -475,7 +475,7 @@ function CostCenterContent() {
           </button>
           <button 
             onClick={fetchData}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm transition-colors hover:bg-gray-100"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm transition-colors hover:bg-[var(--color-muted)]"
             style={{ color: 'var(--color-primary)', border: '1px solid var(--border)' }}
           >
             <RefreshCw className="w-4 h-4" />
@@ -519,7 +519,7 @@ function CostCenterContent() {
         {selectedProjectId !== 'all' && (
           <button
             onClick={clearFilter}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm transition-colors hover:bg-gray-100"
+            className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm transition-colors hover:bg-[var(--color-muted)]"
             style={{ color: 'var(--color-text-3)', border: '1px solid var(--border)' }}
           >
             <X className="w-4 h-4" />
@@ -931,7 +931,7 @@ function CostCenterContent() {
                       {filteredData.projects.map((project, index) => (
                         <tr 
                           key={project.id} 
-                          className={`transition-colors cursor-pointer ${project.profit < 0 ? 'bg-red-50 hover:bg-red-100' : index % 2 === 1 ? 'bg-gray-50 hover:bg-blue-50' : 'hover:bg-blue-50'}`}
+                          className={`transition-colors cursor-pointer ${project.profit < 0 ? 'bg-red-50 hover:bg-red-100' : index % 2 === 1 ? 'bg-[var(--color-muted)] hover:bg-blue-50' : 'hover:bg-blue-50'}`}
                         >
                           <td className="px-4 py-3">
                             <span className="font-medium text-sm" style={{ color: 'var(--foreground)' }}>
@@ -996,7 +996,7 @@ function CostCenterContent() {
                             </div>
                           </td>
                           <td className="px-4 py-3 text-center">
-                            <span className={`text-sm ${project.laborCostRate > 50 ? 'text-orange-500 font-medium' : 'text-gray-600'}`}>
+                            <span className={`text-sm ${project.laborCostRate > 50 ? 'text-orange-500 font-medium' : 'text-[var(--color-text-2)]'}`}>
                               {formatPercent(project.laborCostRate)}%
                               {project.laborCostRate > 50 && <span className="ml-1">⚠️</span>}
                             </span>
@@ -1078,7 +1078,7 @@ function CostCenterContent() {
                   {filteredData.projects.map((project) => (
                     <div 
                       key={project.id}
-                      className={`p-4 rounded-lg border ${project.profit < 0 ? 'bg-red-50 border-red-200' : 'bg-card border-gray-200'}`}
+                      className={`p-4 rounded-lg border ${project.profit < 0 ? 'bg-red-50 border-red-200' : 'bg-card border-[var(--border)]'}`}
                       onClick={() => setSelectedProjectId(project.id.toString())}
                     >
                       <div className="flex items-center justify-between mb-3">
@@ -1132,7 +1132,7 @@ function CostCenterContent() {
                           </span>
                         </div>
                       </div>
-                      <div className="mt-3 pt-3 border-t border-gray-100 flex justify-end">
+                      <div className="mt-3 pt-3 border-t border-[var(--border)] flex justify-end">
                         <Link 
                           href={`/projects/${project.id}`}
                           className="inline-flex items-center gap-1 px-3 py-1 rounded text-xs"

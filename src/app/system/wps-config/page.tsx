@@ -416,7 +416,7 @@ function getSummaryMetrics(summary?: Record<string, unknown> | null) {
     { label: '调入', value: transferred, className: 'text-indigo-700' },
     { label: '跳过', value: summaryNumber(summary, 'skipped'), className: 'text-amber-700' },
     { label: '失败', value: summaryNumber(summary, 'failed'), className: 'text-red-700' },
-    { label: '有效变更', value: changed, className: 'text-gray-900' },
+    { label: '有效变更', value: changed, className: 'text-[var(--foreground)]' },
     { label: '自动补齐', value: summaryNumber(summary, 'autoFilledFields'), className: 'text-emerald-700' },
     { label: '字段差异', value: summaryNumber(summary, 'conflictFields'), className: 'text-orange-700' },
     { label: '批次重复', value: summaryNumber(summary, 'duplicateSkipped'), className: 'text-amber-700' },
@@ -878,8 +878,8 @@ export default function WpsConfigPage() {
     <div className="space-y-6 p-4 md:p-6">
       <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
         <div>
-          <h1 className="text-xl font-semibold text-gray-900">WPS 花名册同步配置</h1>
-          <p className="mt-1 text-sm text-gray-500">超级管理员在这里完成应用授权、字段映射、项目绑定和同步检查。</p>
+          <h1 className="text-xl font-semibold text-[var(--foreground)]">WPS 花名册同步配置</h1>
+          <p className="mt-1 text-sm text-[var(--color-text-3)]">超级管理员在这里完成应用授权、字段映射、项目绑定和同步检查。</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" onClick={() => void fetchData()} disabled={loading}>
@@ -899,25 +899,25 @@ export default function WpsConfigPage() {
       <div className="grid gap-4 md:grid-cols-4">
         <Card>
           <CardContent className="pt-5">
-            <div className="text-sm text-gray-500">项目绑定</div>
+            <div className="text-sm text-[var(--color-text-3)]">项目绑定</div>
             <div className="mt-2 text-2xl font-semibold">{stats.totalBindings}</div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-5">
-            <div className="text-sm text-gray-500">启用绑定</div>
+            <div className="text-sm text-[var(--color-text-3)]">启用绑定</div>
             <div className="mt-2 text-2xl font-semibold text-green-700">{stats.activeBindings}</div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-5">
-            <div className="text-sm text-gray-500">未绑定项目</div>
+            <div className="text-sm text-[var(--color-text-3)]">未绑定项目</div>
             <div className="mt-2 text-2xl font-semibold text-amber-700">{stats.unconfiguredProjects}</div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-5">
-            <div className="text-sm text-gray-500">WPS 应用状态</div>
+            <div className="text-sm text-[var(--color-text-3)]">WPS 应用状态</div>
             <div className="mt-2">{readyForOpenApi ? <Badge className="bg-green-600">已配置</Badge> : <Badge variant="outline">待配置</Badge>}</div>
           </CardContent>
         </Card>
@@ -931,7 +931,7 @@ export default function WpsConfigPage() {
                 <ListChecks className="h-4 w-4 text-blue-600" />
                 本次同步结果
               </span>
-              <span className="flex flex-wrap items-center gap-2 text-sm font-normal text-gray-500">
+              <span className="flex flex-wrap items-center gap-2 text-sm font-normal text-[var(--color-text-3)]">
                 {statusBadge(lastSyncStatus)}
                 <Clock3 className="h-4 w-4" />
                 {formatDateTime(lastSyncResult.createdAt)}
@@ -939,8 +939,8 @@ export default function WpsConfigPage() {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="rounded-md border border-blue-100 bg-white px-3 py-2 text-sm text-gray-700">
-              <div className="font-medium text-gray-900">{lastSyncResult.title}</div>
+            <div className="rounded-md border border-blue-100 bg-white px-3 py-2 text-sm text-[var(--color-text-2)]">
+              <div className="font-medium text-[var(--foreground)]">{lastSyncResult.title}</div>
               <div className="mt-1 break-words">{lastSyncResult.message || '同步请求已完成，请查看下方项目结果说明。'}</div>
             </div>
 
@@ -948,8 +948,8 @@ export default function WpsConfigPage() {
               <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6">
                 {lastSyncMetrics.map((metric) => (
                   <div key={metric.label} className="rounded-md border border-blue-100 bg-white px-3 py-2">
-                    <div className="text-xs text-gray-500">{metric.label}</div>
-                    <div className={`mt-1 text-xl font-semibold ${metric.className || 'text-gray-900'}`}>{metric.value}</div>
+                    <div className="text-xs text-[var(--color-text-3)]">{metric.label}</div>
+                    <div className={`mt-1 text-xl font-semibold ${metric.className || 'text-[var(--foreground)]'}`}>{metric.value}</div>
                   </div>
                 ))}
               </div>
@@ -970,7 +970,7 @@ export default function WpsConfigPage() {
 
             {lastSyncResult.bindingResults.length > 0 ? (
               <div className="space-y-2">
-                <div className="text-sm font-medium text-gray-900">项目结果说明列表</div>
+                <div className="text-sm font-medium text-[var(--foreground)]">项目结果说明列表</div>
                 <div className="grid gap-2 lg:grid-cols-2">
                   {lastSyncResult.bindingResults.map((result, index) => {
                     const resultSummary = getBindingResultSummary(result);
@@ -978,16 +978,16 @@ export default function WpsConfigPage() {
                       <div key={`${result.bindingId || 'binding'}-${index}`} className="rounded-md border bg-white p-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="min-w-0">
-                            <div className="truncate font-medium text-gray-900">{result.projectName || '未匹配项目'}</div>
-                            <div className="mt-0.5 text-xs text-gray-500">{result.worksheetName || '未返回工作表名称'}</div>
+                            <div className="truncate font-medium text-[var(--foreground)]">{result.projectName || '未匹配项目'}</div>
+                            <div className="mt-0.5 text-xs text-[var(--color-text-3)]">{result.worksheetName || '未返回工作表名称'}</div>
                           </div>
                           {statusBadge(result.status)}
                         </div>
-                        <div className="mt-2 break-words text-sm text-gray-600">{result.message || '暂无说明'}</div>
+                        <div className="mt-2 break-words text-sm text-[var(--color-text-2)]">{result.message || '暂无说明'}</div>
                         {resultSummary.length > 0 ? (
                           <div className="mt-2 flex flex-wrap gap-1">
                             {resultSummary.map((item) => (
-                              <Badge key={item} variant="outline" className="bg-gray-50 text-gray-600">{item}</Badge>
+                              <Badge key={item} variant="outline" className="bg-[var(--color-muted)] text-[var(--color-text-2)]">{item}</Badge>
                             ))}
                           </div>
                         ) : null}
@@ -1031,10 +1031,10 @@ export default function WpsConfigPage() {
               <Label>文件 ID</Label>
               <Input value={config.fileId} onChange={(event) => setConfig((prev) => ({ ...prev, fileId: event.target.value }))} placeholder="通常可自动识别，识别失败时再手动填写" />
             </div>
-            <div className="flex items-center justify-between rounded-md border bg-gray-50 px-3 py-2">
+            <div className="flex items-center justify-between rounded-md border bg-[var(--color-muted)] px-3 py-2">
               <div>
                 <div className="text-sm font-medium">启用一键同步</div>
-                <div className="text-xs text-gray-500">关闭后只保留实时推送或旧直链方式</div>
+                <div className="text-xs text-[var(--color-text-3)]">关闭后只保留实时推送或旧直链方式</div>
               </div>
               <Switch checked={config.autoSyncEnabled} onCheckedChange={(checked) => setConfig((prev) => ({ ...prev, autoSyncEnabled: checked }))} />
             </div>
@@ -1050,7 +1050,7 @@ export default function WpsConfigPage() {
               测试连接/读取工作表
             </Button>
             {config.lastTestMessage ? (
-              <span className="text-sm text-gray-500">
+              <span className="text-sm text-[var(--color-text-3)]">
                 最近测试：{statusBadge(config.lastTestStatus)} <span className="ml-2">{config.lastTestMessage}</span>
               </span>
             ) : null}
@@ -1101,7 +1101,7 @@ export default function WpsConfigPage() {
                     ))}
                   </SelectContent>
                 </Select>
-                <div className="text-xs text-gray-500">{item.hint}</div>
+                <div className="text-xs text-[var(--color-text-3)]">{item.hint}</div>
               </div>
             ))}
           </div>
@@ -1116,7 +1116,7 @@ export default function WpsConfigPage() {
           </CardTitle>
           <div className="flex flex-col gap-2 sm:flex-row">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-gray-400" />
+              <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[var(--color-text-3)]" />
               <Input className="pl-9 sm:w-72" placeholder="搜索项目、工作表或同步结果" value={search} onChange={(event) => setSearch(event.target.value)} />
             </div>
             <Button onClick={openCreateDialog}>
@@ -1141,7 +1141,7 @@ export default function WpsConfigPage() {
               <TableBody>
                 {filteredBindings.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={6} className="h-24 text-center text-sm text-gray-500">
+                    <TableCell colSpan={6} className="h-24 text-center text-sm text-[var(--color-text-3)]">
                       {loading ? '正在加载配置...' : '暂无 WPS 项目绑定配置'}
                     </TableCell>
                   </TableRow>
@@ -1151,11 +1151,11 @@ export default function WpsConfigPage() {
                     <TableRow key={binding.id}>
                       <TableCell>
                         <div className="font-medium">{project?.name || '-'}</div>
-                        <div className="mt-1 text-xs text-gray-500">{project?.year || ''} {project?.status || ''}</div>
+                        <div className="mt-1 text-xs text-[var(--color-text-3)]">{project?.year || ''} {project?.status || ''}</div>
                       </TableCell>
                       <TableCell>
                         <div className="font-medium">{binding.worksheet_name || binding.wps_project_name || '-'}</div>
-                        <div className="mt-1 text-xs text-gray-500">工作表ID：{binding.wps_sheet_id || '-'}</div>
+                        <div className="mt-1 text-xs text-[var(--color-text-3)]">工作表ID：{binding.wps_sheet_id || '-'}</div>
                         {binding.wps_document_url ? (
                           <a className="mt-1 flex items-center gap-1 truncate text-xs text-blue-600 hover:underline" href={binding.wps_document_url} target="_blank" rel="noreferrer">
                             <ExternalLink className="h-3 w-3" />
@@ -1164,11 +1164,11 @@ export default function WpsConfigPage() {
                         ) : null}
                       </TableCell>
                       <TableCell>{binding.is_active === false ? <Badge variant="secondary">停用</Badge> : <Badge className="bg-green-600">启用</Badge>}</TableCell>
-                      <TableCell className="text-sm text-gray-600">{formatDateTime(binding.last_sync_at)}</TableCell>
+                      <TableCell className="text-sm text-[var(--color-text-2)]">{formatDateTime(binding.last_sync_at)}</TableCell>
                       <TableCell>
                         <div className="flex items-center gap-2">
                           {statusBadge(binding.last_sync_status)}
-                          <span className="break-words text-sm text-gray-600">{binding.last_sync_message || '-'}</span>
+                          <span className="break-words text-sm text-[var(--color-text-2)]">{binding.last_sync_message || '-'}</span>
                         </div>
                       </TableCell>
                       <TableCell>
@@ -1196,7 +1196,7 @@ export default function WpsConfigPage() {
 
           <div className="space-y-3 md:hidden">
             {filteredBindings.length === 0 ? (
-              <div className="rounded-md border py-10 text-center text-sm text-gray-500">{loading ? '正在加载配置...' : '暂无 WPS 项目绑定配置'}</div>
+              <div className="rounded-md border py-10 text-center text-sm text-[var(--color-text-3)]">{loading ? '正在加载配置...' : '暂无 WPS 项目绑定配置'}</div>
             ) : filteredBindings.map((binding) => {
               const project = getProject(binding);
               return (
@@ -1204,11 +1204,11 @@ export default function WpsConfigPage() {
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <div className="font-medium">{project?.name || '-'}</div>
-                      <div className="mt-1 text-xs text-gray-500">{binding.worksheet_name || binding.wps_project_name || '未配置 WPS 名称'}</div>
+                      <div className="mt-1 text-xs text-[var(--color-text-3)]">{binding.worksheet_name || binding.wps_project_name || '未配置 WPS 名称'}</div>
                     </div>
                     {binding.is_active === false ? <Badge variant="secondary">停用</Badge> : <Badge className="bg-green-600">启用</Badge>}
                   </div>
-                  <div className="mt-3 flex items-center gap-2 text-sm text-gray-600">
+                  <div className="mt-3 flex items-center gap-2 text-sm text-[var(--color-text-2)]">
                     {statusBadge(binding.last_sync_status)}
                     <span>{binding.last_sync_message || '未同步'}</span>
                   </div>
@@ -1233,7 +1233,7 @@ export default function WpsConfigPage() {
                 <FileSpreadsheet className="h-4 w-4 text-blue-600" />
                 最近同步结果
               </CardTitle>
-              <div className="mt-1 text-xs text-gray-500">
+              <div className="mt-1 text-xs text-[var(--color-text-3)]">
                 {logPagination
                   ? `已读取最近 ${logs.length} / ${logPagination.total} 条记录，当前筛选 ${filteredLogs.length} 条`
                   : `当前筛选 ${filteredLogs.length} 条记录`}
@@ -1245,7 +1245,7 @@ export default function WpsConfigPage() {
             </Button>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="flex flex-col gap-3 rounded-md border bg-gray-50 p-3">
+            <div className="flex flex-col gap-3 rounded-md border bg-[var(--color-muted)] p-3">
               <div className="flex flex-wrap gap-2">
                 {([
                   { value: 'all', label: '全部', count: logStatusCounts.all },
@@ -1278,7 +1278,7 @@ export default function WpsConfigPage() {
                   </SelectContent>
                 </Select>
                 <div className="relative">
-                  <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-gray-400" />
+                  <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[var(--color-text-3)]" />
                   <Input
                     className="pl-9"
                     placeholder="搜索工人、项目、工作表、失败原因"
@@ -1303,9 +1303,9 @@ export default function WpsConfigPage() {
 
             <div className="space-y-3">
               {logs.length === 0 ? (
-                <div className="rounded-md border py-10 text-center text-sm text-gray-500">暂无同步记录</div>
+                <div className="rounded-md border py-10 text-center text-sm text-[var(--color-text-3)]">暂无同步记录</div>
               ) : filteredLogs.length === 0 ? (
-                <div className="rounded-md border py-10 text-center text-sm text-gray-500">当前筛选条件下暂无同步记录</div>
+                <div className="rounded-md border py-10 text-center text-sm text-[var(--color-text-3)]">当前筛选条件下暂无同步记录</div>
               ) : filteredLogs.map((log) => {
                 const syncDetails = formatLogSyncDetails(log);
                 return (
@@ -1314,15 +1314,15 @@ export default function WpsConfigPage() {
                       <div className="flex flex-wrap items-center gap-2">
                         {statusBadge(log.status)}
                         <span className="font-medium">{log.worker_name || '-'}</span>
-                        <span className="text-sm text-gray-500">{actionText(log.action)}</span>
+                        <span className="text-sm text-[var(--color-text-3)]">{actionText(log.action)}</span>
                       </div>
-                      <div className="mt-1 text-sm text-gray-600">{log.project_name || '-'} · {log.worksheet_name || '-'}</div>
-                      <div className="mt-1 break-words text-xs text-gray-500">{log.message || '-'}</div>
+                      <div className="mt-1 text-sm text-[var(--color-text-2)]">{log.project_name || '-'} · {log.worksheet_name || '-'}</div>
+                      <div className="mt-1 break-words text-xs text-[var(--color-text-3)]">{log.message || '-'}</div>
                       {syncDetails ? (
                         <div className="mt-1 break-words text-xs text-blue-700">{syncDetails}</div>
                       ) : null}
                     </div>
-                    <div className="shrink-0 text-xs text-gray-400">{formatDateTime(log.created_at)}</div>
+                    <div className="shrink-0 text-xs text-[var(--color-text-3)]">{formatDateTime(log.created_at)}</div>
                   </div>
                 );
               })}
@@ -1345,43 +1345,43 @@ export default function WpsConfigPage() {
               项目最近结果
             </CardTitle>
           </CardHeader>
-          <CardContent className="space-y-3 text-sm text-gray-600">
+          <CardContent className="space-y-3 text-sm text-[var(--color-text-2)]">
             {recentBindingResults.length > 0 ? (
               <div className="space-y-2">
                 {recentBindingResults.map((binding) => {
                   const project = getProject(binding);
                   return (
-                    <div key={binding.id} className="rounded-md border bg-gray-50 p-3">
+                    <div key={binding.id} className="rounded-md border bg-[var(--color-muted)] p-3">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <div className="truncate font-medium text-gray-900">{project?.name || binding.wps_project_name || '-'}</div>
-                          <div className="mt-0.5 text-xs text-gray-500">{formatDateTime(binding.last_sync_at)}</div>
+                          <div className="truncate font-medium text-[var(--foreground)]">{project?.name || binding.wps_project_name || '-'}</div>
+                          <div className="mt-0.5 text-xs text-[var(--color-text-3)]">{formatDateTime(binding.last_sync_at)}</div>
                         </div>
                         {statusBadge(binding.last_sync_status)}
                       </div>
-                      <div className="mt-2 break-words text-xs text-gray-600">{binding.last_sync_message || '暂无结果说明'}</div>
+                      <div className="mt-2 break-words text-xs text-[var(--color-text-2)]">{binding.last_sync_message || '暂无结果说明'}</div>
                     </div>
                   );
                 })}
               </div>
             ) : (
-              <div className="rounded-md border py-8 text-center text-sm text-gray-500">暂无项目同步结果</div>
+              <div className="rounded-md border py-8 text-center text-sm text-[var(--color-text-3)]">暂无项目同步结果</div>
             )}
 
             <div className="pt-2">
-              <div className="mb-2 flex items-center gap-2 font-medium text-gray-900">
+              <div className="mb-2 flex items-center gap-2 font-medium text-[var(--foreground)]">
                 <Link2 className="h-4 w-4 text-blue-600" />
                 高级 Webhook 备用
               </div>
             </div>
-            <div className="rounded-md border bg-gray-50 p-3">
+            <div className="rounded-md border bg-[var(--color-muted)] p-3">
               <div className="mb-2 flex items-center justify-between gap-2">
-                <span className="font-medium text-gray-900">统一推送地址</span>
+                <span className="font-medium text-[var(--foreground)]">统一推送地址</span>
                 <Button variant="ghost" size="icon" onClick={() => void copyText(webhookUrl, 'Webhook 地址已复制')}>
                   <Copy className="h-4 w-4" />
                 </Button>
               </div>
-              <div className="break-all font-mono text-xs text-gray-600">{webhookUrl}</div>
+              <div className="break-all font-mono text-xs text-[var(--color-text-2)]">{webhookUrl}</div>
             </div>
             <div className="flex items-start gap-2 rounded-md border border-amber-100 bg-amber-50 p-3 text-amber-800">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -1463,10 +1463,10 @@ export default function WpsConfigPage() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between rounded-md border bg-gray-50 px-3 py-2">
+            <div className="flex items-center justify-between rounded-md border bg-[var(--color-muted)] px-3 py-2">
               <div>
                 <div className="text-sm font-medium">启用绑定</div>
-                <div className="text-xs text-gray-500">停用后该项目不会参与自动同步</div>
+                <div className="text-xs text-[var(--color-text-3)]">停用后该项目不会参与自动同步</div>
               </div>
               <Switch checked={form.isActive} onCheckedChange={(checked) => setForm((prev) => ({ ...prev, isActive: checked }))} />
             </div>

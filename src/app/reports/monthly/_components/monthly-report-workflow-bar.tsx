@@ -31,7 +31,7 @@ type Workflow = {
 };
 
 const STATUS_META: Record<string, { label: string; className: string }> = {
-  draft: { label: '预算员填写中', className: 'bg-slate-100 text-slate-600' },
+  draft: { label: '预算员填写中', className: 'bg-[var(--color-muted)] text-[var(--color-text-2)]' },
   pending_manager: { label: '待项目经理补充', className: 'bg-amber-100 text-amber-700' },
   pending_boss: { label: '待老板审批', className: 'bg-blue-100 text-blue-700' },
   approved: { label: '已审批（锁定）', className: 'bg-emerald-100 text-emerald-700' },

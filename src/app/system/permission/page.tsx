@@ -765,7 +765,7 @@ export default function PermissionCenterPage() {
       <div className="flex items-center justify-center h-[calc(100vh-200px)]">
         <div className="flex flex-col items-center gap-4">
           <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
-          <p className="text-gray-500">加载中...</p>
+          <p className="text-[var(--color-text-3)]">加载中...</p>
         </div>
       </div>
     );
@@ -776,8 +776,8 @@ export default function PermissionCenterPage() {
       {/* 页面标题 */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-gray-900">用户与权限</h1>
-          <p className="text-gray-500 mt-1">按岗位模板分配系统权限，按项目列表控制可见范围，按项目身份承接待办提醒</p>
+          <h1 className="text-xl font-semibold tracking-tight text-[var(--foreground)]">用户与权限</h1>
+          <p className="text-[var(--color-text-3)] mt-1">按岗位模板分配系统权限，按项目列表控制可见范围，按项目身份承接待办提醒</p>
         </div>
         <div className="grid grid-cols-1 gap-2 sm:flex">
           <Button variant="outline" onClick={initPermissions} className="w-full sm:w-auto">
@@ -790,25 +790,25 @@ export default function PermissionCenterPage() {
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Card>
           <CardContent className="p-4">
-            <p className="text-sm text-gray-500">系统用户</p>
-            <p className="mt-2 text-2xl font-semibold text-gray-900">{permissionCenterStats.totalUsers}</p>
+            <p className="text-sm text-[var(--color-text-3)]">系统用户</p>
+            <p className="mt-2 text-2xl font-semibold text-[var(--foreground)]">{permissionCenterStats.totalUsers}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-sm text-gray-500">待分配账号</p>
+            <p className="text-sm text-[var(--color-text-3)]">待分配账号</p>
             <p className="mt-2 text-2xl font-semibold text-orange-600">{permissionCenterStats.pendingUsers}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-sm text-gray-500">钉钉已绑定</p>
+            <p className="text-sm text-[var(--color-text-3)]">钉钉已绑定</p>
             <p className="mt-2 text-2xl font-semibold text-blue-600">{permissionCenterStats.dingtalkBoundUsers}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-sm text-gray-500">已配置项目身份</p>
+            <p className="text-sm text-[var(--color-text-3)]">已配置项目身份</p>
             <p className="mt-2 text-2xl font-semibold text-green-600">{permissionCenterStats.projectIdentityUsers}</p>
           </CardContent>
         </Card>
@@ -843,23 +843,23 @@ export default function PermissionCenterPage() {
             <CardContent>
               <div className="grid gap-3 lg:grid-cols-3">
                 {ROLE_TEMPLATES.map((template) => (
-                  <div key={template.key} className="rounded-lg border border-gray-200 bg-white p-4">
+                  <div key={template.key} className="rounded-lg border border-[var(--border)] bg-white p-4">
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <div className="flex items-center gap-2">
-                          <h3 className="font-semibold text-gray-900">{template.name}</h3>
+                          <h3 className="font-semibold text-[var(--foreground)]">{template.name}</h3>
                           {template.special ? (
                             <Badge variant="destructive">特殊角色</Badge>
                           ) : (
                             <Badge variant="outline">{template.permissions.length} 项权限</Badge>
                           )}
                         </div>
-                        <p className="mt-2 text-sm text-gray-600">{template.description}</p>
+                        <p className="mt-2 text-sm text-[var(--color-text-2)]">{template.description}</p>
                       </div>
                     </div>
-                    <div className="mt-3 space-y-2 text-xs text-gray-500">
-                      <p><span className="font-medium text-gray-700">项目范围：</span>{template.scope}</p>
-                      <p><span className="font-medium text-gray-700">待办规则：</span>{template.todoRule}</p>
+                    <div className="mt-3 space-y-2 text-xs text-[var(--color-text-3)]">
+                      <p><span className="font-medium text-[var(--color-text-2)]">项目范围：</span>{template.scope}</p>
+                      <p><span className="font-medium text-[var(--color-text-2)]">待办规则：</span>{template.todoRule}</p>
                     </div>
                     <div className="mt-4">
                       {template.special ? (
@@ -905,7 +905,7 @@ export default function PermissionCenterPage() {
                 <TableBody>
                   {roles.length === 0 ? (
                     <TableRow>
-                      <TableCell colSpan={6} className="text-center py-8 text-gray-500">
+                      <TableCell colSpan={6} className="text-center py-8 text-[var(--color-text-3)]">
                         暂无角色，请点击「新建角色」创建
                       </TableCell>
                     </TableRow>
@@ -918,7 +918,7 @@ export default function PermissionCenterPage() {
                             <Badge variant="destructive" className="ml-2">超级管理员</Badge>
                           )}
                         </TableCell>
-                        <TableCell className="text-gray-500">{role.code}</TableCell>
+                        <TableCell className="text-[var(--color-text-3)]">{role.code}</TableCell>
                         <TableCell>
                           <Badge variant="outline">{role.permission_count} 个权限</Badge>
                         </TableCell>
@@ -957,29 +957,29 @@ export default function PermissionCenterPage() {
               </div>
               <div className="space-y-3 md:hidden">
                 {roles.length === 0 ? (
-                  <div className="rounded-lg border border-dashed p-6 text-center text-sm text-gray-500">
+                  <div className="rounded-lg border border-dashed p-6 text-center text-sm text-[var(--color-text-3)]">
                     暂无角色
                   </div>
                 ) : (
                   roles.map((role) => (
-                    <article key={role.id} className="rounded-lg border border-gray-200 bg-white p-3">
+                    <article key={role.id} className="rounded-lg border border-[var(--border)] bg-white p-3">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <h3 className="font-medium text-gray-900">{role.name}</h3>
+                            <h3 className="font-medium text-[var(--foreground)]">{role.name}</h3>
                             {role.is_super_admin && <Badge variant="destructive">超级管理员</Badge>}
                           </div>
-                          <p className="mt-1 break-all text-xs text-gray-500">{role.code}</p>
+                          <p className="mt-1 break-all text-xs text-[var(--color-text-3)]">{role.code}</p>
                         </div>
                         <Badge variant="outline" className="shrink-0">{role.permission_count} 项</Badge>
                       </div>
                       <div className="mt-3 grid grid-cols-2 gap-2 text-sm">
-                        <div className="rounded-md bg-gray-50 p-2">
-                          <p className="text-xs text-gray-500">级别</p>
-                          <p className="mt-1 text-gray-900">{role.level}</p>
+                        <div className="rounded-md bg-[var(--color-muted)] p-2">
+                          <p className="text-xs text-[var(--color-text-3)]">级别</p>
+                          <p className="mt-1 text-[var(--foreground)]">{role.level}</p>
                         </div>
-                        <div className="rounded-md bg-gray-50 p-2">
-                          <p className="text-xs text-gray-500">项目范围</p>
+                        <div className="rounded-md bg-[var(--color-muted)] p-2">
+                          <p className="text-xs text-[var(--color-text-3)]">项目范围</p>
                           <p className={role.allowed_projects?.length === 0 ? 'mt-1 text-green-600' : 'mt-1 text-orange-600'}>
                             {role.allowed_projects?.length === 0 ? '全部项目' : `${role.allowed_projects?.length || 0} 个项目`}
                           </p>
@@ -1042,7 +1042,7 @@ export default function PermissionCenterPage() {
                 <TableBody>
                   {users.length === 0 ? (
                     <TableRow>
-                      <TableCell colSpan={9} className="text-center py-8 text-gray-500">
+                      <TableCell colSpan={9} className="text-center py-8 text-[var(--color-text-3)]">
                         暂无用户数据
                       </TableCell>
                     </TableRow>
@@ -1073,7 +1073,7 @@ export default function PermissionCenterPage() {
                                 ))}
                               </div>
                             ) : (
-                              <span className="text-gray-400">未分配</span>
+                              <span className="text-[var(--color-text-3)]">未分配</span>
                             )}
                           </TableCell>
                           <TableCell>
@@ -1083,7 +1083,7 @@ export default function PermissionCenterPage() {
                                 {user.dingtalk_info?.name || user.dingtalk_info?.user_id || '已绑定'}
                               </span>
                             ) : (
-                              <span className="text-gray-400 text-sm">未绑定</span>
+                              <span className="text-[var(--color-text-3)] text-sm">未绑定</span>
                             )}
                           </TableCell>
                           <TableCell>
@@ -1097,7 +1097,7 @@ export default function PermissionCenterPage() {
                               <span className="text-orange-600">{selectedProjectCount} 个项目</span>
                             )}
                           </TableCell>
-                          <TableCell className="text-sm text-gray-600">
+                          <TableCell className="text-sm text-[var(--color-text-2)]">
                             {getUserProjectRoleSummary(user.id)}
                           </TableCell>
                           <TableCell>
@@ -1125,7 +1125,7 @@ export default function PermissionCenterPage() {
               </div>
               <div className="space-y-3 md:hidden">
                 {users.length === 0 ? (
-                  <div className="rounded-lg border border-dashed p-6 text-center text-sm text-gray-500">
+                  <div className="rounded-lg border border-dashed p-6 text-center text-sm text-[var(--color-text-3)]">
                     暂无用户数据
                   </div>
                 ) : (
@@ -1134,11 +1134,11 @@ export default function PermissionCenterPage() {
                     const canUseGlobalScope = user.role === 'super_admin' || (user.roles || []).some(isBossRole);
                     const selectedProjectCount = user.allowed_projects?.length || 0;
                     return (
-                      <article key={user.id} className="rounded-lg border border-gray-200 bg-white p-3">
+                      <article key={user.id} className="rounded-lg border border-[var(--border)] bg-white p-3">
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
-                            <h3 className="truncate font-medium text-gray-900">{user.name || user.username}</h3>
-                            <p className="mt-1 truncate text-xs text-gray-500">{user.username} · {user.phone || user.dingtalk_info?.mobile || '-'}</p>
+                            <h3 className="truncate font-medium text-[var(--foreground)]">{user.name || user.username}</h3>
+                            <p className="mt-1 truncate text-xs text-[var(--color-text-3)]">{user.username} · {user.phone || user.dingtalk_info?.mobile || '-'}</p>
                           </div>
                           {user.is_disabled ? (
                             <Badge variant="destructive" className="shrink-0">已禁用</Badge>
@@ -1150,7 +1150,7 @@ export default function PermissionCenterPage() {
                         </div>
                         <div className="mt-3 space-y-2 text-sm">
                           <div>
-                            <p className="mb-1 text-xs text-gray-500">岗位模板</p>
+                            <p className="mb-1 text-xs text-[var(--color-text-3)]">岗位模板</p>
                             {(user.roles || []).length > 0 ? (
                               <div className="flex flex-wrap gap-1">
                                 {user.roles.map((role) => (
@@ -1158,26 +1158,26 @@ export default function PermissionCenterPage() {
                                 ))}
                               </div>
                             ) : (
-                              <span className="text-gray-400">未分配</span>
+                              <span className="text-[var(--color-text-3)]">未分配</span>
                             )}
                           </div>
                           <div className="grid grid-cols-2 gap-2">
-                            <div className="rounded-md bg-gray-50 p-2">
-                              <p className="text-xs text-gray-500">钉钉绑定</p>
+                            <div className="rounded-md bg-[var(--color-muted)] p-2">
+                              <p className="text-xs text-[var(--color-text-3)]">钉钉绑定</p>
                               <p className="mt-1 truncate text-blue-600">
                                 {user.dingtalk_bound ? (user.dingtalk_info?.name || user.dingtalk_info?.user_id || '已绑定') : '未绑定'}
                               </p>
                             </div>
-                            <div className="rounded-md bg-gray-50 p-2">
-                              <p className="text-xs text-gray-500">可访问项目</p>
+                            <div className="rounded-md bg-[var(--color-muted)] p-2">
+                              <p className="text-xs text-[var(--color-text-3)]">可访问项目</p>
                               <p className={selectedProjectCount === 0 && !canUseGlobalScope ? 'mt-1 text-red-600' : selectedProjectCount === 0 ? 'mt-1 text-green-600' : 'mt-1 text-orange-600'}>
                                 {selectedProjectCount === 0 ? (canUseGlobalScope ? '全部项目' : '未选择') : `${selectedProjectCount} 个项目`}
                               </p>
                             </div>
                           </div>
-                          <div className="rounded-md bg-gray-50 p-2">
-                            <p className="text-xs text-gray-500">项目身份</p>
-                            <p className="mt-1 text-gray-700">{getUserProjectRoleSummary(user.id)}</p>
+                          <div className="rounded-md bg-[var(--color-muted)] p-2">
+                            <p className="text-xs text-[var(--color-text-3)]">项目身份</p>
+                            <p className="mt-1 text-[var(--color-text-2)]">{getUserProjectRoleSummary(user.id)}</p>
                           </div>
                         </div>
                         <Button variant="outline" size="sm" className="mt-3 w-full" onClick={() => openUserRoleDialog(user)}>
@@ -1210,7 +1210,7 @@ export default function PermissionCenterPage() {
                 {PERMISSION_MENU.map((module) => (
                   <div key={module.code} className="border rounded-lg overflow-hidden">
                     <div
-                      className="flex items-center gap-3 p-3 bg-gray-50 cursor-pointer hover:bg-gray-100"
+                      className="flex items-center gap-3 p-3 bg-[var(--color-muted)] cursor-pointer hover:bg-[var(--color-muted)]"
                       onClick={() => toggleExpanded(module.code)}
                     >
                       <span className="text-xl">{module.icon}</span>
@@ -1227,7 +1227,7 @@ export default function PermissionCenterPage() {
                         {module.children.map((perm) => (
                           <div
                             key={perm.code}
-                            className="flex items-center gap-2 p-2 rounded hover:bg-gray-50"
+                            className="flex items-center gap-2 p-2 rounded hover:bg-[var(--color-muted)]"
                           >
                             <Check className="w-4 h-4 text-blue-600" />
                             <span className="text-sm">{perm.name}</span>
@@ -1296,7 +1296,7 @@ export default function PermissionCenterPage() {
               <Label>模板默认项目范围（建议留空，具体项目在用户分配中勾选）</Label>
               <div className="border rounded-lg p-3 max-h-40 overflow-y-auto">
                 {projects.length === 0 ? (
-                  <p className="text-gray-400 text-sm">暂无可选项目</p>
+                  <p className="text-[var(--color-text-3)] text-sm">暂无可选项目</p>
                 ) : (
                   <div className="grid gap-2 sm:grid-cols-2">
                     {projects.map((project) => (
@@ -1370,7 +1370,7 @@ export default function PermissionCenterPage() {
                   if (children.length === 0) return null;
                   return (
                     <div key={module.code} className="border-b last:border-b-0">
-                      <div className="flex items-center gap-3 p-2 bg-gray-50">
+                      <div className="flex items-center gap-3 p-2 bg-[var(--color-muted)]">
                         <Checkbox
                           checked={isModuleAllChecked(module)}
                           ref={(el) => {
@@ -1384,7 +1384,7 @@ export default function PermissionCenterPage() {
                       </div>
                       <div className="p-2 grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
                         {children.map((perm) => (
-                          <div key={perm.code} className="flex items-center gap-2 px-2 py-1 hover:bg-gray-50 rounded">
+                          <div key={perm.code} className="flex items-center gap-2 px-2 py-1 hover:bg-[var(--color-muted)] rounded">
                             <Checkbox
                               checked={selectedPermissions.includes(perm.code)}
                               onCheckedChange={(checked) => togglePermission(perm.code, !!checked)}
@@ -1397,7 +1397,7 @@ export default function PermissionCenterPage() {
                   );
                 })}
               </div>
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-[var(--color-text-3)]">
                 已选择 {selectedPermissions.length} 个权限。需要取消模板里的权限时，直接取消对应勾选后保存。
               </p>
             </div>
@@ -1426,7 +1426,7 @@ export default function PermissionCenterPage() {
           </DialogHeader>
           
           <div className="space-y-6">
-            <div className="grid gap-4 rounded-lg border border-gray-100 bg-gray-50 p-4 md:grid-cols-2">
+            <div className="grid gap-4 rounded-lg border border-[var(--border)] bg-[var(--color-muted)] p-4 md:grid-cols-2">
               <div className="space-y-2">
                 <Label htmlFor="editing-user-name">系统显示姓名</Label>
                 <Input
@@ -1436,11 +1436,11 @@ export default function PermissionCenterPage() {
                   placeholder="请输入真实姓名"
                   maxLength={50}
                 />
-                <p className="text-xs text-gray-500">用于系统各页面、待办和钉钉通知中的人员显示，可修正钉钉返回手机号的问题。</p>
+                <p className="text-xs text-[var(--color-text-3)]">用于系统各页面、待办和钉钉通知中的人员显示，可修正钉钉返回手机号的问题。</p>
               </div>
               <div className="space-y-2 text-sm">
                 <Label>钉钉原始信息</Label>
-                <div className="rounded-md border border-gray-200 bg-white px-3 py-2 text-gray-700">
+                <div className="rounded-md border border-[var(--border)] bg-white px-3 py-2 text-[var(--color-text-2)]">
                   <p className="truncate">钉钉姓名：{editingUser?.dingtalk_info?.name || '-'}</p>
                   <p className="mt-1 truncate">手机号：{editingUser?.dingtalk_info?.mobile || '-'}</p>
                   <p className="mt-1 truncate">登录账号：{editingUser?.username || '-'}</p>
@@ -1456,7 +1456,7 @@ export default function PermissionCenterPage() {
 
             {/* 超级管理员开关（仅超级管理员可授予） */}
             {(currentIsSuperAdmin || users.every((u) => u.role !== 'super_admin')) && superAdminRole ? (
-              <div className={`space-y-2 rounded-lg border p-3 ${editingIsSuperAdmin ? 'border-blue-300 bg-blue-50' : 'border-gray-200'}`}>
+              <div className={`space-y-2 rounded-lg border p-3 ${editingIsSuperAdmin ? 'border-blue-300 bg-blue-50' : 'border-[var(--border)]'}`}>
                 <div className="flex items-center gap-2">
                   <Checkbox
                     id="system-super-admin"
@@ -1467,7 +1467,7 @@ export default function PermissionCenterPage() {
                     设为超级管理员（拥有全部权限、全部项目）
                   </Label>
                 </div>
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-[var(--color-text-3)]">
                   勾选后该账号可管理所有项目与权限；保存后 60 秒内生效。取消勾选则恢复为下方岗位模板的权限。
                 </p>
               </div>
@@ -1478,11 +1478,11 @@ export default function PermissionCenterPage() {
               <Label>1. 业务岗位模板</Label>
               <div className="border rounded-lg p-3 max-h-48 overflow-y-auto">
                 {roles.length === 0 ? (
-                  <p className="text-gray-400 text-sm">暂无可用角色</p>
+                  <p className="text-[var(--color-text-3)] text-sm">暂无可用角色</p>
                 ) : (
                   <div className="grid gap-2 md:grid-cols-2">
                     {roles.filter((r) => !r.is_super_admin).map((role) => (
-                      <div key={role.id} className="flex items-center gap-2 rounded-md border border-gray-100 p-2">
+                      <div key={role.id} className="flex items-center gap-2 rounded-md border border-[var(--border)] p-2">
                         <Checkbox
                           id={`role-${role.id}`}
                           disabled={editingIsSuperAdmin}
@@ -1510,7 +1510,7 @@ export default function PermissionCenterPage() {
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <Label>2. 可访问项目</Label>
-                  <p className="mt-1 text-xs text-gray-500">
+                  <p className="mt-1 text-xs text-[var(--color-text-3)]">
                     普通员工按项目列表勾选；留空只建议用于老板或超级管理员这类全局查看身份。
                   </p>
                 </div>
@@ -1525,11 +1525,11 @@ export default function PermissionCenterPage() {
               </div>
               <div className="border rounded-lg p-3 max-h-48 overflow-y-auto">
                 {projects.length === 0 ? (
-                  <p className="text-gray-400 text-sm">暂无可选项目</p>
+                  <p className="text-[var(--color-text-3)] text-sm">暂无可选项目</p>
                 ) : (
                   <div className="grid gap-2 md:grid-cols-2">
                     {projects.map((project) => (
-                      <div key={project.id} className="flex items-center gap-2 rounded-md border border-gray-100 p-2">
+                      <div key={project.id} className="flex items-center gap-2 rounded-md border border-[var(--border)] p-2">
                         <Checkbox
                           id={`up-${project.id}`}
                           checked={editingUserProjects.includes(project.id)}
@@ -1552,20 +1552,20 @@ export default function PermissionCenterPage() {
                     当前配置：{getUserProjectRoleSummary(editingUser.id)}
                   </p>
                 )}
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-xs text-[var(--color-text-3)] mt-1">
                   用于待办、提醒和后续钉钉推送；这里必须绑定到具体项目，不继承“全部项目可见”。
                 </p>
               </div>
               <div className="border rounded-lg p-3 max-h-64 overflow-y-auto">
                 {editingUserProjects.length === 0 ? (
-                  <p className="text-gray-400 text-sm">请先选择需要绑定身份的具体项目</p>
+                  <p className="text-[var(--color-text-3)] text-sm">请先选择需要绑定身份的具体项目</p>
                 ) : (
                   <div className="space-y-3">
                     {projects
                       .filter((project) => editingUserProjects.includes(project.id))
                       .map((project) => (
-                        <div key={project.id} className="rounded-md border border-gray-100 p-3">
-                          <div className="text-sm font-medium text-gray-900 mb-2">{project.name}</div>
+                        <div key={project.id} className="rounded-md border border-[var(--border)] p-3">
+                          <div className="text-sm font-medium text-[var(--foreground)] mb-2">{project.name}</div>
                           <div className="grid gap-2 sm:grid-cols-2">
                             {PROJECT_ROLE_OPTIONS.map((option) => (
                               <div key={option.code} className="flex items-center gap-2">

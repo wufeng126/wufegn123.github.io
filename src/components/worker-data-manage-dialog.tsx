@@ -299,7 +299,7 @@ export function WorkerDataManageDialog({
             className={`px-4 py-2.5 text-sm font-medium transition-colors ${
               activeTab === 'backup'
                 ? 'border-b-2 text-blue-600'
-                : 'text-gray-500 hover:text-gray-700'
+                : 'text-[var(--color-text-3)] hover:text-[var(--color-text-2)]'
             }`}
             style={{ 
               borderColor: activeTab === 'backup' ? '#165DFF' : 'transparent',
@@ -314,7 +314,7 @@ export function WorkerDataManageDialog({
             className={`px-4 py-2.5 text-sm font-medium transition-colors ${
               activeTab === 'restore'
                 ? 'border-b-2 text-blue-600'
-                : 'text-gray-500 hover:text-gray-700'
+                : 'text-[var(--color-text-3)] hover:text-[var(--color-text-2)]'
             }`}
             style={{ 
               borderColor: activeTab === 'restore' ? '#165DFF' : 'transparent',
@@ -502,7 +502,7 @@ export function WorkerDataManageDialog({
                         {backups.map((backup, index) => (
                           <tr
                             key={backup.id}
-                            className="hover:bg-gray-50 cursor-pointer"
+                            className="hover:bg-[var(--color-muted)] cursor-pointer"
                             style={{ backgroundColor: selectedBackupIds.has(backup.id) ? '#E8F3FF' : index % 2 === 1 ? '#FAFBFD' : 'transparent' }}
                             onClick={() => handleSelectBackup(backup.id)}
                           >

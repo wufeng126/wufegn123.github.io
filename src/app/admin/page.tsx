@@ -360,7 +360,7 @@ export default function AdminPage() {
           admins.map((admin) => (
             <div
               key={admin.id}
-              className="grid grid-cols-12 gap-4 px-6 py-4 text-sm items-center transition-colors hover:bg-gray-50"
+              className="grid grid-cols-12 gap-4 px-6 py-4 text-sm items-center transition-colors hover:bg-[var(--color-muted)]"
               style={{ 
                 borderBottom: '1px solid #F2F3F5',
                 color: '#1D2129',
@@ -481,7 +481,7 @@ export default function AdminPage() {
                   <button
                     type="button"
                     onClick={() => setShowNewPassword(!showNewPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-3)] hover:text-[var(--color-text-2)]"
                   >
                     {showNewPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -571,7 +571,7 @@ export default function AdminPage() {
                 <button
                   type="button"
                   onClick={() => setShowEditPassword(!showEditPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-3)] hover:text-[var(--color-text-2)]"
                 >
                   {showEditPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>

@@ -173,7 +173,7 @@ export default function SystemManagementPage() {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-[420px] items-center justify-center text-sm text-slate-500">
+      <div className="flex min-h-[420px] items-center justify-center text-sm text-[var(--color-text-3)]">
         正在读取系统配置权限...
       </div>
     );
@@ -181,27 +181,27 @@ export default function SystemManagementPage() {
 
   if (!ActiveContent || visibleGroups.length === 0) {
     return (
-      <div className="rounded-lg border border-slate-200 bg-white p-8 text-center shadow-sm">
-        <UsersRound className="mx-auto h-10 w-10 text-slate-300" />
-        <h2 className="mt-4 text-lg font-semibold text-slate-900">暂无可访问的系统配置</h2>
-        <p className="mt-2 text-sm text-slate-500">请联系管理员分配对应的系统管理权限。</p>
+      <div className="rounded-lg border border-[var(--border)] bg-white p-8 text-center shadow-sm">
+        <UsersRound className="mx-auto h-10 w-10 text-[var(--color-text-3)]" />
+        <h2 className="mt-4 text-lg font-semibold text-[var(--foreground)]">暂无可访问的系统配置</h2>
+        <p className="mt-2 text-sm text-[var(--color-text-3)]">请联系管理员分配对应的系统管理权限。</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-full bg-slate-50/70">
+    <div className="min-h-full bg-[var(--color-muted)]/70">
       <div className="mx-auto w-full max-w-[1680px] px-3 py-4 sm:px-5 lg:px-6">
         <main className="min-w-0">
-          <div className="mb-4 rounded-lg border border-slate-200 bg-white px-4 py-3 shadow-sm">
+          <div className="mb-4 rounded-lg border border-[var(--border)] bg-white px-4 py-3 shadow-sm">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
+                <div className="flex items-center gap-2 text-xs font-medium text-[var(--color-text-3)]">
                   <FileClock className="h-3.5 w-3.5" />
                   {activeGroup?.title}
                 </div>
-                <h2 className="mt-1 text-lg font-semibold text-slate-950">{activeItem.label}</h2>
-                <p className="mt-1 text-sm text-slate-500">{activeItem.description}</p>
+                <h2 className="mt-1 text-lg font-semibold text-[var(--foreground)]">{activeItem.label}</h2>
+                <p className="mt-1 text-sm text-[var(--color-text-3)]">{activeItem.description}</p>
               </div>
             </div>
           </div>

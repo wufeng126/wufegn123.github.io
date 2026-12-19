@@ -2370,7 +2370,7 @@ function WorkItemsContent() {
       case '进行中': return 'bg-[var(--color-primary)] text-white';
       case '已完成': return 'bg-emerald-500 text-white';
       case '暂停': return 'bg-amber-500 text-white';
-      default: return 'bg-gray-100 text-gray-700';
+      default: return 'bg-[var(--color-muted)] text-[var(--color-text-2)]';
     }
   };
 
@@ -2413,7 +2413,7 @@ function WorkItemsContent() {
   const getGapTextClass = (value: number) => {
     if (value < 0) return 'text-rose-700';
     if (value > 0) return 'text-emerald-700';
-    return 'text-gray-700';
+    return 'text-[var(--color-text-2)]';
   };
 
   const selectedProject = useMemo(
@@ -2600,7 +2600,7 @@ function WorkItemsContent() {
   // 台账行状态徽标
   const getRowStatusBadge = (row: any) => {
     if (row.isAddon) {
-      return <Badge variant="outline" className="border-slate-300 text-slate-500">附加项</Badge>;
+      return <Badge variant="outline" className="border-[var(--border)] text-[var(--color-text-3)]">附加项</Badge>;
     }
     const risk = (row.risks || [])[0] as string | undefined;
     if (!risk) {
@@ -2610,7 +2610,7 @@ function WorkItemsContent() {
       if (row.budgetQty > 0 && row.totalReportedQty / row.budgetQty >= 0.9) {
         return <Badge variant="outline" className="border-amber-200 bg-amber-50 text-amber-700">接近预算</Badge>;
       }
-      return <span className="text-xs text-slate-400">正常</span>;
+      return <span className="text-xs text-[var(--color-text-3)]">正常</span>;
     }
     const dangerRisks = ['多结少报', '对下超结', '资金/利润风险', '进度超报'];
     const isDanger = dangerRisks.includes(risk);
@@ -2652,10 +2652,10 @@ function WorkItemsContent() {
       {/* 顶部区域 */}
       <div className={`flex flex-col gap-3 transition-all duration-500 sm:flex-row sm:items-center sm:justify-between ${showContent ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'}`}>
         <div className="min-w-0">
-          <h1 className="text-xl font-semibold tracking-tight text-gray-900">
+          <h1 className="text-xl font-semibold tracking-tight text-[var(--foreground)]">
             {quantityView === 'summary' ? '项目汇总对比' : '报量管理 · 对上对下对比'}
           </h1>
-          <p className="text-gray-500 mt-1 text-sm">
+          <p className="text-[var(--color-text-3)] mt-1 text-sm">
             {quantityView === 'summary'
               ? '先按项目查看对上、对下和剩余差异，再进入单个项目录入。'
               : '对上对下差额、预算执行总览，录入入口已收拢到工具栏。'}
@@ -2680,9 +2680,9 @@ function WorkItemsContent() {
                 <Layers className="w-5 h-5 text-white" />
               </div>
               <div className="min-w-0">
-                <p className="text-xs text-gray-500">预算工程量金额</p>
+                <p className="text-xs text-[var(--color-text-3)]">预算工程量金额</p>
                 <AnimatedNumber value={dashboardTotals.budgetAmount} format={formatCurrency} className="text-lg font-bold text-[var(--color-primary)]" />
-                <p className="mt-0.5 text-xs text-gray-400">{overallStats.totalSubitems} 个清单项</p>
+                <p className="mt-0.5 text-xs text-[var(--color-text-3)]">{overallStats.totalSubitems} 个清单项</p>
               </div>
             </div>
           </CardContent>
@@ -2695,9 +2695,9 @@ function WorkItemsContent() {
                 <ArrowUpRight className="w-5 h-5 text-white" />
               </div>
               <div className="min-w-0">
-                <p className="text-xs text-gray-500">累计对上报量</p>
+                <p className="text-xs text-[var(--color-text-3)]">累计对上报量</p>
                 <AnimatedNumber value={dashboardTotals.reportAmount} format={formatCurrency} className="text-lg font-bold text-cyan-700" />
-                <p className="mt-0.5 text-xs text-gray-400">已向甲方报量</p>
+                <p className="mt-0.5 text-xs text-[var(--color-text-3)]">已向甲方报量</p>
               </div>
             </div>
           </CardContent>
@@ -2710,7 +2710,7 @@ function WorkItemsContent() {
                 <ArrowDownRight className="w-5 h-5 text-white" />
               </div>
               <div className="min-w-0">
-                <p className="text-xs text-gray-500">累计对下结算</p>
+                <p className="text-xs text-[var(--color-text-3)]">累计对下结算</p>
                 <AnimatedNumber value={dashboardTotals.settlementAmount} format={formatCurrency} className="text-lg font-bold text-amber-700" />
                 <p className={`mt-0.5 text-xs font-medium ${getGapTextClass(dashboardTotals.amountGap)}`}>对上 - 对下：{formatCurrency(dashboardTotals.amountGap)}</p>
               </div>
@@ -2725,9 +2725,9 @@ function WorkItemsContent() {
                 <ShieldAlert className="w-5 h-5 text-white" />
               </div>
               <div className="min-w-0">
-                <p className="text-xs text-gray-500">需关注项目</p>
+                <p className="text-xs text-[var(--color-text-3)]">需关注项目</p>
                 <AnimatedNumber value={dashboardTotals.riskCount} className="text-xl font-bold text-rose-700" />
-                <p className="mt-0.5 text-xs text-gray-400">共 {overallStats.totalProjects} 个项目</p>
+                <p className="mt-0.5 text-xs text-[var(--color-text-3)]">共 {overallStats.totalProjects} 个项目</p>
               </div>
             </div>
           </CardContent>
@@ -2735,15 +2735,15 @@ function WorkItemsContent() {
       </div>
 
       {/* 项目台账 */}
-      <section className={`overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition-all duration-500 delay-125 ${showContent ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'}`}>
-        <div className="flex flex-col gap-3 border-b border-slate-200 px-4 py-3 lg:flex-row lg:items-center lg:justify-between">
+      <section className={`overflow-hidden rounded-lg border border-[var(--border)] bg-white shadow-sm transition-all duration-500 delay-125 ${showContent ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'}`}>
+        <div className="flex flex-col gap-3 border-b border-[var(--border)] px-4 py-3 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h2 className="font-semibold text-slate-950">项目台账</h2>
-            <p className="mt-0.5 text-xs text-slate-500">按项目先判断差异，再进入录入，不把工作台堆在首页。</p>
+            <h2 className="font-semibold text-[var(--foreground)]">项目台账</h2>
+            <p className="mt-0.5 text-xs text-[var(--color-text-3)]">按项目先判断差异，再进入录入，不把工作台堆在首页。</p>
           </div>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             <div className="relative w-full sm:w-72">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-text-3)]" />
               <Input
                 placeholder="搜索项目或状态"
                 value={dashboardKeyword}
@@ -2761,7 +2761,7 @@ function WorkItemsContent() {
         <div className="hidden overflow-x-auto lg:block">
           <Table className="min-w-[980px]">
             <TableHeader>
-              <TableRow className="bg-slate-50">
+              <TableRow className="bg-[var(--color-muted)]">
                 <TableHead className="px-4 py-3">项目名称</TableHead>
                 <TableHead className="px-3 py-3">年度 / 清单项</TableHead>
                 <TableHead className="px-3 py-3">状态</TableHead>
@@ -2770,17 +2770,17 @@ function WorkItemsContent() {
                 <TableHead className="px-3 py-3 text-right">剩余（对上 / 对下）</TableHead>
                 <TableHead className="px-3 py-3 text-right">差额</TableHead>
                 <TableHead className="px-3 py-3 text-center">风险</TableHead>
-                <TableHead className="sticky right-0 z-10 bg-slate-50 px-3 py-3 text-right">操作</TableHead>
+                <TableHead className="sticky right-0 z-10 bg-[var(--color-muted)] px-3 py-3 text-right">操作</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {filteredProjectDashboardRows.length > 0 ? filteredProjectDashboardRows.map(row => (
-                <TableRow key={row.project.id} className="hover:bg-slate-50">
+                <TableRow key={row.project.id} className="hover:bg-[var(--color-muted)]">
                   <TableCell className="px-4 py-4">
-                    <div className="font-medium text-slate-950">{row.project.name}</div>
-                    <div className="mt-0.5 text-xs text-slate-500">合同额 {formatCurrency(toNumber(row.project.contract_amount))}</div>
+                    <div className="font-medium text-[var(--foreground)]">{row.project.name}</div>
+                    <div className="mt-0.5 text-xs text-[var(--color-text-3)]">合同额 {formatCurrency(toNumber(row.project.contract_amount))}</div>
                   </TableCell>
-                  <TableCell className="px-3 py-4 text-slate-600">
+                  <TableCell className="px-3 py-4 text-[var(--color-text-2)]">
                     {row.project.year} 年 / {row.itemCount} 项
                   </TableCell>
                   <TableCell className="px-3 py-4">
@@ -2790,23 +2790,23 @@ function WorkItemsContent() {
                   </TableCell>
                   <TableCell className="px-3 py-4">
                     <div className="flex min-w-[130px] items-center gap-2">
-                      <div className="h-2 flex-1 rounded-full bg-slate-100">
+                      <div className="h-2 flex-1 rounded-full bg-[var(--color-muted)]">
                         <div className="h-2 rounded-full bg-[var(--color-primary)]" style={{ width: `${clampProgress(row.reportProgress)}%` }} />
                       </div>
-                      <span className="w-12 text-right text-xs text-slate-500">{formatPercent(row.reportProgress)}</span>
+                      <span className="w-12 text-right text-xs text-[var(--color-text-3)]">{formatPercent(row.reportProgress)}</span>
                     </div>
                   </TableCell>
                   <TableCell className="px-3 py-4">
                     <div className="flex min-w-[130px] items-center gap-2">
-                      <div className="h-2 flex-1 rounded-full bg-slate-100">
+                      <div className="h-2 flex-1 rounded-full bg-[var(--color-muted)]">
                         <div className={`h-2 rounded-full ${row.settlementProgress > row.reportProgress ? 'bg-amber-500' : 'bg-emerald-500'}`} style={{ width: `${clampProgress(row.settlementProgress)}%` }} />
                       </div>
-                      <span className="w-12 text-right text-xs text-slate-500">{formatPercent(row.settlementProgress)}</span>
+                      <span className="w-12 text-right text-xs text-[var(--color-text-3)]">{formatPercent(row.settlementProgress)}</span>
                     </div>
                   </TableCell>
                   <TableCell className="whitespace-nowrap px-3 py-3 text-right">
-                    <div className="text-slate-700">{formatCurrency(row.reportRemainingAmount)}</div>
-                    <div className="mt-0.5 text-xs text-slate-400">{formatCurrency(row.settlementRemainingAmount)}</div>
+                    <div className="text-[var(--color-text-2)]">{formatCurrency(row.reportRemainingAmount)}</div>
+                    <div className="mt-0.5 text-xs text-[var(--color-text-3)]">{formatCurrency(row.settlementRemainingAmount)}</div>
                   </TableCell>
                   <TableCell className={`whitespace-nowrap px-3 py-3 text-right font-semibold ${getGapTextClass(row.amountGap)}`}>
                     {formatCurrency(row.amountGap)}
@@ -2843,7 +2843,7 @@ function WorkItemsContent() {
                 </TableRow>
               )) : (
                 <TableRow>
-                  <TableCell colSpan={9} className="py-12 text-center text-slate-500">暂无匹配项目</TableCell>
+                  <TableCell colSpan={9} className="py-12 text-center text-[var(--color-text-3)]">暂无匹配项目</TableCell>
                 </TableRow>
               )}
             </TableBody>
@@ -2852,11 +2852,11 @@ function WorkItemsContent() {
 
         <div className="space-y-3 p-3 lg:hidden">
           {filteredProjectDashboardRows.length > 0 ? filteredProjectDashboardRows.map(row => (
-            <div key={row.project.id} className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+            <div key={row.project.id} className="rounded-lg border border-[var(--border)] bg-white p-4 shadow-sm">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-slate-950">{row.project.name}</p>
-                  <p className="mt-1 text-xs text-slate-500">{row.project.year} 年 / {row.itemCount} 项 · 合同额 {formatCurrency(toNumber(row.project.contract_amount))}</p>
+                  <p className="truncate text-sm font-semibold text-[var(--foreground)]">{row.project.name}</p>
+                  <p className="mt-1 text-xs text-[var(--color-text-3)]">{row.project.year} 年 / {row.itemCount} 项 · 合同额 {formatCurrency(toNumber(row.project.contract_amount))}</p>
                 </div>
                 <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-medium ring-1 ${getDashboardStatusClass(row.status)}`}>
                   {row.status}
@@ -2864,39 +2864,39 @@ function WorkItemsContent() {
               </div>
               <div className="mt-4 space-y-2">
                 <div>
-                  <div className="mb-1 flex items-center justify-between text-xs text-slate-500">
+                  <div className="mb-1 flex items-center justify-between text-xs text-[var(--color-text-3)]">
                     <span>对上进度</span>
                     <span>{formatPercent(row.reportProgress)}</span>
                   </div>
-                  <div className="h-2 rounded-full bg-slate-100">
+                  <div className="h-2 rounded-full bg-[var(--color-muted)]">
                     <div className="h-2 rounded-full bg-[var(--color-primary)]" style={{ width: `${clampProgress(row.reportProgress)}%` }} />
                   </div>
                 </div>
                 <div>
-                  <div className="mb-1 flex items-center justify-between text-xs text-slate-500">
+                  <div className="mb-1 flex items-center justify-between text-xs text-[var(--color-text-3)]">
                     <span>对下进度</span>
                     <span>{formatPercent(row.settlementProgress)}</span>
                   </div>
-                  <div className="h-2 rounded-full bg-slate-100">
+                  <div className="h-2 rounded-full bg-[var(--color-muted)]">
                     <div className={`h-2 rounded-full ${row.settlementProgress > row.reportProgress ? 'bg-amber-500' : 'bg-emerald-500'}`} style={{ width: `${clampProgress(row.settlementProgress)}%` }} />
                   </div>
                 </div>
               </div>
               <div className="mt-4 grid grid-cols-3 gap-2 text-xs">
-                <div className="rounded-md bg-slate-50 p-2">
-                  <p className="text-slate-500">对上剩余</p>
-                  <p className="mt-1 font-semibold text-slate-950">{formatCurrency(row.reportRemainingAmount)}</p>
+                <div className="rounded-md bg-[var(--color-muted)] p-2">
+                  <p className="text-[var(--color-text-3)]">对上剩余</p>
+                  <p className="mt-1 font-semibold text-[var(--foreground)]">{formatCurrency(row.reportRemainingAmount)}</p>
                 </div>
-                <div className="rounded-md bg-slate-50 p-2">
-                  <p className="text-slate-500">对下剩余</p>
-                  <p className="mt-1 font-semibold text-slate-950">{formatCurrency(row.settlementRemainingAmount)}</p>
+                <div className="rounded-md bg-[var(--color-muted)] p-2">
+                  <p className="text-[var(--color-text-3)]">对下剩余</p>
+                  <p className="mt-1 font-semibold text-[var(--foreground)]">{formatCurrency(row.settlementRemainingAmount)}</p>
                 </div>
-                <div className="rounded-md bg-slate-50 p-2">
-                  <p className="text-slate-500">差额</p>
+                <div className="rounded-md bg-[var(--color-muted)] p-2">
+                  <p className="text-[var(--color-text-3)]">差额</p>
                   <p className={`mt-1 font-semibold ${getGapTextClass(row.amountGap)}`}>{formatCurrency(row.amountGap)}</p>
                 </div>
               </div>
-              <div className="mt-3 flex items-start gap-2 rounded-md bg-slate-50 p-2 text-xs leading-5 text-slate-600">
+              <div className="mt-3 flex items-start gap-2 rounded-md bg-[var(--color-muted)] p-2 text-xs leading-5 text-[var(--color-text-2)]">
                 {row.status === '正常' ? <ChevronRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" /> : <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" />}
                 <span>{row.warning}</span>
               </div>
@@ -2913,7 +2913,7 @@ function WorkItemsContent() {
               </Button>
             </div>
           )) : (
-            <div className="py-12 text-center text-sm text-slate-500">暂无匹配项目</div>
+            <div className="py-12 text-center text-sm text-[var(--color-text-3)]">暂无匹配项目</div>
           )}
         </div>
       </section>
@@ -2967,7 +2967,7 @@ function WorkItemsContent() {
                       </Select>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Calendar className="h-4 w-4 shrink-0 text-gray-400" />
+                      <Calendar className="h-4 w-4 shrink-0 text-[var(--color-text-3)]" />
                       <Select value={analysisYearMonth} onValueChange={setAnalysisYearMonth}>
                         <SelectTrigger className="w-32">
                           <SelectValue placeholder="选择月份" />
@@ -2980,7 +2980,7 @@ function WorkItemsContent() {
                       </Select>
                     </div>
                     {selectedProject && (
-                      <div className="flex flex-wrap items-center gap-2 text-sm text-gray-500 sm:gap-3">
+                      <div className="flex flex-wrap items-center gap-2 text-sm text-[var(--color-text-3)] sm:gap-3">
                         <span>{selectedProject.year}年度</span>
                         <span>·</span>
                         <span>{subitems.length} 个分项工程</span>
@@ -3027,7 +3027,7 @@ function WorkItemsContent() {
 
           {!selectedProjectId ? (
             <Card className="shadow-card">
-              <CardContent className="py-16 text-center text-gray-400">
+              <CardContent className="py-16 text-center text-[var(--color-text-3)]">
                 请选择项目查看对上对下对比与预算执行情况
               </CardContent>
             </Card>
@@ -3037,13 +3037,13 @@ function WorkItemsContent() {
               <div className={`grid gap-4 transition-all duration-500 delay-200 lg:grid-cols-2 ${showContent ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'}`}>
                 <Card className="shadow-card">
                   <CardContent className="p-5">
-                    <div className="flex items-center gap-2 text-sm font-medium text-gray-500">
+                    <div className="flex items-center gap-2 text-sm font-medium text-[var(--color-text-3)]">
                       <Scale className="h-4 w-4 text-[var(--color-primary)]" />
                       对上 vs 对下（累计金额）
                     </div>
                     <div className="mt-4 grid grid-cols-2 gap-4">
                       <div>
-                        <div className="flex items-center gap-1 text-xs text-gray-400">
+                        <div className="flex items-center gap-1 text-xs text-[var(--color-text-3)]">
                           <ArrowUpRight className="h-3.5 w-3.5 text-[var(--color-primary)]" />
                           累计对上报量
                         </div>
@@ -3052,7 +3052,7 @@ function WorkItemsContent() {
                         </div>
                       </div>
                       <div>
-                        <div className="flex items-center gap-1 text-xs text-gray-400">
+                        <div className="flex items-center gap-1 text-xs text-[var(--color-text-3)]">
                           <ArrowDownRight className="h-3.5 w-3.5 text-amber-600" />
                           累计对下结算
                         </div>
@@ -3061,7 +3061,7 @@ function WorkItemsContent() {
                         </div>
                       </div>
                     </div>
-                    <div className="mt-4 flex h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+                    <div className="mt-4 flex h-2.5 w-full overflow-hidden rounded-full bg-[var(--color-muted)]">
                       {(() => {
                         const total = Math.max(compareOverview.reportAmount, compareOverview.settlementAmount, 1);
                         return (
@@ -3073,7 +3073,7 @@ function WorkItemsContent() {
                       })()}
                     </div>
                     <div className="mt-3 flex items-center justify-between">
-                      <span className="text-sm text-gray-500">对上 − 对下差额</span>
+                      <span className="text-sm text-[var(--color-text-3)]">对上 − 对下差额</span>
                       <span className={`text-xl font-bold ${compareOverview.gap >= 0 ? 'text-emerald-600' : 'text-red-600'}`}>
                         {compareOverview.gap >= 0 ? '+' : ''}{formatCurrency(compareOverview.gap)}
                       </span>
@@ -3082,25 +3082,25 @@ function WorkItemsContent() {
                 </Card>
                 <Card className="shadow-card">
                   <CardContent className="p-5">
-                    <div className="flex items-center gap-2 text-sm font-medium text-gray-500">
+                    <div className="flex items-center gap-2 text-sm font-medium text-[var(--color-text-3)]">
                       <Target className="h-4 w-4 text-[var(--color-primary)]" />
                       预算 vs 实际（按对上口径）
                     </div>
                     <div className="mt-4 flex items-end justify-between">
                       <div>
-                        <div className="text-xs text-gray-400">预算工程量金额</div>
-                        <div className="mt-1 text-2xl font-bold text-gray-800">
+                        <div className="text-xs text-[var(--color-text-3)]">预算工程量金额</div>
+                        <div className="mt-1 text-2xl font-bold text-[var(--foreground)]">
                           {formatCurrency(compareOverview.budgetAmount)}
                         </div>
                       </div>
                       <div className="text-right">
-                        <div className="text-xs text-gray-400">预算完成率</div>
+                        <div className="text-xs text-[var(--color-text-3)]">预算完成率</div>
                         <div className={`mt-1 text-2xl font-bold ${compareOverview.rate >= 1 ? 'text-red-600' : 'text-[var(--color-primary)]'}`}>
                           {(compareOverview.rate * 100).toFixed(1)}%
                         </div>
                       </div>
                     </div>
-                    <div className="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+                    <div className="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-[var(--color-muted)]">
                       <div
                         className={`h-full rounded-full ${compareOverview.rate >= 1 ? 'bg-red-500' : compareOverview.rate >= 0.9 ? 'bg-amber-500' : 'bg-[var(--color-primary)]'}`}
                         style={{ width: `${Math.min(100, compareOverview.rate * 100)}%` }}
@@ -3118,14 +3118,14 @@ function WorkItemsContent() {
               {/* 对比台账 */}
               <Card className={`shadow-card transition-all duration-500 delay-300 ${showContent ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'}`}>
                 <CardContent className="p-0">
-                  <div className="flex flex-col gap-3 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex flex-col gap-3 border-b border-[var(--border)] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                      <h3 className="font-semibold text-gray-900">清单项对比台账</h3>
-                      <p className="mt-0.5 text-xs text-gray-400">点击行可展开该分项的对上/对下原始明细</p>
+                      <h3 className="font-semibold text-[var(--foreground)]">清单项对比台账</h3>
+                      <p className="mt-0.5 text-xs text-[var(--color-text-3)]">点击行可展开该分项的对上/对下原始明细</p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
                       <div className="relative">
-                        <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-400" />
+                        <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--color-text-3)]" />
                         <Input
                           value={searchKeyword}
                           onChange={(e) => setSearchKeyword(e.target.value)}
@@ -3140,18 +3140,18 @@ function WorkItemsContent() {
                       >
                         <Plus className="h-3.5 w-3.5" /> 新增清单项
                       </Button>
-                      <div className="grid grid-cols-2 rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs">
+                      <div className="grid grid-cols-2 rounded-lg border border-[var(--border)] bg-[var(--color-muted)] p-0.5 text-xs">
                         <button
                           type="button"
                           onClick={() => setLedgerOnlyRisk(false)}
-                          className={`h-8 rounded-md px-3 font-medium transition ${!ledgerOnlyRisk ? 'bg-white text-[#1A58B3] shadow-sm' : 'text-slate-500 hover:text-slate-900'}`}
+                          className={`h-8 rounded-md px-3 font-medium transition ${!ledgerOnlyRisk ? 'bg-white text-[#1A58B3] shadow-sm' : 'text-[var(--color-text-3)] hover:text-[var(--foreground)]'}`}
                         >
                           全部
                         </button>
                         <button
                           type="button"
                           onClick={() => setLedgerOnlyRisk(true)}
-                          className={`h-8 rounded-md px-3 font-medium transition ${ledgerOnlyRisk ? 'bg-white text-[#1A58B3] shadow-sm' : 'text-slate-500 hover:text-slate-900'}`}
+                          className={`h-8 rounded-md px-3 font-medium transition ${ledgerOnlyRisk ? 'bg-white text-[#1A58B3] shadow-sm' : 'text-[var(--color-text-3)] hover:text-[var(--foreground)]'}`}
                         >
                           仅看异常
                         </button>
@@ -3161,7 +3161,7 @@ function WorkItemsContent() {
                   <div className="overflow-x-auto">
                     <Table className="min-w-[1080px]">
                       <TableHeader>
-                        <TableRow className="bg-slate-50/80 hover:bg-slate-50/80">
+                        <TableRow className="bg-[var(--color-muted)]/80 hover:bg-[var(--color-muted)]/80">
                           <TableHead>清单项</TableHead>
                           <TableHead className="w-16">单位</TableHead>
                           <TableHead className="text-right">预算量</TableHead>
@@ -3176,7 +3176,7 @@ function WorkItemsContent() {
                       <TableBody>
                         {comparisonRows.length === 0 ? (
                           <TableRow>
-                            <TableCell colSpan={9} className="py-12 text-center text-gray-400">
+                            <TableCell colSpan={9} className="py-12 text-center text-[var(--color-text-3)]">
                               {subitems.length === 0 ? '当前项目暂无预算清单，请先在工程量统计中维护' : '没有匹配的分项'}
                             </TableCell>
                           </TableRow>
@@ -3187,16 +3187,16 @@ function WorkItemsContent() {
                             return (
                               <Fragment key={row.rowKey}>
                                 <TableRow
-                                  className={`cursor-pointer hover:bg-slate-50 ${isExpanded ? 'bg-slate-50/70' : ''}`}
+                                  className={`cursor-pointer hover:bg-[var(--color-muted)] ${isExpanded ? 'bg-[var(--color-muted)]/70' : ''}`}
                                   onClick={() => toggleRowDetail(row)}
                                 >
                                   <TableCell>
-                                    <div className="font-medium text-gray-800">{row.subitem_name}</div>
-                                    {row.isAddon && <span className="text-xs text-slate-400">内部附加清单</span>}
+                                    <div className="font-medium text-[var(--foreground)]">{row.subitem_name}</div>
+                                    {row.isAddon && <span className="text-xs text-[var(--color-text-3)]">内部附加清单</span>}
                                   </TableCell>
-                                  <TableCell className="text-gray-500">{row.unit || '-'}</TableCell>
+                                  <TableCell className="text-[var(--color-text-3)]">{row.unit || '-'}</TableCell>
                                   <TableCell className="text-right whitespace-nowrap">
-                                    {row.isAddon ? <span className="text-slate-300">—</span> : formatQuantity(row.budgetQty)}
+                                    {row.isAddon ? <span className="text-[var(--color-text-3)]">—</span> : formatQuantity(row.budgetQty)}
                                   </TableCell>
                                   <TableCell className="text-right font-medium whitespace-nowrap text-[var(--color-primary)]">
                                     {formatQuantity(row.totalReportedQty)}
@@ -3206,9 +3206,9 @@ function WorkItemsContent() {
                                   </TableCell>
                                   <TableCell className="text-right whitespace-nowrap">
                                     {row.isAddon ? (
-                                      <span className="text-slate-300">—</span>
+                                      <span className="text-[var(--color-text-3)]">—</span>
                                     ) : row.quantityGap === 0 ? (
-                                      <span className="text-slate-400">—</span>
+                                      <span className="text-[var(--color-text-3)]">—</span>
                                     ) : (
                                       <span className={`inline-flex items-center gap-0.5 font-medium ${row.quantityGap > 0 ? 'text-emerald-600' : 'text-red-600'}`}>
                                         {row.quantityGap > 0 ? <ArrowUpRight className="h-3.5 w-3.5" /> : <ArrowDownRight className="h-3.5 w-3.5" />}
@@ -3218,16 +3218,16 @@ function WorkItemsContent() {
                                   </TableCell>
                                   <TableCell>
                                     {rate === null ? (
-                                      <span className="text-slate-300">—</span>
+                                      <span className="text-[var(--color-text-3)]">—</span>
                                     ) : (
                                       <div className="flex items-center gap-2">
-                                        <div className="h-1.5 w-20 overflow-hidden rounded-full bg-slate-100">
+                                        <div className="h-1.5 w-20 overflow-hidden rounded-full bg-[var(--color-muted)]">
                                           <div
                                             className={`h-full rounded-full ${rate > 1 ? 'bg-red-500' : rate >= 0.9 ? 'bg-amber-500' : 'bg-[var(--color-primary)]'}`}
                                             style={{ width: `${Math.min(100, rate * 100)}%` }}
                                           />
                                         </div>
-                                        <span className={`text-xs ${rate > 1 ? 'font-medium text-red-600' : 'text-slate-500'}`}>
+                                        <span className={`text-xs ${rate > 1 ? 'font-medium text-red-600' : 'text-[var(--color-text-3)]'}`}>
                                           {(rate * 100).toFixed(1)}%
                                         </span>
                                       </div>
@@ -3251,7 +3251,7 @@ function WorkItemsContent() {
                                         <Button
                                           size="sm"
                                           variant="ghost"
-                                          className="h-7 gap-1 px-2 text-xs text-slate-600 hover:bg-slate-100"
+                                          className="h-7 gap-1 px-2 text-xs text-[var(--color-text-2)] hover:bg-[var(--color-muted)]"
                                           onClick={() => openBudgetEditDialog(row as unknown as WorkItemSubitem)}
                                         >
                                           <Pencil className="h-3 w-3" />
@@ -3262,7 +3262,7 @@ function WorkItemsContent() {
                                         <Button
                                           size="sm"
                                           variant="ghost"
-                                          className="h-7 gap-1 px-2 text-xs text-slate-600 hover:bg-slate-100"
+                                          className="h-7 gap-1 px-2 text-xs text-[var(--color-text-2)] hover:bg-[var(--color-muted)]"
                                           onClick={() => void openReportHistory({
                                             id: Number((row as unknown as Record<string, unknown>).subitem_id) || 0,
                                             subitem_name: row.subitem_name,
@@ -3278,23 +3278,23 @@ function WorkItemsContent() {
                                         type="button"
                                         aria-label={isExpanded ? '收起明细' : '展开明细'}
                                         onClick={() => toggleRowDetail(row)}
-                                        className="rounded p-1 hover:bg-slate-100"
+                                        className="rounded p-1 hover:bg-[var(--color-muted)]"
                                       >
-                                        <ChevronRight className={`h-4 w-4 text-slate-400 transition-transform ${isExpanded ? 'rotate-90' : ''}`} />
+                                        <ChevronRight className={`h-4 w-4 text-[var(--color-text-3)] transition-transform ${isExpanded ? 'rotate-90' : ''}`} />
                                       </button>
                                     </div>
                                   </TableCell>
                                 </TableRow>
                                 {isExpanded && (
-                                  <TableRow className="bg-slate-50/50 hover:bg-slate-50/50">
+                                  <TableRow className="bg-[var(--color-muted)]/50 hover:bg-[var(--color-muted)]/50">
                                     <TableCell colSpan={9} className="p-0">
                                       <div className="m-3 rounded-lg border-l-2 border-[var(--color-primary)]/40 bg-white p-4 shadow-sm">
                                         {row.isAddon ? (
-                                          <p className="text-sm text-slate-500">
+                                          <p className="text-sm text-[var(--color-text-3)]">
                                             内部附加清单不参与对上/对下量差对比，累计完成 {formatQuantity(row.totalSettledQty)} {row.unit || ''}，金额走对下成本口径。
                                           </p>
                                         ) : rowDetailLoading ? (
-                                          <div className="py-6 text-center text-sm text-gray-400">正在加载分项明细…</div>
+                                          <div className="py-6 text-center text-sm text-[var(--color-text-3)]">正在加载分项明细…</div>
                                         ) : !rowDetail ? null : (
                                           <div className="grid gap-4 lg:grid-cols-2">
                                             <div>
@@ -3303,12 +3303,12 @@ function WorkItemsContent() {
                                                 对上报量记录（{rowDetail.reports.length}）
                                               </div>
                                               {rowDetail.reports.length === 0 ? (
-                                                <p className="py-3 text-sm text-slate-400">暂无报量记录</p>
+                                                <p className="py-3 text-sm text-[var(--color-text-3)]">暂无报量记录</p>
                                               ) : (
-                                                <div className="overflow-hidden rounded-md border border-slate-100">
+                                                <div className="overflow-hidden rounded-md border border-[var(--border)]">
                                                   <table className="w-full text-sm">
                                                     <thead>
-                                                      <tr className="bg-slate-50 text-xs text-slate-500">
+                                                      <tr className="bg-[var(--color-muted)] text-xs text-[var(--color-text-3)]">
                                                         <th className="px-3 py-2 text-left font-medium">月份</th>
                                                         <th className="px-3 py-2 text-right font-medium">报量</th>
                                                         <th className="px-3 py-2 text-left font-medium">备注</th>
@@ -3316,18 +3316,18 @@ function WorkItemsContent() {
                                                     </thead>
                                                     <tbody>
                                                       {rowDetail.reports.slice(0, 6).map((r: any) => (
-                                                        <tr key={r.id} className="border-t border-slate-100">
-                                                          <td className="px-3 py-2 text-slate-600">{r.year_month}</td>
+                                                        <tr key={r.id} className="border-t border-[var(--border)]">
+                                                          <td className="px-3 py-2 text-[var(--color-text-2)]">{r.year_month}</td>
                                                           <td className="px-3 py-2 text-right font-medium text-[var(--color-primary)]">
                                                             {formatQuantity(r.report_quantity)} {row.unit || ''}
                                                           </td>
-                                                          <td className="max-w-40 truncate px-3 py-2 text-slate-500" title={r.remark || ''}>{r.remark || '—'}</td>
+                                                          <td className="max-w-40 truncate px-3 py-2 text-[var(--color-text-3)]" title={r.remark || ''}>{r.remark || '—'}</td>
                                                         </tr>
                                                       ))}
                                                     </tbody>
                                                   </table>
                                                   {rowDetail.reports.length > 6 && (
-                                                    <div className="border-t border-slate-100 bg-slate-50/60 px-3 py-1.5 text-center text-xs text-slate-400">
+                                                    <div className="border-t border-[var(--border)] bg-[var(--color-muted)]/60 px-3 py-1.5 text-center text-xs text-[var(--color-text-3)]">
                                                       仅显示最近 6 条，共 {rowDetail.reports.length} 条
                                                     </div>
                                                   )}
@@ -3340,12 +3340,12 @@ function WorkItemsContent() {
                                                 对下结算记录（{rowDetail.settlements.length}）
                                               </div>
                                               {rowDetail.settlements.length === 0 ? (
-                                                <p className="py-3 text-sm text-slate-400">暂无结算记录</p>
+                                                <p className="py-3 text-sm text-[var(--color-text-3)]">暂无结算记录</p>
                                               ) : (
-                                                <div className="overflow-hidden rounded-md border border-slate-100">
+                                                <div className="overflow-hidden rounded-md border border-[var(--border)]">
                                                   <table className="w-full text-sm">
                                                     <thead>
-                                                      <tr className="bg-slate-50 text-xs text-slate-500">
+                                                      <tr className="bg-[var(--color-muted)] text-xs text-[var(--color-text-3)]">
                                                         <th className="px-3 py-2 text-left font-medium">月份</th>
                                                         <th className="px-3 py-2 text-right font-medium">结算量</th>
                                                         <th className="px-3 py-2 text-left font-medium">备注</th>
@@ -3353,18 +3353,18 @@ function WorkItemsContent() {
                                                     </thead>
                                                     <tbody>
                                                       {rowDetail.settlements.slice(0, 6).map((r: any) => (
-                                                        <tr key={r.id} className="border-t border-slate-100">
-                                                          <td className="px-3 py-2 text-slate-600">{r.year_month}</td>
+                                                        <tr key={r.id} className="border-t border-[var(--border)]">
+                                                          <td className="px-3 py-2 text-[var(--color-text-2)]">{r.year_month}</td>
                                                           <td className="px-3 py-2 text-right font-medium text-amber-700">
                                                             {formatQuantity(r.completed_quantity)} {row.unit || ''}
                                                           </td>
-                                                          <td className="max-w-40 truncate px-3 py-2 text-slate-500" title={r.remark || ''}>{r.remark || '—'}</td>
+                                                          <td className="max-w-40 truncate px-3 py-2 text-[var(--color-text-3)]" title={r.remark || ''}>{r.remark || '—'}</td>
                                                         </tr>
                                                       ))}
                                                     </tbody>
                                                   </table>
                                                   {rowDetail.settlements.length > 6 && (
-                                                    <div className="border-t border-slate-100 bg-slate-50/60 px-3 py-1.5 text-center text-xs text-slate-400">
+                                                    <div className="border-t border-[var(--border)] bg-[var(--color-muted)]/60 px-3 py-1.5 text-center text-xs text-[var(--color-text-3)]">
                                                       仅显示最近 6 条，共 {rowDetail.settlements.length} 条
                                                     </div>
                                                   )}
@@ -3390,9 +3390,9 @@ function WorkItemsContent() {
               {/* 明细记录（原始凭证留痕） */}
               <Card className={`shadow-card transition-all duration-500 delay-400 ${showContent ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'}`}>
                 <CardContent className="p-0">
-                  <div className="border-b border-slate-100 px-5 py-4">
-                    <h3 className="font-semibold text-gray-900">明细记录</h3>
-                    <p className="mt-0.5 text-xs text-gray-400">
+                  <div className="border-b border-[var(--border)] px-5 py-4">
+                    <h3 className="font-semibold text-[var(--foreground)]">明细记录</h3>
+                    <p className="mt-0.5 text-xs text-[var(--color-text-3)]">
                       {analysisYearMonth || '—'} 月原始凭证留痕，可核对修改（编辑修正在对应录入弹窗内进行）
                     </p>
                   </div>
@@ -3405,14 +3405,14 @@ function WorkItemsContent() {
                       </TabsList>
                       <TabsContent value="reports" className="mt-4">
                         {ledgerRecordsLoading ? (
-                          <div className="py-10 text-center text-sm text-gray-400">正在加载…</div>
+                          <div className="py-10 text-center text-sm text-[var(--color-text-3)]">正在加载…</div>
                         ) : ledgerReportRecords.length === 0 ? (
-                          <div className="py-10 text-center text-sm text-gray-400">本月暂无对上报量记录</div>
+                          <div className="py-10 text-center text-sm text-[var(--color-text-3)]">本月暂无对上报量记录</div>
                         ) : (
-                          <div className="overflow-x-auto rounded-lg border border-slate-100">
+                          <div className="overflow-x-auto rounded-lg border border-[var(--border)]">
                             <Table>
                               <TableHeader>
-                                <TableRow className="bg-slate-50/80 hover:bg-slate-50/80">
+                                <TableRow className="bg-[var(--color-muted)]/80 hover:bg-[var(--color-muted)]/80">
                                   <TableHead className="w-28">月份</TableHead>
                                   <TableHead>分项工程</TableHead>
                                   <TableHead className="text-right">报量</TableHead>
@@ -3423,12 +3423,12 @@ function WorkItemsContent() {
                               <TableBody>
                                 {ledgerReportRecords.map((r: any) => (
                                   <TableRow key={r.id}>
-                                    <TableCell className="text-slate-600">{r.year_month}</TableCell>
-                                    <TableCell className="font-medium text-gray-800">{subitemNameOf(Number(r.subitem_id))}</TableCell>
+                                    <TableCell className="text-[var(--color-text-2)]">{r.year_month}</TableCell>
+                                    <TableCell className="font-medium text-[var(--foreground)]">{subitemNameOf(Number(r.subitem_id))}</TableCell>
                                     <TableCell className="text-right font-medium whitespace-nowrap text-[var(--color-primary)]">
                                       {formatQuantity(r.report_quantity)} {subitemUnitOf(Number(r.subitem_id))}
                                     </TableCell>
-                                    <TableCell className="max-w-56 truncate text-slate-500" title={r.remark || ''}>{r.remark || '—'}</TableCell>
+                                    <TableCell className="max-w-56 truncate text-[var(--color-text-3)]" title={r.remark || ''}>{r.remark || '—'}</TableCell>
                                     <TableCell className="whitespace-nowrap text-right">
                                       <Button
                                         variant="ghost"
@@ -3464,14 +3464,14 @@ function WorkItemsContent() {
                       </TabsContent>
                       <TabsContent value="settlements" className="mt-4">
                         {ledgerRecordsLoading ? (
-                          <div className="py-10 text-center text-sm text-gray-400">正在加载…</div>
+                          <div className="py-10 text-center text-sm text-[var(--color-text-3)]">正在加载…</div>
                         ) : ledgerSettlementRecords.length === 0 ? (
-                          <div className="py-10 text-center text-sm text-gray-400">本月暂无对下结算记录</div>
+                          <div className="py-10 text-center text-sm text-[var(--color-text-3)]">本月暂无对下结算记录</div>
                         ) : (
-                          <div className="overflow-x-auto rounded-lg border border-slate-100">
+                          <div className="overflow-x-auto rounded-lg border border-[var(--border)]">
                             <Table>
                               <TableHeader>
-                                <TableRow className="bg-slate-50/80 hover:bg-slate-50/80">
+                                <TableRow className="bg-[var(--color-muted)]/80 hover:bg-[var(--color-muted)]/80">
                                   <TableHead className="w-28">月份</TableHead>
                                   <TableHead>分项工程</TableHead>
                                   <TableHead className="text-right">结算量</TableHead>
@@ -3483,17 +3483,17 @@ function WorkItemsContent() {
                               <TableBody>
                                 {ledgerSettlementRecords.map((r: any) => (
                                   <TableRow key={r.id}>
-                                    <TableCell className="text-slate-600">{r.year_month}</TableCell>
-                                    <TableCell className="font-medium text-gray-800">
+                                    <TableCell className="text-[var(--color-text-2)]">{r.year_month}</TableCell>
+                                    <TableCell className="font-medium text-[var(--foreground)]">
                                       {r.work_item_subitems?.subitem_name || subitemNameOf(Number(r.subitem_id))}
                                     </TableCell>
                                     <TableCell className="text-right font-medium whitespace-nowrap text-amber-700">
                                       {formatQuantity(r.completed_quantity)} {r.work_item_subitems?.unit || subitemUnitOf(Number(r.subitem_id))}
                                     </TableCell>
-                                    <TableCell className="text-right whitespace-nowrap text-slate-600">
+                                    <TableCell className="text-right whitespace-nowrap text-[var(--color-text-2)]">
                                       {r.unit_price ? formatCurrency(r.unit_price) : '—'}
                                     </TableCell>
-                                    <TableCell className="max-w-56 truncate text-slate-500" title={r.remark || ''}>{r.remark || '—'}</TableCell>
+                                    <TableCell className="max-w-56 truncate text-[var(--color-text-3)]" title={r.remark || ''}>{r.remark || '—'}</TableCell>
                                     <TableCell className="whitespace-nowrap text-right">
                                       <Button
                                         variant="ghost"
@@ -3529,14 +3529,14 @@ function WorkItemsContent() {
                       </TabsContent>
                       <TabsContent value="addons" className="mt-4">
                         {projectAddons.length === 0 ? (
-                          <div className="py-10 text-center text-sm text-gray-400">
+                          <div className="py-10 text-center text-sm text-[var(--color-text-3)]">
                             暂无内部附加清单，点击右上角「维护附加清单」新增
                           </div>
                         ) : (
-                          <div className="overflow-x-auto rounded-lg border border-slate-100">
+                          <div className="overflow-x-auto rounded-lg border border-[var(--border)]">
                             <Table>
                               <TableHeader>
-                                <TableRow className="bg-slate-50/80 hover:bg-slate-50/80">
+                                <TableRow className="bg-[var(--color-muted)]/80 hover:bg-[var(--color-muted)]/80">
                                   <TableHead>清单名称</TableHead>
                                   <TableHead className="w-20">单位</TableHead>
                                   <TableHead className="text-right">单价</TableHead>
@@ -3549,18 +3549,18 @@ function WorkItemsContent() {
                               <TableBody>
                                 {projectAddons.map((addon) => (
                                   <TableRow key={addon.id}>
-                                    <TableCell className="font-medium text-gray-800">{addon.name}</TableCell>
-                                    <TableCell className="text-slate-500">{addon.unit}</TableCell>
-                                    <TableCell className="text-right whitespace-nowrap text-slate-600">
+                                    <TableCell className="font-medium text-[var(--foreground)]">{addon.name}</TableCell>
+                                    <TableCell className="text-[var(--color-text-3)]">{addon.unit}</TableCell>
+                                    <TableCell className="text-right whitespace-nowrap text-[var(--color-text-2)]">
                                       {addon.unit_price ? formatCurrency(parseFloat(addon.unit_price) || 0) : '—'}
                                     </TableCell>
                                     <TableCell className="text-right whitespace-nowrap text-amber-700">
                                       {addon.total_quantity ? `${formatQuantity(parseFloat(addon.total_quantity) || 0)} ${addon.unit || ''}` : '—'}
                                     </TableCell>
-                                    <TableCell className="text-right font-medium whitespace-nowrap text-gray-800">
+                                    <TableCell className="text-right font-medium whitespace-nowrap text-[var(--foreground)]">
                                       {addon.total_amount ? formatCurrency(parseFloat(addon.total_amount) || 0) : '—'}
                                     </TableCell>
-                                    <TableCell className="max-w-40 truncate text-slate-500" title={addon.remark || ''}>{addon.remark || '—'}</TableCell>
+                                    <TableCell className="max-w-40 truncate text-[var(--color-text-3)]" title={addon.remark || ''}>{addon.remark || '—'}</TableCell>
                                     <TableCell className="text-center">
                                       <div className="flex items-center justify-center gap-1">
                                         <Button
@@ -3697,7 +3697,7 @@ function WorkItemsContent() {
                 </Button>
                 {uploadFileName && <span className="text-sm text-green-600">{uploadFileName}</span>}
               </div>
-              <p className="text-xs text-gray-500">列顺序：分项名称,单位,预算量,合同单价,备注</p>
+              <p className="text-xs text-[var(--color-text-3)]">列顺序：分项名称,单位,预算量,合同单价,备注</p>
             </div>
             <div>
               <div className="flex justify-between items-center mb-1">
@@ -3857,7 +3857,7 @@ function WorkItemsContent() {
                 ))}
               </SelectContent>
             </Select>
-            <span className="text-sm text-gray-500 sm:ml-auto">
+            <span className="text-sm text-[var(--color-text-3)] sm:ml-auto">
               项目：{selectedProject?.name || ''}
             </span>
           </div>
@@ -3891,7 +3891,7 @@ function WorkItemsContent() {
                     
                     return (
                       <TableRow key={record.subitem_id}>
-                        <TableCell className="text-gray-400">{index + 1}</TableCell>
+                        <TableCell className="text-[var(--color-text-3)]">{index + 1}</TableCell>
                         <TableCell className="font-medium">{record.subitem_name}</TableCell>
                         <TableCell>{record.unit}</TableCell>
                         <TableCell className="text-right">{record.budget_quantity}</TableCell>
@@ -3909,7 +3909,7 @@ function WorkItemsContent() {
                         <TableCell className="text-right font-medium text-orange-600">{remaining.toFixed(2)}</TableCell>
                         <TableCell className="text-right">
                           <div className="flex items-center justify-end gap-2">
-                            <div className="w-16 h-2 bg-gray-200 rounded-full overflow-hidden">
+                            <div className="w-16 h-2 bg-[var(--border)] rounded-full overflow-hidden">
                               <div 
                                 className={`h-full ${progress >= 100 ? 'bg-green-500' : progress >= 80 ? 'bg-red-500' : 'bg-blue-500'}`}
                                 style={{ width: `${Math.min(progress, 100)}%` }}
@@ -3956,7 +3956,7 @@ function WorkItemsContent() {
                 查看历史记录
               </Button>
             </div>
-            <p className="text-sm text-gray-500 lg:flex-1 lg:text-center">
+            <p className="text-sm text-[var(--color-text-3)] lg:flex-1 lg:text-center">
               提示：输入当月上报量后点击保存，系统会自动累计到总上报量
             </p>
             <div className="grid grid-cols-2 gap-2 sm:flex">
@@ -4000,9 +4000,9 @@ function WorkItemsContent() {
                       <TableCell>{index + 1}</TableCell>
                       <TableCell className="font-medium">{record.year_month}</TableCell>
                       <TableCell className="text-right">{Number(record.report_quantity).toFixed(2)}</TableCell>
-                      <TableCell className="text-gray-500 max-w-32 truncate">{record.remark || '-'}</TableCell>
+                      <TableCell className="text-[var(--color-text-3)] max-w-32 truncate">{record.remark || '-'}</TableCell>
                       <TableCell>{record.report_date || '-'}</TableCell>
-                      <TableCell className="text-gray-400 text-sm">{new Date(record.created_at).toLocaleString()}</TableCell>
+                      <TableCell className="text-[var(--color-text-3)] text-sm">{new Date(record.created_at).toLocaleString()}</TableCell>
                       <TableCell className="text-center">
                         <div className="flex items-center justify-center gap-1">
                           <Button 
@@ -4027,7 +4027,7 @@ function WorkItemsContent() {
                   ))
                 ) : (
                   <TableRow>
-                    <TableCell colSpan={7} className="text-center text-gray-500">
+                    <TableCell colSpan={7} className="text-center text-[var(--color-text-3)]">
                       暂无历史记录
                     </TableCell>
                   </TableRow>
@@ -4115,7 +4115,7 @@ function WorkItemsContent() {
                 ))}
               </SelectContent>
             </Select>
-            <span className="text-sm text-gray-500 sm:ml-auto">
+            <span className="text-sm text-[var(--color-text-3)] sm:ml-auto">
               项目：{selectedProject?.name || ''}
             </span>
           </div>
@@ -4152,7 +4152,7 @@ function WorkItemsContent() {
                     
                     return (
                       <TableRow key={record.subitem_id}>
-                        <TableCell className="text-gray-400">{index + 1}</TableCell>
+                        <TableCell className="text-[var(--color-text-3)]">{index + 1}</TableCell>
                         <TableCell className="font-medium">{record.subitem_name}</TableCell>
                         <TableCell>{record.unit}</TableCell>
                         <TableCell className="text-right">{record.budget_quantity}</TableCell>
@@ -4198,7 +4198,7 @@ function WorkItemsContent() {
                         <TableCell className="text-right font-medium text-orange-600">{remaining.toFixed(2)}</TableCell>
                         <TableCell className="text-right">
                           <div className="flex items-center justify-end gap-2">
-                            <div className="w-16 h-2 bg-gray-200 rounded-full overflow-hidden">
+                            <div className="w-16 h-2 bg-[var(--border)] rounded-full overflow-hidden">
                               <div 
                                 className={`h-full ${progress >= 100 ? 'bg-green-500' : progress >= 80 ? 'bg-red-500' : 'bg-blue-500'}`}
                                 style={{ width: `${Math.min(progress, 100)}%` }}
@@ -4219,7 +4219,7 @@ function WorkItemsContent() {
                       <Layers className="w-4 h-4 text-orange-500" />
                       内部附加清单
                     </h4>
-                    <p className="text-sm text-gray-500 mt-1">附加项只计入对下成本金额，不参与预算工程量、剩余工程量和结算率对比</p>
+                    <p className="text-sm text-[var(--color-text-3)] mt-1">附加项只计入对下成本金额，不参与预算工程量、剩余工程量和结算率对比</p>
                   </div>
                   <Table className="zebra-table min-w-[900px]">
                     <TableHeader>
@@ -4241,7 +4241,7 @@ function WorkItemsContent() {
                         const monthlyAmount = monthlyQty * unitPrice;
                         return (
                           <TableRow key={record.addon_id}>
-                            <TableCell className="text-gray-400">{index + 1}</TableCell>
+                            <TableCell className="text-[var(--color-text-3)]">{index + 1}</TableCell>
                             <TableCell className="font-medium">{record.name}</TableCell>
                             <TableCell>{record.unit}</TableCell>
                             <TableCell className="text-right">{formatCurrency(unitPrice)}</TableCell>
@@ -4278,7 +4278,7 @@ function WorkItemsContent() {
                 <FileText className="w-4 h-4 mr-2" />
                 查看历史记录
               </Button>
-              <p className="text-sm text-gray-500 sm:flex sm:items-center">
+              <p className="text-sm text-[var(--color-text-3)] sm:flex sm:items-center">
                 提示：分项工程累计到总结算量；内部附加清单只累计到对下成本金额
               </p>
             </div>
@@ -4327,8 +4327,8 @@ function WorkItemsContent() {
                         <TableCell>{index + 1}</TableCell>
                         <TableCell className="font-medium">{record.year_month}</TableCell>
                         <TableCell className="text-right">{Number(record.completed_quantity).toFixed(2)}</TableCell>
-                        <TableCell className="text-gray-500 max-w-32 truncate">{record.remark || '-'}</TableCell>
-                        <TableCell className="text-gray-400 text-sm">{new Date(record.created_at).toLocaleString()}</TableCell>
+                        <TableCell className="text-[var(--color-text-3)] max-w-32 truncate">{record.remark || '-'}</TableCell>
+                        <TableCell className="text-[var(--color-text-3)] text-sm">{new Date(record.created_at).toLocaleString()}</TableCell>
                         <TableCell className="text-center">
                           <div className="flex items-center justify-center gap-1">
                             <Button 
@@ -4353,7 +4353,7 @@ function WorkItemsContent() {
                     ))
                   ) : (
                     <TableRow>
-                      <TableCell colSpan={6} className="text-center text-gray-500">
+                      <TableCell colSpan={6} className="text-center text-[var(--color-text-3)]">
                         暂无历史记录
                       </TableCell>
                     </TableRow>
@@ -4453,8 +4453,8 @@ function WorkItemsContent() {
                         <TableCell>{index + 1}</TableCell>
                         <TableCell className="font-medium">{record.year_month}</TableCell>
                         <TableCell className="text-right">{Number(record.report_quantity).toFixed(2)}</TableCell>
-                        <TableCell className="text-gray-500 max-w-32 truncate">{record.remark || '-'}</TableCell>
-                        <TableCell className="text-gray-400 text-sm">{new Date(record.created_at).toLocaleString()}</TableCell>
+                        <TableCell className="text-[var(--color-text-3)] max-w-32 truncate">{record.remark || '-'}</TableCell>
+                        <TableCell className="text-[var(--color-text-3)] text-sm">{new Date(record.created_at).toLocaleString()}</TableCell>
                         <TableCell className="text-center">
                           <div className="flex items-center justify-center gap-1">
                             <Button variant="ghost" size="sm" onClick={() => openReportHistoryEditDialog(record)} className="h-8 px-2" aria-label="编辑">
@@ -4469,7 +4469,7 @@ function WorkItemsContent() {
                     ))
                   ) : (
                     <TableRow>
-                      <TableCell colSpan={6} className="text-center text-gray-500 py-8">
+                      <TableCell colSpan={6} className="text-center text-[var(--color-text-3)] py-8">
                         暂无历史记录
                       </TableCell>
                     </TableRow>
@@ -4559,8 +4559,8 @@ function WorkItemsContent() {
                         <TableCell>{index + 1}</TableCell>
                         <TableCell className="font-medium">{record.year_month}</TableCell>
                         <TableCell className="text-right">{Number(record.completed_quantity).toFixed(2)}</TableCell>
-                        <TableCell className="text-gray-500 max-w-32 truncate">{record.remark || '-'}</TableCell>
-                        <TableCell className="text-gray-400 text-sm">{new Date(record.created_at).toLocaleString()}</TableCell>
+                        <TableCell className="text-[var(--color-text-3)] max-w-32 truncate">{record.remark || '-'}</TableCell>
+                        <TableCell className="text-[var(--color-text-3)] text-sm">{new Date(record.created_at).toLocaleString()}</TableCell>
                         <TableCell className="text-center">
                           <div className="flex items-center justify-center gap-1">
                             <Button variant="ghost" size="sm" onClick={() => openSettleHistoryEditDialog(record)} className="h-8 px-2">
@@ -4575,7 +4575,7 @@ function WorkItemsContent() {
                     ))
                   ) : (
                     <TableRow>
-                      <TableCell colSpan={6} className="text-center text-gray-500 py-8">
+                      <TableCell colSpan={6} className="text-center text-[var(--color-text-3)] py-8">
                         暂无历史记录
                       </TableCell>
                     </TableRow>

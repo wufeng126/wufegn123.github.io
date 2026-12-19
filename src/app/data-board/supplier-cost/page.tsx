@@ -174,7 +174,7 @@ function AmountCell({ value, tone }: { value: number; tone?: 'success' | 'warnin
     tone === 'success' ? 'text-emerald-700' :
       tone === 'warning' ? 'text-amber-700' :
         tone === 'danger' ? 'text-red-700' :
-          'text-gray-900';
+          'text-[var(--foreground)]';
 
   return <span className={`tabular-nums font-medium ${toneClass}`}>{formatMoney(value)}</span>;
 }

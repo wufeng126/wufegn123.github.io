@@ -453,7 +453,7 @@ export default function SupplierContractsPage() {
                       ? 'bg-blue-50 text-blue-700'
                       : contract.contract_status === '履约中'
                         ? 'bg-emerald-50 text-emerald-700'
-                        : 'bg-gray-100 text-gray-500'
+                        : 'bg-[var(--color-muted)] text-[var(--color-text-3)]'
                   }`}
                 >
                   {String(contract.contract_status || '-')}

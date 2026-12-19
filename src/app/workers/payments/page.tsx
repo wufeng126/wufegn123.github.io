@@ -759,7 +759,7 @@ export default function WorkerPaymentsPage() {
                                   />
                                   <div className="flex flex-col">
                                     <span>{w.name}</span>
-                                    <span className="text-xs text-gray-500">工种: {w.work_type || '未设置'} | 项目: {w.project_name || '未分配'}</span>
+                                    <span className="text-xs text-[var(--color-text-3)]">工种: {w.work_type || '未设置'} | 项目: {w.project_name || '未分配'}</span>
                                   </div>
                                 </CommandItem>
                               ))}
@@ -830,7 +830,7 @@ export default function WorkerPaymentsPage() {
                 <div><Label className="text-sm" style={{ color: 'var(--foreground)' }}>年月</Label><Input value={formData.year_month} onChange={(e) => setFormData({ ...formData, year_month: e.target.value })} className="mt-1.5" placeholder="2025-01" /></div>
                 <div><Label className="text-sm" style={{ color: 'var(--foreground)' }}>备注</Label><Input value={formData.remark} onChange={(e) => setFormData({ ...formData, remark: e.target.value })} className="mt-1.5" /></div>
                 <div className="grid grid-cols-2 gap-3 pt-3 border-t sm:flex sm:justify-end" style={{ borderColor: 'var(--border)' }}>
-                  <Button type="button" variant="outline" onClick={() => setAddDialogOpen(false)} className="border-gray-300">取消</Button>
+                  <Button type="button" variant="outline" onClick={() => setAddDialogOpen(false)} className="border-[var(--border)]">取消</Button>
                   <Button type="submit" className="btn-primary">保存</Button>
                 </div>
               </form>
@@ -1060,7 +1060,7 @@ export default function WorkerPaymentsPage() {
                                   </Table>
                                   </div>
                                   <div className="space-y-2 p-3 md:hidden">
-                                    <div className="flex items-center justify-between rounded-lg border border-gray-100 bg-white px-3 py-2">
+                                    <div className="flex items-center justify-between rounded-lg border border-[var(--border)] bg-white px-3 py-2">
                                       <span className="text-sm font-medium" style={{ color: 'var(--foreground)' }}>本批次</span>
                                       <div className="flex items-center gap-2">
                                         <Checkbox
@@ -1073,7 +1073,7 @@ export default function WorkerPaymentsPage() {
                                     {batch.payments.map((payment) => {
                                       const isSelected = selectedIds.has(payment.id);
                                       return (
-                                        <div key={payment.id} className="rounded-lg border border-gray-100 bg-white p-3" style={{ background: isSelected ? '#E8F3FF' : '#FFFFFF' }}>
+                                        <div key={payment.id} className="rounded-lg border border-[var(--border)] bg-white p-3" style={{ background: isSelected ? '#E8F3FF' : '#FFFFFF' }}>
                                           <div className="flex items-start gap-3">
                                             <Checkbox checked={isSelected} onCheckedChange={(checked) => handleSelectOne(payment.id, checked as boolean)} className="mt-1" />
                                             <div className="min-w-0 flex-1">
@@ -1099,7 +1099,7 @@ export default function WorkerPaymentsPage() {
                                                 </div>
                                               </div>
                                               {payment.remark && (
-                                                <p className="mt-2 rounded bg-gray-50 px-2 py-1 text-xs" style={{ color: 'var(--color-text-2)' }}>{payment.remark}</p>
+                                                <p className="mt-2 rounded bg-[var(--color-muted)] px-2 py-1 text-xs" style={{ color: 'var(--color-text-2)' }}>{payment.remark}</p>
                                               )}
                                             </div>
                                           </div>
@@ -1196,9 +1196,9 @@ export default function WorkerPaymentsPage() {
             {importResult.mode === 'preview' && (
               <>
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  <div className="rounded-lg border border-gray-200 bg-gray-50 p-3">
-                    <p className="text-xs text-gray-500">总行数</p>
-                    <p className="mt-1 text-xl font-semibold text-gray-900">{importSummary.totalRows}</p>
+                  <div className="rounded-lg border border-[var(--border)] bg-[var(--color-muted)] p-3">
+                    <p className="text-xs text-[var(--color-text-3)]">总行数</p>
+                    <p className="mt-1 text-xl font-semibold text-[var(--foreground)]">{importSummary.totalRows}</p>
                   </div>
                   <div className="rounded-lg border border-green-200 bg-green-50 p-3">
                     <p className="text-xs text-green-700">可导入</p>
@@ -1260,7 +1260,7 @@ export default function WorkerPaymentsPage() {
                 )}
 
                 {importSummary.importable === 0 && (
-                  <p className="rounded-lg border border-gray-200 bg-gray-50 p-4 text-sm text-gray-600">
+                  <p className="rounded-lg border border-[var(--border)] bg-[var(--color-muted)] p-4 text-sm text-[var(--color-text-2)]">
                     本次没有可导入记录，请根据上方拦截原因调整表格后重新上传。
                   </p>
                 )}
@@ -1360,7 +1360,7 @@ export default function WorkerPaymentsPage() {
 
             {/* 无警告时显示 */}
             {importResult.success && importResult.notInRoster.length === 0 && importResult.warnings.length === 0 && (
-              <p className="text-gray-500 text-sm">所有记录均已成功导入，无异常。</p>
+              <p className="text-[var(--color-text-3)] text-sm">所有记录均已成功导入，无异常。</p>
             )}
           </div>
           <div className="flex justify-end mt-4">

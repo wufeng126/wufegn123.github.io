@@ -251,7 +251,7 @@ export default function AuditLogsPage() {
         <CardContent>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             <div>
-              <label className="text-sm text-gray-500 mb-1 block">操作类型</label>
+              <label className="text-sm text-[var(--color-text-3)] mb-1 block">操作类型</label>
               <Select value={operationType} onValueChange={(val) => { setOperationType(val === 'all' ? '' : val); setPage(1); }}>
                 <SelectTrigger><SelectValue placeholder="全部类型" /></SelectTrigger>
                 <SelectContent>
@@ -265,7 +265,7 @@ export default function AuditLogsPage() {
               </Select>
             </div>
             <div>
-              <label className="text-sm text-gray-500 mb-1 block">资源类型</label>
+              <label className="text-sm text-[var(--color-text-3)] mb-1 block">资源类型</label>
               <Select value={resourceType} onValueChange={(val) => { setResourceType(val === 'all' ? '' : val); setPage(1); }}>
                 <SelectTrigger><SelectValue placeholder="全部资源" /></SelectTrigger>
                 <SelectContent>
@@ -284,9 +284,9 @@ export default function AuditLogsPage() {
               </Select>
             </div>
             <div>
-              <label className="text-sm text-gray-500 mb-1 block">操作人</label>
+              <label className="text-sm text-[var(--color-text-3)] mb-1 block">操作人</label>
               <div className="relative">
-                <Search className="absolute left-2 top-2.5 h-4 w-4 text-gray-400" />
+                <Search className="absolute left-2 top-2.5 h-4 w-4 text-[var(--color-text-3)]" />
                 <Input
                   placeholder="搜索操作人"
                   value={username}
@@ -296,11 +296,11 @@ export default function AuditLogsPage() {
               </div>
             </div>
             <div>
-              <label className="text-sm text-gray-500 mb-1 block">开始日期</label>
+              <label className="text-sm text-[var(--color-text-3)] mb-1 block">开始日期</label>
               <Input type="date" value={startDate} onChange={(e) => { setStartDate(e.target.value); setPage(1); }} />
             </div>
             <div>
-              <label className="text-sm text-gray-500 mb-1 block">结束日期</label>
+              <label className="text-sm text-[var(--color-text-3)] mb-1 block">结束日期</label>
               <Input type="date" value={endDate} onChange={(e) => { setEndDate(e.target.value); setPage(1); }} />
             </div>
           </div>
@@ -311,19 +311,19 @@ export default function AuditLogsPage() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <Card>
           <CardContent className="pt-6">
-            <div className="text-sm text-gray-500">总记录数</div>
+            <div className="text-sm text-[var(--color-text-3)]">总记录数</div>
             <div className="text-2xl font-bold mt-1">{total}</div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-6">
-            <div className="text-sm text-gray-500">当前页</div>
+            <div className="text-sm text-[var(--color-text-3)]">当前页</div>
             <div className="text-2xl font-bold mt-1">{page} / {totalPages || 1}</div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-6">
-            <div className="text-sm text-gray-500">今日新增</div>
+            <div className="text-sm text-[var(--color-text-3)]">今日新增</div>
             <div className="text-2xl font-bold mt-1">
               {logs.filter(l => {
                 const today = new Date().toISOString().split('T')[0];
@@ -334,7 +334,7 @@ export default function AuditLogsPage() {
         </Card>
         <Card>
           <CardContent className="pt-6">
-            <div className="text-sm text-gray-500">删除操作</div>
+            <div className="text-sm text-[var(--color-text-3)]">删除操作</div>
             <div className="text-2xl font-bold mt-1 text-red-600">
               {logs.filter(l => l.operation_type === 'delete').length}
             </div>
@@ -347,11 +347,11 @@ export default function AuditLogsPage() {
         <CardContent className="pt-6">
           {loading ? (
             <div className="flex items-center justify-center py-12">
-              <RefreshCw className="h-6 w-6 animate-spin text-gray-400" />
-              <span className="ml-2 text-gray-500">加载中...</span>
+              <RefreshCw className="h-6 w-6 animate-spin text-[var(--color-text-3)]" />
+              <span className="ml-2 text-[var(--color-text-3)]">加载中...</span>
             </div>
           ) : logs.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-12 text-gray-400">
+            <div className="flex flex-col items-center justify-center py-12 text-[var(--color-text-3)]">
               <FileText className="h-12 w-12 mb-4" />
               <p>暂无日志记录</p>
             </div>
@@ -373,7 +373,7 @@ export default function AuditLogsPage() {
                 <TableBody>
                   {logs.map((log) => (
                     <TableRow key={log.id}>
-                      <TableCell className="text-sm text-gray-600">
+                      <TableCell className="text-sm text-[var(--color-text-2)]">
                         {formatTime(log.created_at)}
                       </TableCell>
                       <TableCell className="font-medium">
@@ -382,7 +382,7 @@ export default function AuditLogsPage() {
                       <TableCell>
                         <Badge
                           variant="secondary"
-                          className={OPERATION_COLORS[log.operation_type] || 'bg-gray-100 text-gray-800'}
+                          className={OPERATION_COLORS[log.operation_type] || 'bg-[var(--color-muted)] text-[var(--foreground)]'}
                         >
                           {OPERATION_TYPE_MAP[log.operation_type] || log.operation_type}
                         </Badge>
@@ -390,13 +390,13 @@ export default function AuditLogsPage() {
                       <TableCell className="text-sm">
                         {RESOURCE_TYPE_MAP[log.resource_type || ''] || log.resource_type || '-'}
                       </TableCell>
-                      <TableCell className="text-sm text-gray-500">
+                      <TableCell className="text-sm text-[var(--color-text-3)]">
                         {log.resource_id || '-'}
                       </TableCell>
-                      <TableCell className="text-sm text-gray-600 max-w-[300px] truncate" title={formatDetails(log.details)}>
+                      <TableCell className="text-sm text-[var(--color-text-2)] max-w-[300px] truncate" title={formatDetails(log.details)}>
                         {formatDetails(log.details)}
                       </TableCell>
-                      <TableCell className="text-sm text-gray-400">
+                      <TableCell className="text-sm text-[var(--color-text-3)]">
                         {log.ip_address || '-'}
                       </TableCell>
                     </TableRow>
@@ -409,32 +409,32 @@ export default function AuditLogsPage() {
                   <div key={log.id} className="rounded-lg border bg-card p-4 shadow-sm">
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <div className="text-xs text-gray-500">{formatTime(log.created_at)}</div>
+                        <div className="text-xs text-[var(--color-text-3)]">{formatTime(log.created_at)}</div>
                         <div className="mt-1 font-medium">{log.username || '系统'}</div>
                       </div>
                       <Badge
                         variant="secondary"
-                        className={`${OPERATION_COLORS[log.operation_type] || 'bg-gray-100 text-gray-800'} shrink-0`}
+                        className={`${OPERATION_COLORS[log.operation_type] || 'bg-[var(--color-muted)] text-[var(--foreground)]'} shrink-0`}
                       >
                         {OPERATION_TYPE_MAP[log.operation_type] || log.operation_type}
                       </Badge>
                     </div>
                     <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
                       <div>
-                        <div className="text-xs text-gray-500">资源类型</div>
+                        <div className="text-xs text-[var(--color-text-3)]">资源类型</div>
                         <div className="mt-1">{RESOURCE_TYPE_MAP[log.resource_type || ''] || log.resource_type || '-'}</div>
                       </div>
                       <div>
-                        <div className="text-xs text-gray-500">资源ID</div>
+                        <div className="text-xs text-[var(--color-text-3)]">资源ID</div>
                         <div className="mt-1">{log.resource_id || '-'}</div>
                       </div>
                       <div className="col-span-2">
-                        <div className="text-xs text-gray-500">操作详情</div>
-                        <div className="mt-1 line-clamp-3 text-gray-600">{formatDetails(log.details)}</div>
+                        <div className="text-xs text-[var(--color-text-3)]">操作详情</div>
+                        <div className="mt-1 line-clamp-3 text-[var(--color-text-2)]">{formatDetails(log.details)}</div>
                       </div>
                       <div className="col-span-2">
-                        <div className="text-xs text-gray-500">IP地址</div>
-                        <div className="mt-1 text-gray-500">{log.ip_address || '-'}</div>
+                        <div className="text-xs text-[var(--color-text-3)]">IP地址</div>
+                        <div className="mt-1 text-[var(--color-text-3)]">{log.ip_address || '-'}</div>
                       </div>
                     </div>
                   </div>
@@ -443,7 +443,7 @@ export default function AuditLogsPage() {
 
               {/* 分页 */}
               <div className="mt-4 flex flex-col gap-3 border-t pt-4 sm:flex-row sm:items-center sm:justify-between">
-                <div className="text-sm text-gray-500">
+                <div className="text-sm text-[var(--color-text-3)]">
                   共 {total} 条记录，第 {page}/{totalPages || 1} 页
                 </div>
                 <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:flex">
@@ -456,7 +456,7 @@ export default function AuditLogsPage() {
                     <ChevronLeft className="h-4 w-4" />
                     上一页
                   </Button>
-                  <div className="text-sm px-3 py-1 bg-gray-100 rounded">
+                  <div className="text-sm px-3 py-1 bg-[var(--color-muted)] rounded">
                     {page}
                   </div>
                   <Button
@@ -486,7 +486,7 @@ export default function AuditLogsPage() {
         <CardContent>
           <div className="grid gap-3 sm:flex sm:items-end">
             <div className="max-w-xs flex-1">
-              <label className="text-sm text-gray-500 mb-1 block">清理此日期之前的日志</label>
+              <label className="text-sm text-[var(--color-text-3)] mb-1 block">清理此日期之前的日志</label>
               <Input
                 type="date"
                 value={cleanupDate}
@@ -516,7 +516,7 @@ export default function AuditLogsPage() {
               </AlertDialogContent>
             </AlertDialog>
           </div>
-          <p className="text-xs text-gray-400 mt-2">建议定期清理历史日志，保留近3-6个月即可</p>
+          <p className="text-xs text-[var(--color-text-3)] mt-2">建议定期清理历史日志，保留近3-6个月即可</p>
         </CardContent>
       </Card>
     </div>

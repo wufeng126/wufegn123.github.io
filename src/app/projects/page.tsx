@@ -690,7 +690,7 @@ export default function ProjectsPage() {
                 </div>
               </div>
               <div className="flex flex-col-reverse gap-3 border-t pt-3 sm:flex-row sm:justify-end" style={{ borderColor: 'var(--border)' }}>
-                <Button type="button" variant="outline" onClick={() => setDialogOpen(false)} className="border-gray-300">
+                <Button type="button" variant="outline" onClick={() => setDialogOpen(false)} className="border-[var(--border)]">
                   取消
                 </Button>
                 <Button type="submit" className="btn-primary">{editingProject ? '保存' : '新增'}</Button>
