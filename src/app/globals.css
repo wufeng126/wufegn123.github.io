@@ -2091,3 +2091,61 @@ h1, h2, h3 {
   --color-card: var(--card, #FFFFFF);
   --color-destructive: var(--destructive, #F53F3F);
 }
+
+/* 9) 打印细节（P3）：保留状态色与表头底色、表头跨页重复、行不跨页断开 */
+@media print {
+  html,
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  thead {
+    display: table-header-group;
+  }
+  tfoot {
+    display: table-footer-group;
+  }
+  tr,
+  img {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  a[href] {
+    text-decoration: none;
+  }
+  .overflow-x-auto {
+    overflow: visible !important;
+  }
+}
+
+/* 10) 键盘用户"跳到主要内容"链接：平时不可见，Tab 聚焦时浮出（P3 可访问性） */
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: -80px;
+  z-index: 10000;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--color-primary, #165DFF);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(22, 93, 255, 0.28);
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+#main-content:focus {
+  outline: none;
+}

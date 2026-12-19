@@ -35,6 +35,7 @@ export default function RootLayout({
   return (
     <html lang="zh-CN">
       <body>
+        <a href="#main-content" className="skip-link">跳到主要内容</a>
         <PerfMonitor />
         <FetchInterceptor />
         <PermissionProvider>

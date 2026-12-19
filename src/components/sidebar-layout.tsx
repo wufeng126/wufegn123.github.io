@@ -876,6 +876,8 @@ export default function SidebarLayout({
 
         {/* 内容区 */}
         <main
+          id="main-content"
+          tabIndex={-1}
           className="app-main-scroll flex-1 overflow-auto"
           style={{ background: 'var(--background)' }}
         >
