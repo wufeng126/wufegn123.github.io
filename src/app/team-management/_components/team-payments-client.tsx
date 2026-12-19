@@ -203,10 +203,19 @@ export function TeamPaymentsPageClient() {
   const totals = useMemo(() => {
     return {
       payable: round2(filteredSummaries.reduce((sum, row) => sum + Number(row.payable_amount || 0), 0)),
+      planned: round2(
+        filteredSummaries.reduce((sum, row) => sum + Number(row.planned_payment ?? row.payable_amount ?? 0), 0),
+      ),
+      retained: round2(filteredSummaries.reduce((sum, row) => sum + Number(row.retained_amount ?? 0), 0)),
       paid: round2(filteredSummaries.reduce((sum, row) => sum + Number(row.paid_amount || 0), 0)),
       unpaid: round2(filteredSummaries.reduce((sum, row) => sum + Number(row.unpaid_amount || 0), 0)),
     };
   }, [filteredSummaries]);
+
+  const paymentsTotal = useMemo(
+    () => round2(filteredPayments.reduce((sum, row) => sum + Number(row.payment_amount || 0), 0)),
+    [filteredPayments],
+  );
 
   const loadTeamSettlements = useCallback(async (teamId: string) => {
     if (!teamId) {
@@ -438,6 +447,18 @@ export function TeamPaymentsPageClient() {
                 ))
               )}
             </tbody>
+            {!loading && filteredSummaries.length > 0 ? (
+              <tfoot className="table-total border-t border-border bg-muted font-medium text-foreground">
+                <tr>
+                  <td className="px-4 py-2 text-left" colSpan={3}>合计（{filteredSummaries.length} 个班组）</td>
+                  <td className="num px-4 py-2 text-right">{formatMoney(totals.payable)}</td>
+                  <td className="num px-4 py-2 text-right">{formatMoney(totals.planned)}</td>
+                  <td className="num px-4 py-2 text-right">{formatMoney(totals.retained)}</td>
+                  <td className="num px-4 py-2 text-right">{formatMoney(totals.paid)}</td>
+                  <td className="num px-4 py-2 text-right font-semibold text-amber-600">{formatMoney(totals.unpaid)}</td>
+                </tr>
+              </tfoot>
+            ) : null}
           </table>
         </div>
       </div>
@@ -500,6 +521,15 @@ export function TeamPaymentsPageClient() {
                 ))
               )}
             </tbody>
+            {!loading && filteredPayments.length > 0 ? (
+              <tfoot className="table-total border-t border-border bg-muted font-medium text-foreground">
+                <tr>
+                  <td className="px-4 py-2 text-left" colSpan={5}>合计（{filteredPayments.length} 笔付款）</td>
+                  <td className="num px-4 py-2 text-right">{formatMoney(paymentsTotal)}</td>
+                  <td className="px-4 py-2" colSpan={2} />
+                </tr>
+              </tfoot>
+            ) : null}
           </table>
         </div>
       </div>

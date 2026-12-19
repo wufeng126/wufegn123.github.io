@@ -539,6 +539,20 @@ function ComprehensiveExpenseContent() {
                           </tr>
                         ))}
                       </tbody>
+                      <tfoot className="table-total border-t" style={{ borderColor: 'var(--border)' }}>
+                        <tr>
+                          <td colSpan={2} className="px-4 py-3 text-sm font-medium" style={{ color: 'var(--color-text-2)' }}>
+                            本页合计（{expenses.length} 笔）
+                          </td>
+                          <td className="px-4 py-3 text-right text-sm font-semibold tabular-nums" style={{ color: 'var(--foreground)' }}>
+                            ¥
+                            {expenses
+                              .reduce((sum, e) => sum + parseFloat(e.amount || '0'), 0)
+                              .toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                          </td>
+                          <td colSpan={4} />
+                        </tr>
+                      </tfoot>
                     </table>
                   </div>
 

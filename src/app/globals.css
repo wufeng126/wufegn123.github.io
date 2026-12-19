@@ -2053,6 +2053,20 @@ html { font-variant-numeric: tabular-nums; }
   background: var(--card, #fff);
 }
 
+/* 合计行：滚动容器内吸底（给 <tfoot> 加 .table-total 即可让合计行始终可见） */
+.table-sticky tfoot.table-total {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+}
+.table-sticky tfoot.table-total td {
+  position: sticky;
+  bottom: 0;
+  z-index: 6;
+  background: var(--muted, #F5F7F9);
+  box-shadow: inset 0 1px 0 var(--border, #E8EAED);
+}
+
 /* 3) 数字统一等宽（金额列可加 .num 右对齐 + 等宽） */
 .num {
   font-variant-numeric: tabular-nums;
