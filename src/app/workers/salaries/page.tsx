@@ -1431,7 +1431,7 @@ export default function WorkerSalariesPage() {
                         <span className="text-xs text-red-500">仅显示前 50 条</span>
                       )}
                     </div>
-                    <div className="mt-2 overflow-x-auto rounded-md border border-red-100 bg-white">
+                    <div className="mt-2 table-sticky max-h-[68vh] overflow-auto rounded-md border border-red-100 bg-white">
                       <Table className="min-w-[680px]">
                         <TableHeader>
                           <TableRow>

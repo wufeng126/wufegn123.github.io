@@ -359,7 +359,7 @@ export default function LaborAnalysisDetailPage() {
           <div className="border-b border-[var(--border)] px-4 py-3">
             <p className="text-sm font-semibold">用工明细（点工按工作内容）</p>
           </div>
-          <div className="overflow-x-auto">
+          <div className="table-sticky max-h-[68vh] overflow-auto">
             <table className="w-full min-w-[980px] text-sm">
               <thead className="bg-[var(--color-muted)] text-xs text-[var(--color-text-3)]">
                 <tr>

@@ -622,7 +622,7 @@ export default function AIConfigPage() {
                   <div className="text-center py-8 text-muted-foreground">暂无知识库文档</div>
                 ) : (
                   <>
-                  <div className="hidden overflow-x-auto md:block">
+                  <div className="hidden table-sticky max-h-[68vh] overflow-auto md:block">
                     <Table className="min-w-[760px]">
                     <TableHeader>
                       <TableRow>
@@ -735,7 +735,7 @@ export default function AIConfigPage() {
                 <div className="text-center py-8 text-muted-foreground">暂无审计日志</div>
               ) : (
                 <>
-                <div className="hidden overflow-x-auto md:block">
+                <div className="hidden table-sticky max-h-[68vh] overflow-auto md:block">
                   <Table className="min-w-[840px]">
                   <TableHeader>
                     <TableRow>

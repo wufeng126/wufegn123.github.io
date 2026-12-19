@@ -395,7 +395,7 @@ export function TeamPaymentsPageClient() {
 
       <div className="rounded-lg border border-border bg-card overflow-hidden">
         <div className="border-b border-border px-4 py-2.5 text-sm font-medium text-foreground">班组汇总</div>
-        <div className="overflow-x-auto">
+        <div className="table-sticky max-h-[68vh] overflow-auto">
           <table className="w-full text-sm">
             <thead className="bg-muted/50 text-muted-foreground">
               <tr>
@@ -444,7 +444,7 @@ export function TeamPaymentsPageClient() {
 
       <div className="rounded-lg border border-border bg-card overflow-hidden">
         <div className="border-b border-border px-4 py-2.5 text-sm font-medium text-foreground">付款记录</div>
-        <div className="overflow-x-auto">
+        <div className="table-sticky max-h-[68vh] overflow-auto">
           <table className="w-full text-sm">
             <thead className="bg-muted/50 text-muted-foreground">
               <tr>

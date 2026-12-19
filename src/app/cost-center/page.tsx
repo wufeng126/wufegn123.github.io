@@ -908,7 +908,7 @@ function CostCenterContent() {
             {filteredData && (filteredData.projects?.length || 0) > 0 ? (
               <>
                 {/* 桌面端表格 */}
-                <div className="hidden md:block overflow-x-auto max-h-96">
+                <div className="table-sticky hidden overflow-auto max-h-96 md:block">
                   <table className="w-full">
                     <thead className="sticky top-0 z-10">
                       <tr style={{ background: 'var(--color-muted)' }}>
@@ -1310,7 +1310,7 @@ function CostCenterContent() {
               ) : miscDrillItems.length === 0 ? (
                 <p className="text-sm text-center py-8" style={{ color: 'var(--color-text-3)' }}>该项目暂无零星材料明细</p>
               ) : (
-                <div className="overflow-x-auto">
+                <div className="table-sticky max-h-[68vh] overflow-auto">
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b" style={{ color: 'var(--color-text-3)' }}>

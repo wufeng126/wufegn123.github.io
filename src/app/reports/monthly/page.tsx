@@ -537,7 +537,7 @@ export default function MonthlyReportPage() {
                       </div>
                     ))}
                   </div>
-                  <div className="overflow-x-auto">
+                  <div className="table-sticky max-h-[68vh] overflow-auto">
                     <table className="w-full text-sm">
                       <thead>
                         <tr className="border-b text-xs text-muted-foreground">
@@ -642,7 +642,7 @@ export default function MonthlyReportPage() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="px-4 pb-4">
-                  <div className="hidden overflow-x-auto md:block">
+                  <div className="hidden table-sticky max-h-[68vh] overflow-auto md:block">
                     <table className="w-full text-sm">
                       <thead><tr className="border-b text-muted-foreground text-xs">
                         <th className="text-left py-2 px-2">项目名称</th>
@@ -768,7 +768,7 @@ export default function MonthlyReportPage() {
               <TabsContent value="labor">
                 <Card>
                   <CardContent className="p-0">
-                    <div className="overflow-x-auto">
+                    <div className="table-sticky max-h-[68vh] overflow-auto">
                       {/* Desktop table */}
                       <div className="hidden md:block">
                         <table className="w-full text-sm">
@@ -844,7 +844,7 @@ export default function MonthlyReportPage() {
 
                         <div>
                           <p className="mb-2 text-sm font-medium">按工作内容分类</p>
-                          <div className="overflow-x-auto">
+                          <div className="table-sticky max-h-[68vh] overflow-auto">
                             <table className="w-full text-sm">
                               <thead><tr className="border-b text-xs text-muted-foreground">
                                 <th className="py-2 pr-3 text-left">分类</th>
@@ -878,7 +878,7 @@ export default function MonthlyReportPage() {
               <TabsContent value="supplier">
                 <Card>
                   <CardContent className="p-0">
-                    <div className="overflow-x-auto">
+                    <div className="table-sticky max-h-[68vh] overflow-auto">
                       <div className="hidden md:block">
                         <table className="w-full text-sm">
                           <thead><tr className="border-b text-muted-foreground text-xs">
@@ -932,7 +932,7 @@ export default function MonthlyReportPage() {
               <TabsContent value="supplier-payment">
                 <Card>
                   <CardContent className="p-0">
-                    <div className="overflow-x-auto">
+                    <div className="table-sticky max-h-[68vh] overflow-auto">
                       <div className="hidden md:block">
                         <table className="w-full text-sm">
                           <thead><tr className="border-b text-muted-foreground text-xs">
@@ -1009,7 +1009,7 @@ export default function MonthlyReportPage() {
               <TabsContent value="projects">
                 <Card>
                   <CardContent className="p-0">
-                    <div className="overflow-x-auto">
+                    <div className="table-sticky max-h-[68vh] overflow-auto">
                       <div className="hidden md:block">
                         <table className="w-full text-sm">
                           <thead><tr className="border-b text-muted-foreground text-xs">

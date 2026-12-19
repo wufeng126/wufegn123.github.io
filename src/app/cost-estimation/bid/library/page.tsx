@@ -751,7 +751,7 @@ function ImportReviewTable({
           <button disabled={saving || validCount === 0} onClick={onConfirm} className="h-8 rounded-lg bg-[var(--color-primary)] px-3 text-xs text-white disabled:opacity-60">确认入库</button>
         </div>
       </div>
-      <div className="hidden overflow-x-auto md:block">
+      <div className="hidden table-sticky max-h-[68vh] overflow-auto md:block">
         <table className="w-full min-w-[1180px] text-sm">
           <thead className="bg-[#FFF7E8] text-xs text-[var(--color-text-3)]">
             <tr>

@@ -519,7 +519,7 @@ export default function MonthlyReportFillPage() {
           {projects.length > 0 ? (
             <div className="border-t border-[var(--border)] px-5 py-3">
               <div className="mb-2 text-xs font-medium text-[var(--color-text-3)]">分项目利润</div>
-              <div className="overflow-x-auto">
+              <div className="table-sticky max-h-[68vh] overflow-auto">
                 <table className="w-full text-xs">
                   <thead>
                     <tr className="text-[var(--color-text-3)]">
@@ -791,7 +791,7 @@ export default function MonthlyReportFillPage() {
                     <p className="mt-1 text-lg font-semibold tabular-nums">{materialSummary.count} 笔</p>
                   </div>
                 </div>
-                <div className="mt-3 overflow-x-auto">
+                <div className="mt-3 table-sticky max-h-[68vh] overflow-auto">
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="text-left text-xs text-[var(--color-text-3)]">

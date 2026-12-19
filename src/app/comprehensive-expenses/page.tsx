@@ -496,7 +496,7 @@ function ComprehensiveExpenseContent() {
               ) : expenses.length > 0 ? (
                 <>
                   {/* 桌面端表格 */}
-                  <div className="hidden md:block overflow-x-auto">
+                  <div className="hidden md:block table-sticky max-h-[68vh] overflow-auto">
                     <table className="w-full">
                       <thead>
                         <tr style={{ background: 'var(--color-muted)' }}>

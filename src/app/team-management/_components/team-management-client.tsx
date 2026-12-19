@@ -372,7 +372,7 @@ export function TeamGroupsPageClient() {
           <p className="text-xs text-[#86909C]">共 {filteredGroups.length} 个班组 · 涉及 {projectCount} 个项目</p>
         </div>
 
-        <div className="hidden overflow-x-auto md:block">
+        <div className="table-sticky hidden max-h-[68vh] overflow-auto md:block">
           <table className="w-full min-w-[860px] text-sm">
             <thead className="bg-[#F7F8FA] text-xs font-medium text-[#86909C]">
               <tr>
@@ -1005,7 +1005,7 @@ export function TeamSettlementNewPageClient({ editSettlementId }: { editSettleme
               新增一行
             </button>
           </div>
-          <div className="overflow-x-auto rounded-md border border-[#EEF0F5]">
+          <div className="table-sticky max-h-[68vh] overflow-auto rounded-md border border-[#EEF0F5]">
             <table className="w-full min-w-[980px] text-sm">
               <thead className="bg-[#F7F8FA] text-xs font-medium text-[#86909C]">
                 <tr>
@@ -1067,7 +1067,7 @@ export function TeamSettlementNewPageClient({ editSettlementId }: { editSettleme
           </div>
         </div>
         <div className="p-4">
-          <div className="overflow-x-auto rounded-md border border-[#EEF0F5]">
+          <div className="table-sticky max-h-[68vh] overflow-auto rounded-md border border-[#EEF0F5]">
             <table className="w-full min-w-[900px] text-sm">
               <thead className="bg-[#F7F8FA] text-xs font-medium text-[#86909C]">
                 <tr>
@@ -1692,7 +1692,7 @@ export function TeamSettlementDetailPageClient() {
 
           <div className="p-5">
             <h3 className="mb-3 font-semibold">结算工程量</h3>
-            <div className="overflow-x-auto rounded-md border border-[#EEF0F5]">
+            <div className="table-sticky max-h-[68vh] overflow-auto rounded-md border border-[#EEF0F5]">
               <table className="w-full min-w-[760px] text-sm">
                 <thead className="bg-[#F7F8FA] text-xs font-medium text-[#86909C]">
                   <tr>
@@ -1720,7 +1720,7 @@ export function TeamSettlementDetailPageClient() {
             </div>
 
             <h3 className="mb-3 mt-6 font-semibold">分账明细</h3>
-            <div className="overflow-x-auto rounded-md border border-[#EEF0F5]">
+            <div className="table-sticky max-h-[68vh] overflow-auto rounded-md border border-[#EEF0F5]">
               <table className="w-full min-w-[800px] text-sm">
                 <thead className="bg-[#F7F8FA] text-xs font-medium text-[#86909C]">
                   <tr>
@@ -1804,7 +1804,7 @@ export function TeamSettlementDetailPageClient() {
                 </div>
               )}
 
-              <div className="mt-4 overflow-x-auto rounded-md border border-[#EBEDF3]">
+              <div className="mt-4 table-sticky max-h-[68vh] overflow-auto rounded-md border border-[#EBEDF3]">
                 <table className="w-full text-sm">
                   <thead className="bg-[#F7F8FA] text-xs font-medium text-[#86909C]">
                     <tr>

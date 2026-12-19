@@ -322,7 +322,7 @@ export default function ConstructionAttendancePage() {
 
                     {isOpen && (
                       <div className="border-t border-border/60 bg-muted/50 px-3 pb-4 sm:px-4">
-                        <div className="hidden overflow-x-auto rounded-lg border border-border bg-card md:block">
+                        <div className="hidden table-sticky max-h-[68vh] overflow-auto rounded-lg border border-border bg-card md:block">
                           <table className="w-full text-sm">
                             <thead>
                               <tr className="bg-muted/50 text-muted-foreground">

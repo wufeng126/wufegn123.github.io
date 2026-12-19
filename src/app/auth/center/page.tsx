@@ -489,7 +489,7 @@ export default function AuthCenterPage() {
                       新增角色
                     </Button>
                   </div>
-                  <div className="hidden overflow-x-auto rounded-lg border md:block">
+                  <div className="hidden table-sticky max-h-[68vh] overflow-auto rounded-lg border md:block">
                     <Table>
                       <TableHeader>
                         <TableRow>
@@ -604,7 +604,7 @@ export default function AuthCenterPage() {
                       新增用户
                     </Button>
                   </div>
-                  <div className="hidden overflow-x-auto rounded-lg border md:block">
+                  <div className="hidden table-sticky max-h-[68vh] overflow-auto rounded-lg border md:block">
                     <Table>
                       <TableHeader>
                         <TableRow>

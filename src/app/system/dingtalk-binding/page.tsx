@@ -483,7 +483,7 @@ function UserTable({
 
   return (
     <>
-    <div className="hidden overflow-x-auto md:block">
+    <div className="hidden table-sticky max-h-[68vh] overflow-auto md:block">
       <Table>
         <TableHeader>
           <TableRow>
@@ -607,7 +607,7 @@ function ContactsTable({ contacts, loading }: { contacts: DingTalkContact[]; loa
 
   return (
     <>
-    <div className="hidden overflow-x-auto md:block">
+    <div className="hidden table-sticky max-h-[68vh] overflow-auto md:block">
       <Table>
         <TableHeader>
           <TableRow>

@@ -957,7 +957,7 @@ export default function ConstructionLogsClient() {
                 </div>
                 <span className="text-xs text-[var(--color-text-3)]">{projectStats.length} 个项目</span>
               </div>
-              <div className="hidden overflow-x-auto md:block">
+              <div className="table-sticky hidden max-h-[68vh] overflow-auto md:block">
                 <table className="w-full min-w-[760px] text-sm">
                   <thead>
                     <tr className="bg-[var(--color-muted)] text-[var(--color-text-3)]">
@@ -1027,7 +1027,7 @@ export default function ConstructionLogsClient() {
                 </div>
                 <span className="text-xs text-[var(--color-text-3)]">{stats.length} 人</span>
               </div>
-              <div className="hidden overflow-x-auto md:block">
+              <div className="table-sticky hidden max-h-[68vh] overflow-auto md:block">
                 <table className="w-full min-w-[820px] text-sm">
                   <thead>
                     <tr className="bg-[var(--color-muted)] text-[var(--color-text-3)]">

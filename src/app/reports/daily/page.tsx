@@ -171,7 +171,7 @@ export default function CompanyDailyReportPage() {
         ) : null}
 
         <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-white">
-          <div className="overflow-x-auto">
+          <div className="table-sticky max-h-[68vh] overflow-auto">
             <table className="w-full min-w-[900px] text-sm">
               <thead className="bg-[var(--color-muted)] text-xs text-[var(--color-text-3)]">
                 <tr>

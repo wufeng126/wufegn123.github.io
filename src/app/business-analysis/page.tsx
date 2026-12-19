@@ -443,7 +443,7 @@ function BusinessOverviewPage() {
               <p className="mt-1 text-xs text-muted-foreground">按项目档案的状态付款比例，结合开票金额和回款实时计算当前应收、未收和账期。</p>
             </div>
           </div>
-          <div className="hidden overflow-x-auto md:block">
+          <div className="hidden table-sticky max-h-[68vh] overflow-auto md:block">
             <table className="min-w-[1260px] w-full border-collapse text-left text-sm">
               <thead className="bg-muted/50 text-xs text-muted-foreground">
                 <tr>

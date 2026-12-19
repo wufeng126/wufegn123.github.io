@@ -123,7 +123,7 @@ export default function TradeCostPage() {
         ) : visibleProjects.length === 0 ? (
           <div className="rounded-xl border border-[var(--border)] bg-white py-16 text-center text-sm text-[var(--color-text-3)]">暂无工资数据</div>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-[var(--border)] bg-white">
+          <div className="table-sticky max-h-[68vh] overflow-auto rounded-xl border border-[var(--border)] bg-white">
             <table className="w-full text-sm">
               <thead className="sticky top-0 z-10 bg-[var(--color-muted)] text-xs text-[var(--color-text-3)]">
                 <tr>

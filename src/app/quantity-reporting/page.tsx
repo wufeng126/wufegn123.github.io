@@ -3065,7 +3065,7 @@ function WorkItemsContent() {
                       </div>
                     </div>
                   </div>
-                  <div className="overflow-x-auto">
+                  <div className="table-sticky max-h-[68vh] overflow-auto">
                     <Table className="min-w-[1080px]">
                       <TableHeader>
                         <TableRow className="bg-[var(--color-muted)]/80 hover:bg-[var(--color-muted)]/80">
@@ -3316,7 +3316,7 @@ function WorkItemsContent() {
                         ) : ledgerReportRecords.length === 0 ? (
                           <div className="py-10 text-center text-sm text-[var(--color-text-3)]">本月暂无对上报量记录</div>
                         ) : (
-                          <div className="overflow-x-auto rounded-lg border border-[var(--border)]">
+                          <div className="table-sticky max-h-[68vh] overflow-auto rounded-lg border border-[var(--border)]">
                             <Table>
                               <TableHeader>
                                 <TableRow className="bg-[var(--color-muted)]/80 hover:bg-[var(--color-muted)]/80">
@@ -3375,7 +3375,7 @@ function WorkItemsContent() {
                         ) : ledgerSettlementRecords.length === 0 ? (
                           <div className="py-10 text-center text-sm text-[var(--color-text-3)]">本月暂无对下结算记录</div>
                         ) : (
-                          <div className="overflow-x-auto rounded-lg border border-[var(--border)]">
+                          <div className="table-sticky max-h-[68vh] overflow-auto rounded-lg border border-[var(--border)]">
                             <Table>
                               <TableHeader>
                                 <TableRow className="bg-[var(--color-muted)]/80 hover:bg-[var(--color-muted)]/80">
@@ -3440,7 +3440,7 @@ function WorkItemsContent() {
                             暂无内部附加清单，点击右上角「维护附加清单」新增
                           </div>
                         ) : (
-                          <div className="overflow-x-auto rounded-lg border border-[var(--border)]">
+                          <div className="table-sticky max-h-[68vh] overflow-auto rounded-lg border border-[var(--border)]">
                             <Table>
                               <TableHeader>
                                 <TableRow className="bg-[var(--color-muted)]/80 hover:bg-[var(--color-muted)]/80">

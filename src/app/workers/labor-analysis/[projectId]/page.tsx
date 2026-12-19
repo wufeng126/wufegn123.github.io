@@ -153,7 +153,7 @@ export default function LaborAnalysisProjectPage() {
           )}
         </div>
 
-        <div className="overflow-x-auto rounded-xl border border-[var(--border)] bg-white">
+        <div className="table-sticky max-h-[68vh] overflow-auto rounded-xl border border-[var(--border)] bg-white">
           <table className="w-full min-w-[760px] text-sm">
             <thead className="bg-[var(--color-muted)] text-xs text-[var(--color-text-3)]">
               <tr>

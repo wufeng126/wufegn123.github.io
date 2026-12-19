@@ -172,7 +172,7 @@ export default function TeamSalaryLedgerClient() {
           ) : ledgerTeams.length === 0 ? (
             <div className="text-center py-8 text-sm" style={{ color: 'var(--muted-foreground)' }}>暂无班组分账应发记录</div>
           ) : (
-            <div className="overflow-x-auto">
+            <div className="table-sticky max-h-[68vh] overflow-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b" style={{ borderColor: 'var(--border)' }}>
@@ -209,7 +209,7 @@ export default function TeamSalaryLedgerClient() {
           ) : workers.length === 0 ? (
             <div className="text-center py-8 text-sm" style={{ color: 'var(--muted-foreground)' }}>暂无数据</div>
           ) : (
-            <div className="overflow-x-auto">
+            <div className="table-sticky max-h-[68vh] overflow-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b" style={{ borderColor: 'var(--border)' }}>

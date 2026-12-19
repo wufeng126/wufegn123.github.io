@@ -417,7 +417,7 @@ export default function WorkerCostDashboard() {
       }
       ledgerSection={
         <CollapsibleSection title="项目年度工资汇总" defaultOpen={true}>
-          <div className="hidden overflow-x-auto md:block">
+          <div className="table-sticky hidden max-h-[68vh] overflow-auto md:block">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b bg-muted/50">

@@ -534,7 +534,7 @@ export default function ProgressManagementPreview() {
               {comparisonLoading && !comparisonData ? (
                 <div className="rounded-lg bg-muted/50 px-3 py-6 text-center text-sm text-muted-foreground">正在读取三态对比数据...</div>
               ) : comparisonData && comparisonData.rows.length > 0 ? (
-                <div className="overflow-x-auto">
+                <div className="table-sticky max-h-[68vh] overflow-auto">
                   <table className="w-full min-w-[860px] text-sm">
                     <thead>
                       <tr className="border-b border-border text-left text-xs text-muted-foreground">

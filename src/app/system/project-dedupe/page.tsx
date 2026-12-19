@@ -136,7 +136,7 @@ export default function ProjectDedupePage() {
         {message ? <div className="rounded-xl border border-[#B7EB8F] bg-[#F6FFED] px-4 py-3 text-sm text-[#237804]">{message}</div> : null}
 
         {rows.length > 0 ? (
-          <div className="overflow-x-auto rounded-xl border border-[var(--border)] bg-white">
+          <div className="table-sticky max-h-[68vh] overflow-auto rounded-xl border border-[var(--border)] bg-white">
             <table className="w-full text-sm">
               <thead className="bg-[var(--color-muted)] text-xs text-[var(--color-text-3)]">
                 <tr>

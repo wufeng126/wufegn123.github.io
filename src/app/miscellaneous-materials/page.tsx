@@ -1614,7 +1614,7 @@ function MiscMaterialsContent() {
                   </div>
                 ))}
               </div>
-              <div className="hidden overflow-x-auto md:block">
+              <div className="table-sticky hidden max-h-[68vh] overflow-auto md:block">
                 <table className="w-full">
                   <thead>
                     <tr className="border-b" style={{ borderColor: 'var(--border)' }}>

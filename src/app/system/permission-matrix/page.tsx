@@ -137,7 +137,7 @@ export default function PermissionMatrixPage() {
             <Loader2 className="mx-auto mb-2 h-5 w-5 animate-spin" /> 正在加载角色与权限…
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-[var(--border)] bg-white">
+          <div className="table-sticky max-h-[68vh] overflow-auto rounded-xl border border-[var(--border)] bg-white">
             <table className="w-full min-w-[720px] text-sm">
               <thead className="bg-[var(--color-muted)] text-xs text-[var(--color-text-3)]">
                 <tr>

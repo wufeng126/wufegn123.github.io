@@ -248,7 +248,7 @@ export default function BidHistoryPage() {
                     <ChevronDown className={`h-4 w-4 shrink-0 text-[var(--color-text-3)] transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
                   {isOpen ? (
-                    <div className="overflow-x-auto border-t border-[var(--border)]">
+                    <div className="table-sticky max-h-[68vh] overflow-auto border-t border-[var(--border)]">
                       <table className="w-full min-w-[640px] text-sm">
                         <thead className="bg-[var(--color-muted)] text-xs text-[var(--color-text-3)]">
                           <tr>

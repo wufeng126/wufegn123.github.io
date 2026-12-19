@@ -239,7 +239,7 @@ export default function BidDetailPage() {
             <span className="font-medium text-[#1D2129]">测算清单</span>
             <span className="text-xs text-[#86909C]">{items.length} 项</span>
           </div>
-          <div className="hidden overflow-x-auto md:block">
+          <div className="hidden table-sticky max-h-[68vh] overflow-auto md:block">
             <table className="w-full min-w-[1450px] text-sm">
               <thead className="bg-[#F7F8FA] text-xs text-[#86909C]">
                 <tr>

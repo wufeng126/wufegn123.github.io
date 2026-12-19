@@ -407,7 +407,7 @@ export function TeamSettlementLedgerPageClient() {
             </div>
             <ClipboardList className="h-5 w-5 text-[var(--color-primary)]" />
           </div>
-          <div className="overflow-x-auto">
+          <div className="table-sticky max-h-[68vh] overflow-auto">
             <table className="w-full min-w-[720px] text-sm">
               <thead className="bg-[#F7F8FA] text-xs font-medium text-[#86909C]">
                 <tr>
@@ -497,7 +497,7 @@ export function TeamSettlementLedgerPageClient() {
           </div>
           <ClipboardList className="h-5 w-5 text-[var(--color-primary)]" />
         </div>
-        <div className="hidden overflow-x-auto md:block">
+        <div className="table-sticky hidden max-h-[68vh] overflow-auto md:block">
           <table className="w-full min-w-[880px] text-sm">
             <thead className="bg-[#F7F8FA] text-xs font-medium text-[#86909C]">
               <tr>

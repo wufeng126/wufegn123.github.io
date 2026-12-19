@@ -445,7 +445,7 @@ export default function FundManagementDashboard() {
 
   const ledgerSection = (
     <CollapsibleSection title="项目结算付款明细" icon="file-text" defaultOpen={true}>
-      <div className="hidden overflow-x-auto md:block">
+      <div className="table-sticky hidden max-h-[68vh] overflow-auto md:block">
         <table className="w-full border-collapse text-left text-sm">
           <thead className="bg-muted/50 text-xs text-muted-foreground">
             <tr>

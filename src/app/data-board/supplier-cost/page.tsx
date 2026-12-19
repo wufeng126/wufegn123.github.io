@@ -621,7 +621,7 @@ function SupplierCostDashboard() {
             </div>
           </CardHeader>
           <CardContent className="p-0">
-            <div className="hidden overflow-x-auto md:block">
+            <div className="table-sticky hidden max-h-[68vh] overflow-auto md:block">
               <table className="w-full text-sm" style={{ minWidth: 1240 }}>
                 <thead>
                   <tr className="border-b bg-muted/50 text-xs text-muted-foreground">

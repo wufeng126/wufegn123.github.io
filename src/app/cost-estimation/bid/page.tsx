@@ -223,7 +223,7 @@ export default function BidEstimationPage() {
             </div>
           ) : (
             <>
-            <div className="hidden overflow-x-auto md:block">
+            <div className="hidden table-sticky max-h-[68vh] overflow-auto md:block">
               <table className="w-full min-w-[900px] text-sm">
                 <thead className="bg-[var(--color-muted)] text-xs text-[var(--color-text-3)]">
                   <tr>

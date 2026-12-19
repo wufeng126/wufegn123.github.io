@@ -993,7 +993,7 @@ export default function WorkerRosterPage() {
             </div>
             {showProjectStats && (
               <div className="border-t" style={{ borderColor: 'var(--border)' }}>
-                <div className="hidden overflow-x-auto md:block">
+                <div className="hidden table-sticky max-h-[68vh] overflow-auto md:block">
                   <table className="w-full">
                     <thead>
                       <tr style={{ background: 'var(--color-muted)' }}>

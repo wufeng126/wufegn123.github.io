@@ -937,7 +937,7 @@ export default function LivingAllowancesPage() {
                   <CardDescription>一张回单可以拆成多名工人，核对工资表预支款和已有生活费台账，不新增生活费记录。</CardDescription>
                 </CardHeader>
                 <CardContent className="px-0">
-                  <div className="overflow-x-auto">
+                  <div className="table-sticky max-h-[68vh] overflow-auto">
                     <Table>
                       <TableHeader>
                         <TableRow>
