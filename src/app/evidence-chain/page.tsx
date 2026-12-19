@@ -1324,7 +1324,9 @@ export default function EvidenceChainPage() {
                                   <button
                                     type="button"
                                     onClick={() => {
-                                      if (window.confirm('确认删除该条跟进记录？')) void deleteFollowUp(item.id);
+                                      void (async () => {
+                                        if (await confirm({ title: '删除跟进记录', description: '确认删除该条跟进记录？', variant: 'destructive' })) void deleteFollowUp(item.id);
+                                      })();
                                     }}
                                     className="text-muted-foreground hover:text-rose-600"
                                     aria-label="删除跟进记录"

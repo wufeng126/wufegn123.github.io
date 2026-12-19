@@ -38,6 +38,7 @@ import {
   YAxis,
   CartesianGrid,
 } from 'recharts';
+import { StatCard } from '@/components/ui/design-system';
 
 const EXPENSE_TYPES = ['招待费', '差旅费', '房租水电', '现金帮工', '办公用品', '其他杂费'];
 const TYPE_COLORS: Record<string, string> = {
@@ -399,48 +400,25 @@ function ComprehensiveExpenseContent() {
 
       {/* 统计卡片 */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <Card style={{ background: '#FFFFFF', border: '1px solid var(--border)', borderRadius: '8px' }}>
-          <CardContent className="pt-4">
-            <div className="flex items-center gap-2 mb-1">
-              <FileText className="w-4 h-4" style={{ color: 'var(--color-primary)' }} />
-              <p className="text-sm" style={{ color: 'var(--color-text-3)' }}>费用总数</p>
-            </div>
-            <p className="text-2xl font-bold" style={{ color: 'var(--color-primary)' }}>{stats.totalCount}</p>
-          </CardContent>
-        </Card>
-        <Card style={{ background: '#FFFFFF', border: '1px solid var(--border)', borderRadius: '8px' }}>
-          <CardContent className="pt-4">
-            <div className="flex items-center gap-2 mb-1">
-              <TrendingUp className="w-4 h-4" style={{ color: '#FF7D00' }} />
-              <p className="text-sm" style={{ color: 'var(--color-text-3)' }}>费用总额</p>
-            </div>
-            <p className="text-2xl font-bold" style={{ color: '#FF7D00' }}>
-              ¥{(stats.totalAmount / 10000).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}万
-            </p>
-          </CardContent>
-        </Card>
-        <Card style={{ background: '#FFFFFF', border: '1px solid var(--border)', borderRadius: '8px' }}>
-          <CardContent className="pt-4">
-            <div className="flex items-center gap-2 mb-1">
-              <BarChart3 className="w-4 h-4" style={{ color: 'var(--color-primary)' }} />
-              <p className="text-sm" style={{ color: 'var(--color-text-3)' }}>招待费</p>
-            </div>
-            <p className="text-xl font-bold" style={{ color: 'var(--color-primary)' }}>
-              ¥{((stats.typeStats['招待费'] || 0) / 10000).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}万
-            </p>
-          </CardContent>
-        </Card>
-        <Card style={{ background: '#FFFFFF', border: '1px solid var(--border)', borderRadius: '8px' }}>
-          <CardContent className="pt-4">
-            <div className="flex items-center gap-2 mb-1">
-              <BarChart3 className="w-4 h-4" style={{ color: '#00B42A' }} />
-              <p className="text-sm" style={{ color: 'var(--color-text-3)' }}>差旅费</p>
-            </div>
-            <p className="text-xl font-bold" style={{ color: '#00B42A' }}>
-              ¥{((stats.typeStats['差旅费'] || 0) / 10000).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}万
-            </p>
-          </CardContent>
-        </Card>
+        <StatCard label="费用总数" value={stats.totalCount} tone="primary" icon={<FileText />} />
+        <StatCard
+          label="费用总额"
+          value={`¥${(stats.totalAmount / 10000).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}万`}
+          tone="warning"
+          icon={<TrendingUp />}
+        />
+        <StatCard
+          label="招待费"
+          value={`¥${((stats.typeStats['招待费'] || 0) / 10000).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}万`}
+          tone="primary"
+          icon={<BarChart3 />}
+        />
+        <StatCard
+          label="差旅费"
+          value={`¥${((stats.typeStats['差旅费'] || 0) / 10000).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}万`}
+          tone="success"
+          icon={<BarChart3 />}
+        />
       </div>
 
       {/* Tab切换 */}

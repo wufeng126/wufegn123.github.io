@@ -1,5 +1,6 @@
 'use client';
 import { useToast } from '@/hooks/use-toast';
+import { useConfirm } from '@/hooks/use-confirm';
 
 import { useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'next/navigation';
@@ -21,6 +22,7 @@ const EChartsWrapper = dynamic(() => import('@/components/charts/echarts-wrapper
 });
 import { StatusTag, AmountDisplay } from '@/components/business/common';
 import { DollarSign, TrendingUp, TrendingDown, Plus, CreditCard, Upload, Download, Pencil, Trash2, FileSpreadsheet, Printer } from 'lucide-react';
+import { StatCard } from '@/components/ui/design-system';
 
 interface ClientPayment {
   id: number;
@@ -54,6 +56,7 @@ export default function ClientPaymentsPage() {
   const projectFromUrl = searchParams.get('project_id') || searchParams.get('projectId') || 'all';
   const targetPaymentId = searchParams.get('payment_id') || searchParams.get('paymentId');
   const { toast } = useToast();
+  const confirm = useConfirm();
   const [projects, setProjects] = useState<Project[]>([]);
   const [selectedProject, setSelectedProject] = useState<string>(projectFromUrl);
   const [payments, setPayments] = useState<ClientPayment[]>([]);
@@ -287,9 +290,11 @@ export default function ClientPaymentsPage() {
     if (!file) return;
 
     // 导入前先确认，避免选错文件直接写库
-    const confirmed = window.confirm(
-      `即将导入文件：${file.name}（${Math.max(1, Math.round(file.size / 1024))} KB）\n导入后需要逐条删除才能撤回，确认继续？`,
-    );
+    const confirmed = await confirm({
+      title: '导入付款记录',
+      description: `即将导入文件：${file.name}（${Math.max(1, Math.round(file.size / 1024))} KB）\n导入后需要逐条删除才能撤回，确认继续？`,
+      variant: 'destructive',
+    });
     if (!confirmed) {
       e.target.value = '';
       return;
@@ -494,45 +499,19 @@ export default function ClientPaymentsPage() {
 
       {/* 统计卡片 */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <Card>
-          <CardContent className="pt-6">
-            <div className="flex items-center gap-3">
-              <CreditCard className="w-8 h-8 text-blue-600" />
-              <div>
-                <p className="text-sm text-[var(--color-text-2)]">总付款次数</p>
-                <p className="text-2xl font-bold">{payments.length} 次</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="border-green-200 bg-green-50">
-          <CardContent className="pt-6">
-            <div className="flex items-center gap-3">
-              <TrendingUp className="w-8 h-8 text-green-600" />
-              <div>
-                <p className="text-sm text-green-600">已付款</p>
-                <p className="text-2xl font-bold text-green-700">
-                  ¥{parseFloat(totalPaid).toLocaleString('zh-CN', { minimumFractionDigits: 2 })}
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="border-orange-200 bg-orange-50">
-          <CardContent className="pt-6">
-            <div className="flex items-center gap-3">
-              <TrendingDown className="w-8 h-8 text-orange-600" />
-              <div>
-                <p className="text-sm text-orange-600">待确认</p>
-                <p className="text-2xl font-bold text-orange-700">
-                  ¥{parseFloat(totalPending).toLocaleString('zh-CN', { minimumFractionDigits: 2 })}
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+        <StatCard label="总付款次数" value={`${payments.length} 次`} tone="primary" icon={<CreditCard />} />
+        <StatCard
+          label="已付款"
+          value={`¥${parseFloat(totalPaid).toLocaleString('zh-CN', { minimumFractionDigits: 2 })}`}
+          tone="success"
+          icon={<TrendingUp />}
+        />
+        <StatCard
+          label="待确认"
+          value={`¥${parseFloat(totalPending).toLocaleString('zh-CN', { minimumFractionDigits: 2 })}`}
+          tone="warning"
+          icon={<TrendingDown />}
+        />
       </div>
 
       {/* 项目选择 */}

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { AlertTriangle, CheckCircle2, Loader2, Users } from 'lucide-react';
+import { useConfirm } from '@/hooks/use-confirm';
 
 type Member = {
   id: number;
@@ -20,6 +21,7 @@ type Member = {
 type Group = { key: string; mode: 'auto' | 'manual'; suggestedKeepId: number; members: Member[] };
 
 export default function WorkerDuplicatesPage() {
+  const confirm = useConfirm();
   const [groups, setGroups] = useState<Group[]>([]);
   const [summary, setSummary] = useState({ groups: 0, auto: 0, manual: 0, workers: 0 });
   const [loading, setLoading] = useState(true);
@@ -60,7 +62,11 @@ export default function WorkerDuplicatesPage() {
       `被合并人员名下有：月度工资 ${affectedSalaries} 条、已发放记录 ${affectedPayments} 条`,
       '工资与发放记录会自动改挂到保留人员；同项目同月份的工资将合并金额。',
     ].join('\n');
-    if (!window.confirm(confirmText)) return;
+    if (!(await confirm({
+      title: '合并重复人员',
+      description: confirmText,
+      variant: 'destructive',
+    }))) return;
 
     setWorking(group.key);
     setError('');
@@ -88,7 +94,11 @@ export default function WorkerDuplicatesPage() {
   const autoMergeAll = async () => {
     const autoGroups = groups.filter((group) => group.mode === 'auto');
     if (autoGroups.length === 0) return;
-    if (!window.confirm(`将自动合并 ${autoGroups.length} 组「姓名+电话+身份证完全一致」的重复人员，继续？`)) return;
+    if (!(await confirm({
+      title: '自动合并重复人员',
+      description: `将自动合并 ${autoGroups.length} 组「姓名+电话+身份证完全一致」的重复人员，继续？`,
+      variant: 'destructive',
+    }))) return;
     setWorking('auto-all');
     setError('');
     setNotice('');

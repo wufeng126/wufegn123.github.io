@@ -1173,16 +1173,16 @@ export default function WpsConfigPage() {
                       </TableCell>
                       <TableCell>
                         <div className="flex justify-end gap-1">
-                          <Button variant="ghost" size="icon" onClick={() => void syncBinding(binding)} disabled={syncing} title="同步到系统">
+                          <Button variant="ghost" size="icon" onClick={() => void syncBinding(binding)} disabled={syncing} title="同步到系统" aria-label="同步到系统">
                             <RefreshCw className={`h-4 w-4 ${syncing ? 'animate-spin' : ''}`} />
                           </Button>
-                          <Button variant="ghost" size="icon" onClick={() => void testBinding(binding)} disabled={testingBindingId === binding.id} title="测试读取（不写入）">
+                          <Button variant="ghost" size="icon" onClick={() => void testBinding(binding)} disabled={testingBindingId === binding.id} title="测试读取（不写入）" aria-label="测试读取（不写入）">
                             <RefreshCw className={`h-4 w-4 ${testingBindingId === binding.id ? 'animate-spin' : ''}`} />
                           </Button>
-                          <Button variant="ghost" size="icon" onClick={() => openEditDialog(binding)} title="编辑">
+                          <Button variant="ghost" size="icon" onClick={() => openEditDialog(binding)} title="编辑" aria-label="编辑">
                             <Pencil className="h-4 w-4" />
                           </Button>
-                          <Button variant="ghost" size="icon" onClick={() => void deleteBinding(binding)} title="删除">
+                          <Button variant="ghost" size="icon" onClick={() => void deleteBinding(binding)} title="删除" aria-label="删除">
                             <Trash2 className="h-4 w-4 text-red-500" />
                           </Button>
                         </div>
@@ -1377,7 +1377,7 @@ export default function WpsConfigPage() {
             <div className="rounded-md border bg-[var(--color-muted)] p-3">
               <div className="mb-2 flex items-center justify-between gap-2">
                 <span className="font-medium text-[var(--foreground)]">统一推送地址</span>
-                <Button variant="ghost" size="icon" onClick={() => void copyText(webhookUrl, 'Webhook 地址已复制')}>
+                <Button variant="ghost" size="icon" onClick={() => void copyText(webhookUrl, 'Webhook 地址已复制')} aria-label="复制 Webhook 地址">
                   <Copy className="h-4 w-4" />
                 </Button>
               </div>

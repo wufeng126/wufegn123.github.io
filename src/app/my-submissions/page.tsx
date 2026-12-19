@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, CheckCircle2, Clock3, FileText, RefreshCw, Send, Trash2, XCircle } from 'lucide-react';
+import { useConfirm } from '@/hooks/use-confirm';
 
 type ReportRow = {
   id: number;
@@ -67,6 +68,7 @@ function pickName(value: SettlementRow['projects'] | SettlementRow['team_groups'
 }
 
 export default function MySubmissionsPage() {
+  const confirm = useConfirm();
   const [loading, setLoading] = useState(true);
   const [reports, setReports] = useState<ReportRow[]>([]);
   const [settlements, setSettlements] = useState<SettlementRow[]>([]);
@@ -111,9 +113,13 @@ export default function MySubmissionsPage() {
 
   const cleanupPendingManager = async () => {
     if (pendingManagerCount === 0) return;
-    const shouldDelete = window.confirm(
-      `有 ${pendingManagerCount} 份月报卡在「待项目经理补充」（流程已取消）。\n\n点「确定」= 删除这些月报（不可恢复）\n点「取消」= 改为「待老板审批」，保留内容`,
-    );
+    const shouldDelete = await confirm({
+      title: '清理待补充月报',
+      description: `有 ${pendingManagerCount} 份月报卡在「待项目经理补充」（流程已取消）。\n\n点「确定」= 删除这些月报（不可恢复）\n点「取消」= 改为「待老板审批」，保留内容`,
+      confirmText: '确定',
+      cancelText: '取消',
+      variant: 'destructive',
+    });
     try {
       const res = await fetch('/api/reports/monthly/workflow/cleanup', {
         method: 'POST',
@@ -130,7 +136,11 @@ export default function MySubmissionsPage() {
   };
 
   const archiveReport = async (id: number, label: string) => {
-    if (!window.confirm(`审批流程已取消，确定将「${label}」月报直接归档？归档后可在「已审批归档月报」中查看/打印。`)) return;
+    if (!(await confirm({
+      title: '归档月报',
+      description: `审批流程已取消，确定将「${label}」月报直接归档？归档后可在「已审批归档月报」中查看/打印。`,
+      variant: 'destructive',
+    }))) return;
     try {
       const res = await fetch('/api/reports/monthly/workflow/cleanup', {
         method: 'POST',
@@ -147,7 +157,11 @@ export default function MySubmissionsPage() {
   };
 
   const deleteReport = async (id: number, label: string) => {
-    if (!window.confirm(`确定删除「${label}」月报？删除后不可恢复。`)) return;
+    if (!(await confirm({
+      title: '删除月报',
+      description: `确定删除「${label}」月报？删除后不可恢复。`,
+      variant: 'destructive',
+    }))) return;
     try {
       const res = await fetch('/api/reports/monthly/workflow/cleanup', {
         method: 'POST',

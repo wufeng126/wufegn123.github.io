@@ -3,6 +3,7 @@
 import { useCallback, useState } from 'react';
 import Link from 'next/link';
 import { Loader2, Trash2 } from 'lucide-react';
+import { useConfirm } from '@/hooks/use-confirm';
 
 type ProjectRow = { id: number; name: string; status?: string | null; counts: Record<string, number> };
 
@@ -20,6 +21,7 @@ const COUNT_LABELS: Array<[string, string]> = [
 ];
 
 export default function ProjectDedupePage() {
+  const confirm = useConfirm();
   const [name, setName] = useState('山海境TOD');
   const [rows, setRows] = useState<ProjectRow[]>([]);
   const [keepId, setKeepId] = useState<number | null>(null);
@@ -54,7 +56,11 @@ export default function ProjectDedupePage() {
     }
     const mergeIds = rows.map((row) => row.id).filter((id) => id !== keepId);
     if (mergeIds.length === 0) return;
-    if (!window.confirm(`确认保留项目 #${keepId}，并删除其他 ${mergeIds.length} 个同名项目？\n（有业务数据的项目不会被删除）`)) return;
+    if (!(await confirm({
+      title: '删除重复项目',
+      description: `确认保留项目 #${keepId}，并删除其他 ${mergeIds.length} 个同名项目？\n（有业务数据的项目不会被删除）`,
+      variant: 'destructive',
+    }))) return;
     setLoading(true);
     setError('');
     try {
@@ -71,7 +77,11 @@ export default function ProjectDedupePage() {
       const planText = plan
         .map((item) => `#${item.projectId}：${Object.entries(item.tables).map(([t, c]) => `${t} ${c}`).join('、') || '无数据'}`)
         .join('\n');
-      if (!window.confirm(`即将把以下项目的数据合并到 #${keepId}：\n${planText}\n\n工人按身份证去重、工资按月去重、发放自动改挂。确认执行？`)) {
+      if (!(await confirm({
+        title: '合并重复项目',
+        description: `即将把以下项目的数据合并到 #${keepId}：\n${planText}\n\n工人按身份证去重、工资按月去重、发放自动改挂。确认执行？`,
+        variant: 'destructive',
+      }))) {
         setLoading(false);
         return;
       }

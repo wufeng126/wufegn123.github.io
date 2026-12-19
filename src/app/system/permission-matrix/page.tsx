@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { CheckCircle2, Grid3x3, Loader2, X } from 'lucide-react';
+import { useConfirm } from '@/hooks/use-confirm';
 
 type Role = {
   id: number;
@@ -21,6 +22,7 @@ type MenuModule = { code: string; name: string; children: Array<{ code: string; 
  * 只读展示；修改仍到「权限与账号 → 角色」里做。
  */
 export default function PermissionMatrixPage() {
+  const confirm = useConfirm();
   const [roles, setRoles] = useState<Role[]>([]);
   const [modules, setModules] = useState<MenuModule[]>([]);
   const [loading, setLoading] = useState(true);
@@ -62,9 +64,11 @@ export default function PermissionMatrixPage() {
       else current.add(code);
     });
     const nextCodes = Array.from(current);
-    const ok = window.confirm(
-      `${allGranted ? '取消' : '授予'}「${role.name}」的「${module.name}」模块权限？\n（共 ${moduleCodes.length} 项权限点）`,
-    );
+    const ok = await confirm({
+      title: allGranted ? '取消模块权限' : '授予模块权限',
+      description: `${allGranted ? '取消' : '授予'}「${role.name}」的「${module.name}」模块权限？\n（共 ${moduleCodes.length} 项权限点）`,
+      variant: allGranted ? 'destructive' : 'default',
+    });
     if (!ok) return;
 
     setSavingKey(`${role.id}-${module.code}`);
@@ -92,7 +96,7 @@ export default function PermissionMatrixPage() {
     } finally {
       setSavingKey('');
     }
-  }, [load]);
+  }, [load, confirm]);
 
 
   const matrix = useMemo(() => {

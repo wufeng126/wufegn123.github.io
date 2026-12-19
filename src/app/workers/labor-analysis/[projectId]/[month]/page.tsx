@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { ArrowLeft, Loader2, Plus, Save, Trash2 } from 'lucide-react';
+import { useConfirm } from '@/hooks/use-confirm';
 
 type Item = {
   key: string;
@@ -47,6 +48,7 @@ const num = (value: string) => {
 };
 
 export default function LaborAnalysisDetailPage() {
+  const confirm = useConfirm();
   const params = useParams<{ projectId: string; month: string }>();
   const projectId = params?.projectId || '';
   const month = params?.month || '';
@@ -194,7 +196,7 @@ export default function LaborAnalysisDetailPage() {
   };
 
   const deleteAttachment = async (attachmentId: number) => {
-    if (!window.confirm('删除该附件？')) return;
+    if (!(await confirm({ title: '删除该附件？', variant: 'destructive' }))) return;
     try {
       const res = await fetch(`/api/labor-analysis/attachments?id=${attachmentId}`, { method: 'DELETE', credentials: 'include' });
       const json = await res.json();

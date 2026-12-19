@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { AlertTriangle, CheckCircle2, ChevronDown, Loader2, RefreshCw, ShieldCheck, Wrench, XCircle } from 'lucide-react';
+import { useConfirm } from '@/hooks/use-confirm';
 
 type CheckLevel = 'pass' | 'warn' | 'fail';
 
@@ -65,6 +66,7 @@ const DETAIL_CONFIG: Record<string, { type: string; fix?: { action: string; labe
 };
 
 export default function DataHealthPage() {
+  const confirm = useConfirm();
   const [data, setData] = useState<HealthData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -134,7 +136,17 @@ export default function DataHealthPage() {
   }, [openDetail]);
 
   const runFix = useCallback(async (action: string, confirmText: string) => {
-    if (!window.confirm(confirmText)) return;
+    const title = action === 'dedupe-salary'
+      ? '工资去重'
+      : action === 'relink-salary-project'
+        ? '回填工资项目'
+        : '删除空工资行';
+    const ok = await confirm({
+      title,
+      description: confirmText,
+      variant: action === 'relink-salary-project' ? 'default' : 'destructive',
+    });
+    if (!ok) return;
     setFixing(true);
     setFixResult(null);
     try {
@@ -154,7 +166,7 @@ export default function DataHealthPage() {
     } finally {
       setFixing(false);
     }
-  }, [load, openDetail, openDetailPanel]);
+  }, [load, openDetail, openDetailPanel, confirm]);
 
   return (
     <div className="min-h-screen bg-[var(--background)] px-4 py-6">

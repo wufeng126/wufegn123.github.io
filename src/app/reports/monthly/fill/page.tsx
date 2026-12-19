@@ -18,6 +18,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { useConfirm } from '@/hooks/use-confirm';
 
 type WorkflowContent = {
   actualOutput?: number | string;
@@ -88,6 +89,7 @@ function fmtWan(value?: number): string {
 
 export default function MonthlyReportFillPage() {
   const router = useRouter();
+  const confirm = useConfirm();
   const searchParams = useSearchParams();
   const month = searchParams.get('month') || '';
   const projectId = searchParams.get('projectId') || 'all';
@@ -1160,8 +1162,14 @@ export default function MonthlyReportFillPage() {
               type="button"
               disabled={saving}
               onClick={() => {
-                if (!window.confirm('确认退回给预算员重新提交？')) return;
-                void post('reject', { reason: '管理员退回：原指定审批人无法处理，请预算员核对后重新提交' });
+                void (async () => {
+                  if (!(await confirm({
+                    title: '退回给预算员',
+                    description: '确认退回给预算员重新提交？',
+                    variant: 'destructive',
+                  }))) return;
+                  void post('reject', { reason: '管理员退回：原指定审批人无法处理，请预算员核对后重新提交' });
+                })();
               }}
               className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-red-200 bg-white px-3 text-xs font-medium text-[var(--color-danger)] disabled:opacity-60"
             >

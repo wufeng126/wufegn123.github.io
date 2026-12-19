@@ -27,6 +27,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { toast } from 'sonner';
 import { Search, Plus, Edit, Trash2, FileText, Wallet } from 'lucide-react';
 import { useConfirm } from '@/hooks/use-confirm';
+import { StatCard } from '@/components/ui/design-system';
 
 interface Supplier {
   id: number;
@@ -431,22 +432,10 @@ export default function SupplierRosterPage() {
 
       {/* 概览指标卡 */}
       <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div className="rounded-xl border border-border bg-white p-4">
-          <div className="text-2xl font-bold tabular-nums">{stats.total}</div>
-          <div className="mt-1 text-xs text-muted-foreground">供应商总数</div>
-        </div>
-        <div className="rounded-xl border border-border bg-white p-4">
-          <div className="text-2xl font-bold tabular-nums text-emerald-600">{stats.withContract}</div>
-          <div className="mt-1 text-xs text-muted-foreground">已签合同</div>
-        </div>
-        <div className="rounded-xl border border-border bg-white p-4">
-          <div className="text-2xl font-bold tabular-nums text-amber-600">{stats.withoutContract}</div>
-          <div className="mt-1 text-xs text-muted-foreground">待签合同</div>
-        </div>
-        <div className="rounded-xl border border-border bg-white p-4">
-          <div className="text-2xl font-bold tabular-nums">{stats.supplierCount} / {stats.teamCount}</div>
-          <div className="mt-1 text-xs text-muted-foreground">供应商 / 班组</div>
-        </div>
+        <StatCard label="供应商总数" value={stats.total} />
+        <StatCard label="已签合同" value={stats.withContract} tone="success" />
+        <StatCard label="待签合同" value={stats.withoutContract} tone="warning" />
+        <StatCard label="供应商 / 班组" value={`${stats.supplierCount} / ${stats.teamCount}`} />
       </div>
 
       {/* Tabs */}

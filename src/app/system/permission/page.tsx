@@ -685,7 +685,10 @@ export default function PermissionCenterPage() {
   const canGrantSuperAdmin = currentIsSuperAdmin || users.every((u) => u.role !== 'super_admin');
 
   const promoteToSuperAdmin = async (target: User) => {
-    const ok = window.confirm(`确认把「${target.name || target.username}」设为超级管理员？\n将拥有全部权限与全部项目，60 秒内生效。`);
+    const ok = await confirm({
+      title: '设为超级管理员',
+      description: `确认把「${target.name || target.username}」设为超级管理员？\n将拥有全部权限与全部项目，60 秒内生效。`,
+    });
     if (!ok) return;
     try {
       const res = await fetch('/api/system/permission/users/promote', {

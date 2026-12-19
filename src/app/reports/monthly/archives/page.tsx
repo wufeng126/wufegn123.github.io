@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Archive, ChevronLeft, ChevronRight, FileText, Loader2, Trash2 } from 'lucide-react';
+import { useConfirm } from '@/hooks/use-confirm';
 
 type Report = {
   id: number;
@@ -18,6 +19,7 @@ type Report = {
 const MONTH_LABELS = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
 
 export default function MonthlyArchivesPage() {
+  const confirm = useConfirm();
   const [reports, setReports] = useState<Report[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -60,7 +62,11 @@ export default function MonthlyArchivesPage() {
   const activeReports = activeMonth ? (byMonth.get(activeMonth) || []) : [];
 
   const remove = async (report: Report) => {
-    if (!window.confirm(`删除 ${report.month} · ${report.projectName} 的已归档月报？\n删除后不可恢复（仅建议清理测试数据）。`)) return;
+    if (!(await confirm({
+      title: '删除归档月报',
+      description: `删除 ${report.month} · ${report.projectName} 的已归档月报？\n删除后不可恢复（仅建议清理测试数据）。`,
+      variant: 'destructive',
+    }))) return;
     setError('');
     try {
       const res = await fetch(`/api/reports/monthly/approved?id=${report.id}`, { method: 'DELETE', credentials: 'include' });

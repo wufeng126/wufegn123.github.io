@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { AlertTriangle, CheckCircle2, Loader2, Play, ShieldCheck } from 'lucide-react';
+import { useConfirm } from '@/hooks/use-confirm';
 
 type Capability = { mode: 'postgres' | 'rpc' | 'none'; detail: string; functionName?: string };
 
@@ -34,6 +35,7 @@ const SCRIPTS: Array<{ file: string; label: string; desc: string; level: '必做
 ];
 
 export default function SecurityPage() {
+  const confirm = useConfirm();
   const [capability, setCapability] = useState<Capability | null>(null);
   const [envCheck, setEnvCheck] = useState<EnvCheck | null>(null);
   const [envError, setEnvError] = useState('');
@@ -118,7 +120,10 @@ export default function SecurityPage() {
   useEffect(() => { void loadBootstrap(); }, [loadBootstrap]);
 
   const bootstrapSelf = useCallback(async () => {
-    if (!window.confirm('系统里当前没有任何超级管理员。\n确认把你自己设为超级管理员？')) return;
+    if (!(await confirm({
+      title: '设为超级管理员',
+      description: '系统里当前没有任何超级管理员。\n确认把你自己设为超级管理员？',
+    }))) return;
     setBootstrapping(true);
     setError('');
     setNotice('');
@@ -133,7 +138,7 @@ export default function SecurityPage() {
     } finally {
       setBootstrapping(false);
     }
-  }, [loadBootstrap]);
+  }, [loadBootstrap, confirm]);
 
   const run = useCallback(async (file: string) => {
     setPendingFile(null);

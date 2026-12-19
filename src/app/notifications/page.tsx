@@ -1,5 +1,6 @@
 'use client';
 import { useToast } from '@/hooks/use-toast';
+import { useConfirm } from '@/hooks/use-confirm';
 import { usePermission } from '@/contexts/permission-context';
 
 import { useState, useEffect } from 'react';
@@ -322,6 +323,7 @@ function formatTime(dateStr: string): string {
 
 export default function NotificationsPage() {
   const { toast } = useToast();
+  const confirm = useConfirm();
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [stats, setStats] = useState<Stats>({
     total: 0,
@@ -340,7 +342,11 @@ export default function NotificationsPage() {
 
   const purgeNonTodo = async () => {
     if (purging) return;
-    if (!window.confirm('将删除所有非「待办」类通知（预警/风险/结果/抄送等），且不可恢复。确认继续？')) return;
+    if (!(await confirm({
+      title: '清理非待办通知',
+      description: '将删除所有非「待办」类通知（预警/风险/结果/抄送等），且不可恢复。确认继续？',
+      variant: 'destructive',
+    }))) return;
     setPurging(true);
     try {
       const res = await fetch('/api/notifications/purge-non-todo', { method: 'POST', credentials: 'include' });

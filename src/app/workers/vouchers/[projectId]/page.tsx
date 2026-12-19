@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { FileText, Loader2, Upload, X } from 'lucide-react';
+import { useConfirm } from '@/hooks/use-confirm';
 
 type Project = { id: number; name: string };
 type Voucher = {
@@ -41,6 +42,7 @@ function currentMonth() {
 }
 
 export default function VouchersProjectPage() {
+  const confirm = useConfirm();
   const params = useParams<{ projectId: string }>();
   const projectIdParam = String(params?.projectId || '');
   const [projects, setProjects] = useState<Project[]>([]);
@@ -112,7 +114,12 @@ export default function VouchersProjectPage() {
 
   const patchVoucher = async (voucher: Voucher, action: 'confirm' | 'approve' | 'void') => {
     const confirmText = action === 'confirm' ? '确认本月凭证已核对无误？' : action === 'approve' ? '确认审批通过？通过后凭证锁定。' : '确认作废该凭证？作废后可重新上传。';
-    if (!window.confirm(confirmText)) return;
+    const ok = await confirm({
+      title: action === 'confirm' ? '核对本月凭证' : action === 'approve' ? '审批通过凭证' : '作废凭证',
+      description: confirmText,
+      variant: action === 'void' ? 'destructive' : 'default',
+    });
+    if (!ok) return;
     try {
       const res = await fetch(`/api/vouchers/${voucher.id}`, {
         method: 'PATCH',
@@ -172,7 +179,11 @@ export default function VouchersProjectPage() {
       let json = await res.json();
       // 已存在同类凭证：询问后自动替换
       if (!res.ok && String(json?.error || '').includes('已有同类凭证')) {
-        if (!window.confirm('该项目本月已有同类凭证，是否替换为本次上传？（原凭证作废留痕）')) {
+        if (!(await confirm({
+          title: '替换已有凭证',
+          description: '该项目本月已有同类凭证，是否替换为本次上传？（原凭证作废留痕）',
+          variant: 'destructive',
+        }))) {
           setUploading(false);
           return;
         }
