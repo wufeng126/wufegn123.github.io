@@ -422,20 +422,42 @@ export async function POST(request: NextRequest) {
       remark,
     };
 
-    const result = await insertWithSequenceFix('salary_payments', insertData, client);
+    // 优先原子写入：写付款 + 重算工资单状态 在同一数据库事务内（函数未创建时回退旧的两步流程）
+    let payment: any = null;
+    let atomicSucceeded = false;
+    if (matchedSalary.salaryId) {
+      try {
+        const { data: atomicData, error: atomicError } = await client.rpc('record_salary_payment_atomic', { p: insertData });
+        if (!atomicError && atomicData) {
+          payment = atomicData;
+          atomicSucceeded = true;
+        } else if (atomicError) {
+          const msg = String(atomicError.message || '');
+          const missingFn = atomicError.code === 'PGRST202' || /record_salary_payment_atomic/i.test(msg) || /Could not find/i.test(msg);
+          if (!missingFn) throw new Error(atomicError.message);
+        }
+      } catch (rpcError: any) {
+        const msg = String(rpcError?.message || '');
+        if (!/record_salary_payment_atomic|Could not find|PGRST202/i.test(msg)) throw rpcError;
+      }
+    }
 
-    if (result.error) {
-      throw new Error(`创建发放记录失败: ${result.error.message}`);
+    if (!atomicSucceeded) {
+      const result = await insertWithSequenceFix('salary_payments', insertData, client);
+
+      if (result.error) {
+        throw new Error(`创建发放记录失败: ${result.error.message}`);
+      }
+
+      payment = Array.isArray(result.data) ? result.data[0] : result.data;
+
+      if (matchedSalary.salaryId) {
+        await syncSalaryPaymentStatus(matchedSalary.salaryId);
+      }
     }
 
     // 写入后失效聚合缓存
     invalidateAggregationCache();
-
-    const payment = Array.isArray(result.data) ? result.data[0] : result.data;
-
-    if (matchedSalary.salaryId) {
-      await syncSalaryPaymentStatus(matchedSalary.salaryId);
-    }
 
     await auditLog({
       operationType: 'create',

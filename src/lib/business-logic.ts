@@ -218,6 +218,14 @@ export function calculateSalaryUnpaidAmount(netPay: number, paidAmount: number):
 export async function syncSalaryPaymentStatus(salaryId: number): Promise<SalaryPaymentStatus> {
   const client = getSupabaseClient();
 
+  // 优先走数据库函数（与付款写入同一事务；函数未创建时回退下面的 JS 计算）
+  try {
+    const { data: rpcStatus, error: rpcError } = await client.rpc('recalc_salary_payment_status', { p_salary_id: salaryId });
+    if (!rpcError && rpcStatus) return rpcStatus as SalaryPaymentStatus;
+  } catch {
+    // 忽略，走回退
+  }
+
   // 获取工资记录
   const { data: salary } = await client
     .from('worker_salaries')
