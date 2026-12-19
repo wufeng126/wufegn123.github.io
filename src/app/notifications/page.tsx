@@ -352,10 +352,14 @@ export default function NotificationsPage() {
       const res = await fetch('/api/notifications/purge-non-todo', { method: 'POST', credentials: 'include' });
       const json = await res.json();
       if (!res.ok || json.success === false) throw new Error(json.error || '清理失败');
-      alert(`已删除 ${json.data?.deleted ?? 0} 条，保留待办 ${json.data?.kept ?? 0} 条`);
-      window.location.reload();
+      toast({
+        title: '清理完成',
+        description: `已删除 ${json.data?.deleted ?? 0} 条，保留待办 ${json.data?.kept ?? 0} 条`,
+        variant: 'success',
+      });
+      await fetchData();
     } catch (error) {
-      alert(error instanceof Error ? error.message : '清理失败');
+      toast({ title: '清理失败', description: error instanceof Error ? error.message : '清理失败', variant: 'error' });
     } finally {
       setPurging(false);
     }

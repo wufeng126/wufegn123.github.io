@@ -710,7 +710,7 @@ function NewConstructionLogPageContent() {
       <div className="mx-auto max-w-6xl">
         <div className="mobile-page-header mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
-            <Link href="/construction-logs" className="mt-0.5 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-white text-[var(--color-text-3)] shadow-sm hover:border-blue-200 hover:text-blue-700">
+            <Link href="/construction-logs" aria-label="返回施工日志列表" className="mt-0.5 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-white text-[var(--color-text-3)] shadow-sm hover:border-blue-200 hover:text-blue-700">
               <ArrowLeft className="h-4 w-4" />
             </Link>
             <div>

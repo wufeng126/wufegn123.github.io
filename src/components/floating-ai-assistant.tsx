@@ -268,7 +268,7 @@ export function FloatingAIAssistant() {
     };
     const Recognition = w.SpeechRecognition || w.webkitSpeechRecognition;
     if (!Recognition) {
-      alert('当前浏览器不支持语音输入，请用手机 Chrome / 钉钉或手动输入');
+      toast.error('当前浏览器不支持语音输入，请用手机 Chrome / 钉钉或手动输入');
       return;
     }
     try {
@@ -286,15 +286,15 @@ export function FloatingAIAssistant() {
       recognition.start();
     } catch {
       setListening(false);
-      alert('语音输入启动失败，请手动输入');
+      toast.error('语音输入启动失败，请手动输入');
     }
   };
   const copyMessage = async (text: string) => {
     try {
       await navigator.clipboard.writeText(text);
-      alert('已复制');
+      toast.success('已复制');
     } catch {
-      alert('复制失败，请手动选择文字复制');
+      toast.error('复制失败，请手动选择文字复制');
     }
   };
 
