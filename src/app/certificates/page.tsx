@@ -1273,6 +1273,7 @@ export default function CertificatesPage() {
                           )}
                           <button
                             className="absolute top-1 right-1 h-5 w-5 p-0 rounded-full bg-white/80 hover:bg-white shadow-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                            aria-label="删除该附件"
                             onClick={() => handleDeleteAttachment(att.key)}
                             type="button"
                           >
@@ -1295,6 +1296,7 @@ export default function CertificatesPage() {
                         variant="ghost"
                         size="sm"
                         className="h-6 w-6 p-0 opacity-0 group-hover:opacity-100 transition-opacity"
+                        aria-label="删除该附件"
                         onClick={() => handleDeleteAttachment(att.key)}
                       >
                         <X className="w-3.5 h-3.5" style={{ color: '#F53F3F' }} />
@@ -1432,6 +1434,7 @@ export default function CertificatesPage() {
                           )}
                           <button
                             className="absolute top-1 right-1 h-5 w-5 p-0 rounded-full bg-white/80 hover:bg-white shadow-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                            aria-label="删除该附件"
                             onClick={() => currentCertificate ? handleDeleteAttachment(att.key, currentCertificate.id) : handleDeleteAttachment(att.key)}
                             type="button"
                           >
@@ -1460,6 +1463,7 @@ export default function CertificatesPage() {
                         variant="ghost"
                         size="sm"
                         className="h-6 w-6 p-0 opacity-0 group-hover:opacity-100 transition-opacity shrink-0"
+                        aria-label="删除该附件"
                         onClick={() => currentCertificate ? handleDeleteAttachment(att.key, currentCertificate.id) : handleDeleteAttachment(att.key)}
                       >
                         <X className="w-3.5 h-3.5" style={{ color: '#F53F3F' }} />

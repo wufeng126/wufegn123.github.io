@@ -93,11 +93,11 @@ export default function MonthlyArchivesPage() {
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <button type="button" onClick={() => setYear(String(Number(year) - 1))} className="h-9 w-9 rounded-lg border border-[var(--border)] bg-white"><ChevronLeft className="mx-auto h-4 w-4" /></button>
+            <button type="button" aria-label="上一年" onClick={() => setYear(String(Number(year) - 1))} className="h-9 w-9 rounded-lg border border-[var(--border)] bg-white"><ChevronLeft className="mx-auto h-4 w-4" /></button>
             <select value={year} onChange={(e) => { setYear(e.target.value); setActiveMonth(''); }} className="h-9 rounded-lg border border-[var(--border)] bg-white px-3 text-sm">
               {years.map((item) => <option key={item} value={item}>{item} 年</option>)}
             </select>
-            <button type="button" onClick={() => setYear(String(Number(year) + 1))} className="h-9 w-9 rounded-lg border border-[var(--border)] bg-white"><ChevronRight className="mx-auto h-4 w-4" /></button>
+            <button type="button" aria-label="下一年" onClick={() => setYear(String(Number(year) + 1))} className="h-9 w-9 rounded-lg border border-[var(--border)] bg-white"><ChevronRight className="mx-auto h-4 w-4" /></button>
           </div>
         </div>
 

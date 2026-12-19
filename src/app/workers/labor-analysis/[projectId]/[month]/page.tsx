@@ -411,7 +411,7 @@ export default function LaborAnalysisDetailPage() {
                       <input value={item.remark} onChange={(e) => updateItem(item.key, { remark: e.target.value })} className="h-8 w-28 rounded border border-[var(--border)] px-2 text-xs" />
                     </td>
                     <td className="px-2 py-1.5">
-                      <button type="button" onClick={() => setItems((rows) => rows.filter((row) => row.key !== item.key))} className="text-[#CB2634]">
+                      <button type="button" aria-label="删除该行" onClick={() => setItems((rows) => rows.filter((row) => row.key !== item.key))} className="text-[#CB2634]">
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </td>

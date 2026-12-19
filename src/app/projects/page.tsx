@@ -856,7 +856,7 @@ export default function ProjectsPage() {
                         </div>
                       </div>
                       <div className="mt-3 flex justify-end gap-2 border-t pt-3" style={{ borderColor: 'var(--color-muted)' }}>
-                        <Link href={`/projects/${project.id}`}>
+                        <Link aria-label={`查看 ${project.name || '项目'} 详情`} href={`/projects/${project.id}`}>
                           <Button size="sm" variant="outline" className="h-8 px-3" title="查看详情">
                             <Eye className="h-4 w-4" />
                           </Button>
@@ -989,7 +989,7 @@ export default function ProjectsPage() {
                           
                           {/* 操作 */}
                           <div className="px-4 py-3.5 flex justify-end gap-2">
-                            <Link href={`/projects/${project.id}`}>
+                            <Link aria-label={`查看 ${project.name || '项目'} 详情`} href={`/projects/${project.id}`}>
                               <Button size="sm" variant="ghost" className="h-8 w-8 p-0" style={{ color: 'var(--color-primary)' }} title="查看详情">
                                 <Eye className="w-4 h-4" />
                               </Button>

@@ -1,4 +1,4 @@
-import { TeamSettlementLedgerPageClient } from '../_components/team-management-client';
+import { TeamSettlementLedgerPageClient } from '../_components/team-settlement-ledger-client';
 
 export default function TeamSettlementsPage() {
   return <TeamSettlementLedgerPageClient />;

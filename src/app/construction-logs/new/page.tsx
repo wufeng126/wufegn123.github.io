@@ -698,7 +698,7 @@ function NewConstructionLogPageContent() {
             >
               再写一份
             </button>
-            <Link href="/construction-logs" className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm text-white">查看日志</Link>
+            <Link aria-label="返回施工日志列表" href="/construction-logs" className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm text-white">查看日志</Link>
           </div>
         </div>
       </div>

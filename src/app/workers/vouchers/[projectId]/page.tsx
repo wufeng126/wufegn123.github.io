@@ -342,7 +342,7 @@ export default function VouchersProjectPage() {
           <div className="w-full max-w-lg rounded-xl bg-white p-5 shadow-xl">
             <div className="flex items-center justify-between">
               <p className="text-base font-semibold">上传凭证</p>
-              <button type="button" onClick={() => setUploadOpen(false)} className="text-[var(--color-text-3)]"><X className="h-4 w-4" /></button>
+              <button type="button" aria-label="关闭上传弹窗" onClick={() => setUploadOpen(false)} className="text-[var(--color-text-3)]"><X className="h-4 w-4" /></button>
             </div>
             <div className="mt-3 space-y-3">
               <div className="grid grid-cols-2 gap-2">

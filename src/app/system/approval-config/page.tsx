@@ -399,7 +399,7 @@ export default function ApprovalConfigPage() {
                             </select>
                           </div>
                         </div>
-                        <button onClick={() => removeStep(i)} className="shrink-0 text-[var(--color-danger)] hover:text-red-600">
+                        <button aria-label="删除该审批节点" onClick={() => removeStep(i)} className="shrink-0 text-[var(--color-danger)] hover:text-red-600">
                           <Trash2 className="h-4 w-4" />
                         </button>
                       </div>

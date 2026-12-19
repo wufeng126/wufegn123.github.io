@@ -162,7 +162,7 @@ export default function ConstructionAttendancePage() {
         <header className="rounded-xl border border-border bg-card px-4 py-4 shadow-sm sm:px-5">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="flex items-start gap-3">
-            <Link href="/construction-logs?tab=logs" className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition hover:border-primary/25 hover:bg-accent hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary/15">
+            <Link aria-label="返回施工日志" href="/construction-logs?tab=logs" className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition hover:border-primary/25 hover:bg-accent hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary/15">
               <ArrowLeft className="h-5 w-5" />
             </Link>
             <div className="min-w-0">

@@ -544,7 +544,7 @@ export default function BidLibraryPage() {
       <div className="mx-auto max-w-7xl space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <Link href="/cost-estimation/bid" className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-card hover:bg-[var(--color-muted)]">
+            <Link aria-label="返回投标成本库" href="/cost-estimation/bid" className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-card hover:bg-[var(--color-muted)]">
               <ArrowLeft className="h-4 w-4 text-[var(--color-text-2)]" />
             </Link>
             <div>

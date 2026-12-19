@@ -171,11 +171,11 @@ export default function ProjectContracts({ projectId }: { projectId: string }) {
                 <p className="text-xs text-[#86909C]">{formatSize(c.file_size)} · {c.created_at?.slice(0, 10)}{c.remark ? ` · ${c.remark}` : ''}</p>
               </div>
               <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition">
-                <a href={`/api/project-contracts/download?id=${c.id}`}
+                <a aria-label={`下载 ${c.file_name}`} href={`/api/project-contracts/download?id=${c.id}`}
                   className="h-8 w-8 flex items-center justify-center rounded-lg hover:bg-[#F2F3F5] text-[#4E5969]">
                   <Download className="h-4 w-4" />
                 </a>
-                <button onClick={() => remove(c.id)}
+                <button aria-label={`删除合同 ${c.file_name}`} onClick={() => remove(c.id)}
                   className="h-8 w-8 flex items-center justify-center rounded-lg hover:bg-[#FFF1F0] text-[var(--color-danger)]">
                   <Trash2 className="h-4 w-4" />
                 </button>

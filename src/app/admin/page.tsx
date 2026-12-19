@@ -480,6 +480,7 @@ export default function AdminPage() {
                   />
                   <button
                     type="button"
+                    aria-label={showNewPassword ? "隐藏新密码" : "显示新密码"}
                     onClick={() => setShowNewPassword(!showNewPassword)}
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-3)] hover:text-[var(--color-text-2)]"
                   >
@@ -570,6 +571,7 @@ export default function AdminPage() {
                 />
                 <button
                   type="button"
+                  aria-label={showEditPassword ? "隐藏密码" : "显示密码"}
                   onClick={() => setShowEditPassword(!showEditPassword)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-3)] hover:text-[var(--color-text-2)]"
                 >

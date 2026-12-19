@@ -1420,7 +1420,7 @@ export default function EvidenceChainPage() {
                                 <div className="text-xs text-muted-foreground">{formatFileSize(getAttachmentSize(attachment))}</div>
                               </div>
                               {url ? (
-                                <a href={url} target="_blank" rel="noreferrer" className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border bg-white text-muted-foreground hover:text-blue-600">
+                                <a aria-label="在新窗口打开附件" href={url} target="_blank" rel="noreferrer" className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border bg-white text-muted-foreground hover:text-blue-600">
                                   <ExternalLink className="h-4 w-4" />
                                 </a>
                               ) : (

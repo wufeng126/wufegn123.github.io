@@ -102,7 +102,7 @@ export default function ProjectKnowledgePage() {
       <div className="mx-auto max-w-6xl">
         {/* 顶部导航 */}
         <div className="flex items-center gap-3 mb-5">
-          <Link href="/knowledge" className="h-9 w-9 rounded-lg border border-[#E5E6EB] flex items-center justify-center hover:bg-[#F2F3F5]">
+          <Link aria-label="返回知识库" href="/knowledge" className="h-9 w-9 rounded-lg border border-[#E5E6EB] flex items-center justify-center hover:bg-[#F2F3F5]">
             <ArrowLeft className="h-4 w-4 text-[#4E5969]" />
           </Link>
           <div>

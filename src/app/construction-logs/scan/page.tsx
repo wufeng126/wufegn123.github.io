@@ -360,7 +360,7 @@ export default function ConstructionLogScanPage() {
     <div className="min-h-full bg-[#EEF3F8] px-3 py-4 sm:p-4 md:p-6">
       <div className="mx-auto max-w-5xl">
         <div className="mb-5 flex items-start gap-3">
-          <Link href="/construction-logs" className="mt-0.5 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-white text-[var(--color-text-3)] shadow-sm hover:border-blue-200 hover:text-blue-700">
+          <Link aria-label="返回施工日志列表" href="/construction-logs" className="mt-0.5 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-white text-[var(--color-text-3)] shadow-sm hover:border-blue-200 hover:text-blue-700">
             <ArrowLeft className="h-4 w-4" />
           </Link>
           <div>

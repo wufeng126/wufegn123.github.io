@@ -602,7 +602,13 @@ export default function WorkerSalaryQueryPage() {
                             onClick={() => toggleExpand(worker.summary_key)}
                           >
                             <TableCell className="sticky left-0 bg-card z-10 w-12">
-                              <button className="p-1 hover:bg-[var(--color-muted)] rounded">
+                              <button
+                                type="button"
+                                aria-label={isExpanded ? '收起该工人明细' : '展开该工人明细'}
+                                aria-expanded={isExpanded}
+                                onClick={(e) => { e.stopPropagation(); toggleExpand(worker.summary_key); }}
+                                className="rounded p-1 hover:bg-[var(--color-muted)]"
+                              >
                                 {isExpanded ? (
                                   <ChevronDown className="w-4 h-4 text-[var(--color-text-3)]" />
                                 ) : (
