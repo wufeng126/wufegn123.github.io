@@ -19,6 +19,7 @@ import WorkerImportDialog from '@/components/worker-import-dialog';
 import { WorkerDataManageDialog } from '@/components/worker-data-manage-dialog';
 import Link from 'next/link';
 import { useConfirm } from '@/hooks/use-confirm';
+import { StatusBadge } from '@/components/ui/design-system';
 
 interface Worker {
   id: number;
@@ -1258,7 +1259,7 @@ export default function WorkerRosterPage() {
                                           跨{worker.person_projects!.length}项目
                                         </button>
                                       )}
-                                      {worker.is_blacklist && <span className="inline-flex items-center px-1.5 py-0.5 rounded text-xs bg-red-100 text-red-600">黑</span>}
+                                      {worker.is_blacklist && <StatusBadge tone="danger">黑</StatusBadge>}
                                     </div>
                                   </TableCell>
                                   <TableCell style={{ color: 'var(--color-text-2)' }}>{worker.work_type || '-'}</TableCell>
@@ -1266,14 +1267,19 @@ export default function WorkerRosterPage() {
                                   <TableCell style={{ color: 'var(--color-text-2)' }}>{worker.phone || '-'}</TableCell>
                                   <TableCell style={{ color: 'var(--color-text-2)' }}>{worker.entry_date ? worker.entry_date.split('T')[0] : '-'}</TableCell>
                                   <TableCell>
-                                    <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${
-                                      worker.is_blacklist ? 'bg-red-100 text-red-600' :
-                                      worker.status === 'left' ? 'bg-orange-100 text-orange-700' :
-                                      worker.status === 'archived' ? 'bg-[var(--color-muted)] text-[var(--color-text-2)]' :
-                                      'bg-green-100 text-green-700'
-                                    }`}>
+                                    <StatusBadge
+                                      tone={
+                                        worker.is_blacklist
+                                          ? 'danger'
+                                          : worker.status === 'left'
+                                            ? 'warning'
+                                            : worker.status === 'archived'
+                                              ? 'neutral'
+                                              : 'success'
+                                      }
+                                    >
                                       {worker.is_blacklist ? '黑名单' : worker.status === 'left' ? '退场' : worker.status === 'archived' ? '已归档' : '在场'}
-                                    </span>
+                                    </StatusBadge>
                                   </TableCell>
                                   <TableCell className="text-right">
                                     <div className="flex justify-end gap-1.5">
@@ -1327,19 +1333,24 @@ export default function WorkerRosterPage() {
                                       <LinkableCell href={`/workers/salaries?worker_id=${worker.id}&worker_name=${encodeURIComponent(worker.name)}`} className="truncate text-sm font-semibold text-foreground">
                                         {worker.name}
                                       </LinkableCell>
-                                      {worker.is_blacklist && <span className="rounded bg-red-100 px-1.5 py-0.5 text-xs text-red-600">黑</span>}
+                                      {worker.is_blacklist && <StatusBadge tone="danger">黑</StatusBadge>}
                                     </div>
                                     <div className="mt-1 text-xs" style={{ color: 'var(--color-text-3)' }}>{worker.work_type || '-'} / {worker.phone || '-'}</div>
                                   </div>
                                 </div>
-                                <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${
-                                  worker.is_blacklist ? 'bg-red-100 text-red-600' :
-                                  worker.status === 'left' ? 'bg-orange-100 text-orange-700' :
-                                  worker.status === 'archived' ? 'bg-[var(--color-muted)] text-[var(--color-text-2)]' :
-                                  'bg-green-100 text-green-700'
-                                }`}>
+                                <StatusBadge
+                                  tone={
+                                    worker.is_blacklist
+                                      ? 'danger'
+                                      : worker.status === 'left'
+                                        ? 'warning'
+                                        : worker.status === 'archived'
+                                          ? 'neutral'
+                                          : 'success'
+                                  }
+                                >
                                   {worker.is_blacklist ? '黑名单' : worker.status === 'left' ? '退场' : worker.status === 'archived' ? '已归档' : '在场'}
-                                </span>
+                                </StatusBadge>
                               </div>
                               <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
                                 <div className="rounded-md bg-[var(--color-muted)] p-2">
@@ -1448,9 +1459,9 @@ export default function WorkerRosterPage() {
                     <div className="flex items-center gap-2">
                       <Building2 className="w-4 h-4" style={{ color: 'var(--color-primary)' }} />
                       <span className="text-sm">{a.project_name}</span>
-                      <span className={`text-xs px-1.5 py-0.5 rounded ${a.status === 'active' ? 'bg-green-50 text-green-600' : 'bg-[var(--color-muted)] text-[var(--color-text-3)]'}`}>
+                      <StatusBadge tone={a.status === 'active' ? 'success' : 'neutral'}>
                         {a.status === 'active' ? '在项目中' : '已退场'}
-                      </span>
+                      </StatusBadge>
                     </div>
                     {a.status === 'active' && (
                       <Button size="sm" variant="ghost" onClick={() => handleLeaveAssignment(a.id)} className="h-6 px-2 text-xs" style={{ color: '#F53F3F' }}>
@@ -1522,11 +1533,9 @@ export default function WorkerRosterPage() {
                       </span>
                     )}
                   </div>
-                  <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs ${
-                    project.status === 'left' ? 'bg-orange-100 text-orange-700' : 'bg-green-100 text-green-700'
-                  }`}>
+                  <StatusBadge tone={project.status === 'left' ? 'warning' : 'success'}>
                     {project.status === 'left' ? '退场' : '在场'}
-                  </span>
+                  </StatusBadge>
                 </Link>
               );
             })}

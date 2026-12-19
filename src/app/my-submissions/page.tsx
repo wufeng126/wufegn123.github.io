@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, CheckCircle2, Clock3, FileText, RefreshCw, Send, Trash2, XCircle } from 'lucide-react';
 import { useConfirm } from '@/hooks/use-confirm';
+import { StatusBadge, type StatusTone } from '@/components/ui/design-system';
 
 type ReportRow = {
   id: number;
@@ -38,20 +39,20 @@ type SettlementRow = {
   team_groups?: { name?: string | null } | Array<{ name?: string | null }> | null;
 };
 
-const REPORT_STATUS: Record<string, { label: string; className: string; step: number }> = {
-  draft: { label: '填写中', className: 'bg-[var(--color-muted)] text-[var(--color-text-2)]', step: 1 },
-  rejected: { label: '已驳回', className: 'bg-red-50 text-red-600', step: 1 },
-  pending_manager: { label: '待项目经理补充', className: 'bg-amber-50 text-amber-700', step: 2 },
-  pending_boss: { label: '待老板审批', className: 'bg-blue-50 text-blue-700', step: 3 },
-  approved: { label: '已通过', className: 'bg-emerald-50 text-emerald-700', step: 4 },
+const REPORT_STATUS: Record<string, { label: string; tone: StatusTone; step: number }> = {
+  draft: { label: '填写中', tone: 'neutral', step: 1 },
+  rejected: { label: '已驳回', tone: 'danger', step: 1 },
+  pending_manager: { label: '待项目经理补充', tone: 'warning', step: 2 },
+  pending_boss: { label: '待老板审批', tone: 'info', step: 3 },
+  approved: { label: '已通过', tone: 'success', step: 4 },
 };
 
-const SETTLEMENT_STATUS: Record<string, { label: string; className: string }> = {
-  draft: { label: '草稿', className: 'bg-[var(--color-muted)] text-[var(--color-text-2)]' },
-  pending: { label: '待审批', className: 'bg-amber-50 text-amber-700' },
-  reviewed: { label: '已通过', className: 'bg-emerald-50 text-emerald-700' },
-  confirmed: { label: '已通过', className: 'bg-emerald-50 text-emerald-700' },
-  rejected: { label: '已驳回', className: 'bg-red-50 text-red-600' },
+const SETTLEMENT_STATUS: Record<string, { label: string; tone: StatusTone }> = {
+  draft: { label: '草稿', tone: 'neutral' },
+  pending: { label: '待审批', tone: 'warning' },
+  reviewed: { label: '已通过', tone: 'success' },
+  confirmed: { label: '已通过', tone: 'success' },
+  rejected: { label: '已驳回', tone: 'danger' },
 };
 
 function formatTime(value?: string | null): string {
@@ -429,7 +430,7 @@ export default function MySubmissionsPage() {
                           {row.project_name || (row.project_scope === 'all' ? '全公司' : `项目 #${row.project_scope}`)}
                         </span>
                       </div>
-                      <span className={`rounded-md px-2 py-0.5 text-xs font-medium ${meta.className}`}>{meta.label}</span>
+                      <StatusBadge tone={meta.tone}>{meta.label}</StatusBadge>
                     </div>
                     {row.status === 'pending_manager' ? (
                       <p className="mt-2 text-xs text-[#874D00]">审批流程已取消：这份月报可直接点「直接归档」入档并打印。</p>
@@ -442,16 +443,10 @@ export default function MySubmissionsPage() {
                         return (
                           <div key={label} className="flex items-center gap-2">
                             {index > 0 && <span className={`h-px w-5 ${done || current ? 'bg-[var(--color-primary)]' : 'bg-[var(--border)]'}`} />}
-                            <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 ${
-                              done
-                                ? 'bg-emerald-50 text-emerald-700'
-                                : current
-                                  ? 'bg-[var(--color-accent)] font-medium text-[var(--color-primary)]'
-                                  : 'bg-[var(--color-muted)] text-[var(--color-text-3)]'
-                            }`}>
+                            <StatusBadge tone={done ? 'success' : current ? 'info' : 'neutral'}>
                               {done ? <CheckCircle2 className="h-3 w-3" /> : current ? <Clock3 className="h-3 w-3" /> : null}
                               {label}
-                            </span>
+                            </StatusBadge>
                           </div>
                         );
                       })}
@@ -534,7 +529,7 @@ export default function MySubmissionsPage() {
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className={`rounded-md px-2 py-0.5 text-xs font-medium ${meta.className}`}>{meta.label}</span>
+                      <StatusBadge tone={meta.tone}>{meta.label}</StatusBadge>
                       <Link href={`/team-management/settlements/${row.id}`} className="text-xs text-[var(--color-primary)] hover:underline">
                         查看
                       </Link>

@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import * as XLSX from 'xlsx';
 import { useConfirm } from '@/hooks/use-confirm';
+import { StatusBadge } from '@/components/ui/design-system';
 
 // ============ 类型定义 ============
 interface Supplier {
@@ -938,17 +939,18 @@ export default function SettlementPage() {
                           : <span title="未审核不计入合同累计" className="text-muted-foreground">—</span>}
                       </TableCell>
                       <TableCell className="text-center">
-                        <span
-                          className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium ${
+                        <StatusBadge
+                          tone={
                             isVoidedSettlement(s.status)
-                              ? 'bg-[var(--color-muted)] text-[var(--color-text-3)] line-through'
+                              ? 'neutral'
                               : isReviewedSettlement(s.status)
-                                ? 'bg-emerald-50 text-emerald-700'
-                                : 'bg-amber-50 text-amber-700'
-                          }`}
+                                ? 'success'
+                                : 'warning'
+                          }
+                          className={isVoidedSettlement(s.status) ? 'line-through' : undefined}
                         >
                           {isVoidedSettlement(s.status) ? '已作废' : isReviewedSettlement(s.status) ? '已审核' : '待审核'}
-                        </span>
+                        </StatusBadge>
                       </TableCell>
                       <TableCell className="text-center">
                         <div className="flex items-center justify-center gap-0.5">
@@ -1025,17 +1027,18 @@ export default function SettlementPage() {
                     </div>
                   </div>
                   <div className="mt-3 flex items-center justify-between gap-2 border-t border-[var(--border)] pt-3">
-                    <span
-                      className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium ${
+                    <StatusBadge
+                      tone={
                         isVoidedSettlement(s.status)
-                          ? 'bg-[var(--color-muted)] text-[var(--color-text-3)] line-through'
+                          ? 'neutral'
                           : isReviewedSettlement(s.status)
-                            ? 'bg-emerald-50 text-emerald-700'
-                            : 'bg-amber-50 text-amber-700'
-                      }`}
+                            ? 'success'
+                            : 'warning'
+                      }
+                      className={isVoidedSettlement(s.status) ? 'line-through' : undefined}
                     >
                       {isVoidedSettlement(s.status) ? '已作废' : isReviewedSettlement(s.status) ? '已审核' : '待审核'}
-                    </span>
+                    </StatusBadge>
                     <div className="flex items-center gap-1">
                       
                       <Button
@@ -1071,17 +1074,18 @@ export default function SettlementPage() {
                       <Badge variant={selectedSettlement.settlement_type === 'final' ? 'default' : 'secondary'}>
                         {selectedSettlement.settlement_type === 'progress' ? '进度结算' : '总结算'}
                       </Badge>
-                      <span
-                        className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium ${
+                      <StatusBadge
+                        tone={
                           isVoidedSettlement(selectedSettlement.status)
-                            ? 'bg-[var(--color-muted)] text-[var(--color-text-3)] line-through'
+                            ? 'neutral'
                             : isReviewedSettlement(selectedSettlement.status)
-                              ? 'bg-emerald-50 text-emerald-700'
-                              : 'bg-amber-50 text-amber-700'
-                        }`}
+                              ? 'success'
+                              : 'warning'
+                        }
+                        className={isVoidedSettlement(selectedSettlement.status) ? 'line-through' : undefined}
                       >
                         {isVoidedSettlement(selectedSettlement.status) ? '已作废' : isReviewedSettlement(selectedSettlement.status) ? '已审核' : '待审核'}
-                      </span>
+                      </StatusBadge>
                     </div>
                     <div className="mt-2 text-sm text-[var(--color-text-2)]">
                       {getProjectName(selectedSettlement)} / {selectedSettlement.supplier_name || '-'}

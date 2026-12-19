@@ -27,7 +27,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { toast } from 'sonner';
 import { Search, Plus, Edit, Trash2, FileText, Wallet } from 'lucide-react';
 import { useConfirm } from '@/hooks/use-confirm';
-import { StatCard } from '@/components/ui/design-system';
+import { StatCard, StatusBadge } from '@/components/ui/design-system';
 
 interface Supplier {
   id: number;
@@ -535,9 +535,9 @@ export default function SupplierRosterPage() {
                           <div className="text-xs text-muted-foreground">{supplier.phone || '-'}</div>
                         </TableCell>
                         <TableCell>
-                          <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ${supplier.has_contract ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}`}>
+                          <StatusBadge tone={supplier.has_contract ? 'success' : 'warning'}>
                             {supplier.has_contract ? '已签合同' : '待签合同'}
-                          </span>
+                          </StatusBadge>
                         </TableCell>
                         <TableCell className="text-right">
                           <div className="flex justify-end gap-1">
@@ -579,9 +579,9 @@ export default function SupplierRosterPage() {
                     <div className="mt-3 flex items-center justify-between rounded-md bg-[var(--color-muted)] px-3 py-2 text-xs">
                       <span className="text-muted-foreground">合同状态</span>
                       {supplier.has_contract ? (
-                        <span className="inline-flex items-center rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">已签合同</span>
+                        <StatusBadge tone="success">已签合同</StatusBadge>
                       ) : (
-                        <span className="inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700">待签合同</span>
+                        <StatusBadge tone="warning">待签合同</StatusBadge>
                       )}
                     </div>
                     <div className="mt-3 grid grid-cols-4 gap-2 border-t border-[var(--border)] pt-3">

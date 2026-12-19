@@ -319,6 +319,21 @@ function TabButton({
 /** 风险池功能开关：暂停使用，需要恢复时改成 true */
 const RISK_POOL_ENABLED = false;
 
+/** 骨架占位：加载时用真实的骨架块替代整行“加载中…”文字，避免页面跳动。 */
+function SkeletonBar({ className = "" }: { className?: string }) {
+  return <div aria-hidden="true" className={`animate-pulse rounded bg-[var(--color-muted)] ${className}`} />;
+}
+
+function SkeletonLines({ rows = 3 }: { rows?: number }) {
+  return (
+    <div className="space-y-3" role="status" aria-label="加载中">
+      {Array.from({ length: rows }).map((_, i) => (
+        <SkeletonBar key={i} className="h-4 w-full" />
+      ))}
+    </div>
+  );
+}
+
 export default function ConstructionLogsClient() {
   const { user, isSuperAdmin } = usePermission();
   const canManageSubmitters = useMemo(() => {
@@ -846,7 +861,7 @@ export default function ConstructionLogsClient() {
             </section>
 
             {riskLoading ? (
-              <div className="rounded-xl border border-[var(--border)] bg-white p-8 text-center text-sm text-[var(--color-text-3)]">加载中...</div>
+              <div className="rounded-xl border border-[var(--border)] bg-white p-8"><SkeletonLines rows={4} /></div>
             ) : risks.length === 0 ? (
               <div className="rounded-xl border border-[var(--border)] bg-white p-8 text-center text-sm text-[var(--color-text-3)]">暂无符合条件的风险记录</div>
             ) : filteredRisks.length === 0 ? (
@@ -956,7 +971,11 @@ export default function ConstructionLogsClient() {
                   </thead>
                   <tbody>
                     {loading ? (
-                      <tr><td colSpan={6} className="py-8 text-center text-[var(--color-text-3)]">加载中...</td></tr>
+                      Array.from({ length: 4 }).map((_, i) => (
+                        <tr key={`sk-${i}`} className="border-t border-[var(--border)]">
+                          <td colSpan={6} className="px-4 py-3"><SkeletonBar className="h-4 w-full" /></td>
+                        </tr>
+                      ))
                     ) : projectStats.length === 0 ? (
                       <tr><td colSpan={6} className="py-8 text-center text-[var(--color-text-3)]">本月暂无项目提交记录</td></tr>
                     ) : projectStats.map(item => (
@@ -978,7 +997,7 @@ export default function ConstructionLogsClient() {
               </div>
               <div className="divide-y divide-[var(--border)] md:hidden">
                 {loading ? (
-                  <div className="p-6 text-center text-sm text-[var(--color-text-3)]">加载中...</div>
+                  <div className="p-6"><SkeletonLines rows={4} /></div>
                 ) : projectStats.length === 0 ? (
                   <div className="p-6 text-center text-sm text-[var(--color-text-3)]">本月暂无项目提交记录</div>
                 ) : projectStats.map(item => (
@@ -1024,7 +1043,11 @@ export default function ConstructionLogsClient() {
                   </thead>
                   <tbody>
                     {loading ? (
-                      <tr><td colSpan={8} className="py-8 text-center text-[var(--color-text-3)]">加载中...</td></tr>
+                      Array.from({ length: 4 }).map((_, i) => (
+                        <tr key={`sk-${i}`} className="border-t border-[var(--border)]">
+                          <td colSpan={8} className="px-4 py-3"><SkeletonBar className="h-4 w-full" /></td>
+                        </tr>
+                      ))
                     ) : stats.length === 0 ? (
                       <tr><td colSpan={8} className="py-8 text-center text-[var(--color-text-3)]">本月暂无提交记录</td></tr>
                     ) : stats.map((item, index) => {
@@ -1062,7 +1085,7 @@ export default function ConstructionLogsClient() {
               </div>
               <div className="divide-y divide-[var(--border)] md:hidden">
                 {loading ? (
-                  <div className="p-6 text-center text-sm text-[var(--color-text-3)]">加载中...</div>
+                  <div className="p-6"><SkeletonLines rows={4} /></div>
                 ) : stats.length === 0 ? (
                   <div className="p-6 text-center text-sm text-[var(--color-text-3)]">本月暂无提交记录</div>
                 ) : stats.map((item, index) => {
@@ -1170,7 +1193,7 @@ export default function ConstructionLogsClient() {
               </div>
             </section>
             {loading ? (
-              <div className="rounded-xl border border-[var(--border)] bg-white p-8 text-center text-sm text-[var(--color-text-3)]">加载中...</div>
+              <div className="rounded-xl border border-[var(--border)] bg-white p-8"><SkeletonLines rows={4} /></div>
             ) : logs.length === 0 ? (
               <div className="rounded-xl border border-[var(--border)] bg-white p-8 text-center text-sm text-[var(--color-text-3)]">暂无日志记录</div>
             ) : filteredLogs.length === 0 ? (
