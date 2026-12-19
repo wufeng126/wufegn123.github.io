@@ -880,7 +880,7 @@ export default function PaymentsPage() {
               ))
             )}
           </div>
-          <div className="hidden overflow-x-auto md:block">
+          <div className="hidden table-sticky max-h-[68vh] overflow-auto md:block">
             <Table className="min-w-[1100px]">
               <TableHeader>
                 <TableRow>

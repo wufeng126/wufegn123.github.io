@@ -817,7 +817,7 @@ export default function WorkerSalariesPage() {
         <Card className={`transition-all duration-500 delay-100 ${showContent ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'}`}>
           <CardContent className="pt-5">
             <h3 className="text-base font-semibold mb-4" style={{ color: 'var(--foreground)' }}>项目工资汇总</h3>
-            <div className="hidden md:block overflow-x-auto">
+            <div className="hidden md:block table-sticky max-h-[68vh] overflow-auto">
               <Table className="zebra-table">
               <TableHeader>
                   <TableRow>

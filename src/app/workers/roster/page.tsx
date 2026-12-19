@@ -1223,7 +1223,7 @@ export default function WorkerRosterPage() {
                       {/* 项目内明细表格 */}
                       {!isCollapsed && (
                         <>
-                        <div className="hidden overflow-x-auto max-h-[500px] overflow-y-auto md:block">
+                        <div className="table-sticky hidden overflow-x-auto max-h-[500px] overflow-y-auto md:block">
                           <Table className="zebra-table">
                             <TableHeader className="sticky top-0 z-10" style={{ background: 'var(--color-muted)' }}>
                               <TableRow style={{ background: 'var(--color-muted)', borderBottom: '1px solid var(--border)' }}>

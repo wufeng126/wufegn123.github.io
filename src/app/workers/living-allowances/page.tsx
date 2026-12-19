@@ -863,7 +863,7 @@ export default function LivingAllowancesPage() {
                 <CardDescription>待扣记录会在对应月份工资表保存或导入后自动进入预支款。</CardDescription>
               </CardHeader>
               <CardContent className="px-0">
-                <div className="hidden overflow-x-auto lg:block">
+                <div className="hidden table-sticky max-h-[68vh] overflow-auto lg:block">
                   <Table>
                     <TableHeader>
                       <TableRow>

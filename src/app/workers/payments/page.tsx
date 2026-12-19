@@ -1003,7 +1003,7 @@ export default function WorkerPaymentsPage() {
                               {/* 展开的明细表格 */}
                               {batchExpanded && (
                                 <div style={{ background: 'var(--color-muted)' }}>
-                                  <div className="hidden overflow-x-auto md:block">
+                                  <div className="hidden table-sticky max-h-[68vh] overflow-auto md:block">
                                   <Table>
                                     <TableHeader>
                                       <TableRow style={{ background: 'var(--color-muted)', borderBottom: '1px solid #E5E6EB' }}>

@@ -2665,7 +2665,7 @@ function WorkItemsContent() {
           </div>
         </div>
 
-        <div className="hidden overflow-x-auto lg:block">
+        <div className="hidden table-sticky max-h-[68vh] overflow-auto lg:block">
           <Table className="min-w-[980px]">
             <TableHeader>
               <TableRow className="bg-[var(--color-muted)]">

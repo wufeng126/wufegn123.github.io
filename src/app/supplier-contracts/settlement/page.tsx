@@ -1145,7 +1145,7 @@ export default function SettlementPage() {
                     </Button>
                   </div>
                 </div>
-                <div className="overflow-x-auto rounded-lg border border-[var(--border)]">
+                <div className="table-sticky max-h-[68vh] overflow-auto rounded-lg border border-[var(--border)]">
                   <Table>
                     <TableHeader>
                       <TableRow>

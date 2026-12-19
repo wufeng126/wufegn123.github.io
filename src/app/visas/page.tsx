@@ -1523,7 +1523,7 @@ export default function VisasPage() {
 
           {/* 列表区域 */}
           <CardContent className="p-0">
-            <div className="hidden overflow-x-auto md:block">
+            <div className="hidden table-sticky max-h-[68vh] overflow-auto md:block">
             <Table className="min-w-[1080px]">
               <TableHeader>
                 <TableRow style={{ background: 'var(--color-muted)' }}>

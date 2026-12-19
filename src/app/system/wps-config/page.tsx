@@ -1126,7 +1126,7 @@ export default function WpsConfigPage() {
           </div>
         </CardHeader>
         <CardContent>
-          <div className="hidden overflow-x-auto rounded-md border md:block">
+          <div className="hidden table-sticky max-h-[68vh] overflow-auto rounded-md border md:block">
             <Table>
               <TableHeader>
                 <TableRow>

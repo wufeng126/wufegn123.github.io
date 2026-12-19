@@ -598,7 +598,7 @@ export default function ClientPaymentsPage() {
             <div className="text-center py-8 text-[var(--color-text-3)]">加载中...</div>
           ) : payments.length > 0 ? (
             <>
-              <div className="hidden md:block overflow-x-auto">
+              <div className="hidden md:block table-sticky max-h-[68vh] overflow-auto">
                 <Table className="zebra-table min-w-[860px]">
                   <TableHeader>
                     <TableRow>

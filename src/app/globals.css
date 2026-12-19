@@ -2039,6 +2039,19 @@ html { font-variant-numeric: tabular-nums; }
 .table-sticky thead th {
   box-shadow: inset 0 -1px 0 var(--border, #E8EAED);
 }
+/* Table 组件内层容器自带 overflow-x-auto，会成为粘性表头的滚动参照，
+   导致外层 .table-sticky 的 max-h 滚动不生效；在 sticky 场景下让内层让位给外层滚动。 */
+.table-sticky [data-slot="table-container"] {
+  overflow: visible !important;
+  max-height: none !important;
+}
+.table-sticky thead th,
+.table-sticky [data-slot="table-head"] {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  background: var(--card, #fff);
+}
 
 /* 3) 数字统一等宽（金额列可加 .num 右对齐 + 等宽） */
 .num {

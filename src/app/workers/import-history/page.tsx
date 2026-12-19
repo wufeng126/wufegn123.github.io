@@ -204,7 +204,7 @@ export default function ImportHistoryPage() {
               </div>
             ) : history.length > 0 ? (
               <>
-              <div className="hidden overflow-x-auto md:block">
+              <div className="hidden table-sticky max-h-[68vh] overflow-auto md:block">
                 <Table>
                   <TableHeader>
                     <TableRow style={{ background: '#F7F8FA', borderBottom: '1px solid #E5E6EB' }}>
