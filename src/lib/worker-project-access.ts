@@ -1,4 +1,9 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { fetchAllRows } from '@/lib/fetch-all-rows';
+
+// 花名册人数已超过 1000。Supabase/PostgREST 单次查询默认只返回 1000 行且不报错，
+// 这里按 id 分块 + 分页取全量，避免大项目的工人被静默截断后误判为"不在花名册"。
+const WORKER_ID_CHUNK_SIZE = 200;
 
 type WorkerRow = {
   id?: unknown;
@@ -40,6 +45,12 @@ function uniquePositiveIds(values: unknown[]) {
   ));
 }
 
+function chunkIds(ids: number[], size: number): number[][] {
+  const chunks: number[][] = [];
+  for (let i = 0; i < ids.length; i += size) chunks.push(ids.slice(i, i + size));
+  return chunks;
+}
+
 /**
  * 返回工人与项目的历史归属关系。
  *
@@ -54,41 +65,44 @@ export async function getWorkerProjectRelations(
   const relations = new Map<number, Set<number>>();
   if (ids.length === 0) return relations;
 
-  const { data: workers, error: workersError } = await client
-    .from('workers')
-    .select('id, project_id')
-    .in('id', ids);
-
-  if (workersError) throw new Error(`查询工人归属失败: ${workersError.message}`);
-
-  (workers || []).forEach((worker: WorkerRow) => {
-    const workerId = normalizePositiveId(worker.id);
-    if (!workerId) return;
-    const projectId = normalizePositiveId(worker.project_id);
-    relations.set(workerId, projectId ? new Set([projectId]) : new Set());
-  });
+  const idChunks = chunkIds(ids, WORKER_ID_CHUNK_SIZE);
+  for (const chunk of idChunks) {
+    let workers: WorkerRow[] = [];
+    try {
+      workers = await fetchAllRows<WorkerRow>((from, to) =>
+        client.from('workers').select('id, project_id').in('id', chunk).order('id').range(from, to));
+    } catch (error) {
+      throw new Error(`查询工人归属失败: ${error instanceof Error ? error.message : String(error)}`);
+    }
+    workers.forEach((worker: WorkerRow) => {
+      const workerId = normalizePositiveId(worker.id);
+      if (!workerId) return;
+      const projectId = normalizePositiveId(worker.project_id);
+      relations.set(workerId, projectId ? new Set([projectId]) : new Set());
+    });
+  }
 
   try {
-    const { data: assignments, error: assignmentsError } = await client
-      .from('worker_assignments')
-      .select('worker_id, project_id')
-      .in('worker_id', ids);
-
-    if (assignmentsError) {
-      if (!isMissingAssignmentsTable(assignmentsError)) {
-        throw new Error(`查询工人项目分配失败: ${assignmentsError.message}`);
+    for (const chunk of idChunks) {
+      let assignments: AssignmentRow[] = [];
+      try {
+        assignments = await fetchAllRows<AssignmentRow>((from, to) =>
+          client.from('worker_assignments').select('worker_id, project_id').in('worker_id', chunk).order('id').range(from, to));
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        if (isMissingAssignmentsTable({ message })) return relations;
+        throw new Error(`查询工人项目分配失败: ${message}`);
       }
-      return relations;
-    }
 
-    (assignments || []).forEach((assignment: AssignmentRow) => {
-      const workerId = normalizePositiveId(assignment.worker_id);
-      const projectId = normalizePositiveId(assignment.project_id);
-      if (!workerId || !projectId) return;
-      const projectIds = relations.get(workerId) || new Set<number>();
-      projectIds.add(projectId);
-      relations.set(workerId, projectIds);
-    });
+      assignments.forEach((assignment: AssignmentRow) => {
+        const workerId = normalizePositiveId(assignment.worker_id);
+        const projectId = normalizePositiveId(assignment.project_id);
+        if (!workerId || !projectId) return;
+        const projectIds = relations.get(workerId) || new Set<number>();
+        projectIds.add(projectId);
+        relations.set(workerId, projectIds);
+      });
+    }
   } catch (error) {
     if (isMissingAssignmentsTable(error as { message?: string; code?: string })) {
       return relations;
@@ -111,4 +125,3 @@ export async function workerBelongsToProject(
   const relations = await getWorkerProjectRelations(client, [normalizedWorkerId]);
   return relations.get(normalizedWorkerId)?.has(normalizedProjectId) === true;
 }
-

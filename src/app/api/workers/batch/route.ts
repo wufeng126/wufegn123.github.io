@@ -5,6 +5,9 @@ import { requireApiWritePermission } from '@/lib/api-auth';
 import { getAccessibleProjectIds } from '@/lib/api-project-access';
 import { syncWorkerProjectAssignment, syncWorkerProjectAssignments } from '@/lib/worker-assignment-sync';
 import { ensureWorkerPerson } from '@/lib/person-service';
+import { isMaterialWarehouseProject } from '@/lib/material-warehouse-project';
+import { isPublicLogProject } from '@/lib/public-log-project';
+import { fetchAllRows } from '@/lib/fetch-all-rows';
 
 // 方案A：批量归入人员主档（同一人跨项目共享一个 person），静默失败不影响主流程
 async function backfillWorkerPersons(client: any, workers: Array<{ id: number; name: string; id_card?: string | null; phone?: string | null; bank_card?: string | null; project_id?: number | null; is_blacklist?: boolean | null; remark?: string | null; entry_date?: string | null }>) {
@@ -112,7 +115,9 @@ export async function POST(request: NextRequest) {
       if (projectQueryError) {
         throw new Error(`查询项目失败，已停止导入: ${projectQueryError.message}`);
       }
-      projectList = (data || []) as Array<{ id: number; name: string }>;
+      // 库房 / 公司公共项目/非项目日志 不属于业务项目，不能承接花名册人员
+      projectList = ((data || []) as Array<{ id: number; name: string; project_type?: string | null }>)
+        .filter((p) => !isMaterialWarehouseProject(p) && !isPublicLogProject(p));
     }
 
     const projectIdByName = new Map<string, number>();
@@ -120,6 +125,12 @@ export async function POST(request: NextRequest) {
       for (const p of projectList) {
         projectIdByName.set(String(p.name).trim(), p.id);
       }
+    }
+    if (defaultProjectId !== null && !projectList.some((p) => Number(p.id) === defaultProjectId)) {
+      return NextResponse.json(
+        { success: false, error: '默认项目不存在或不是可分配人员的业务项目，请重新选择' },
+        { status: 400 },
+      );
     }
 
     const resolveProjectId = (worker: any) => {
@@ -165,6 +176,19 @@ export async function POST(request: NextRequest) {
         continue;
       }
 
+      const resolvedProjectId = resolveProjectId(w);
+      if (!Number.isInteger(resolvedProjectId) || Number(resolvedProjectId) <= 0) {
+        stats.errors++;
+        stats.errorDetails.push({
+          row,
+          name: w.name.trim(),
+          reason: w.project_name?.trim()
+            ? `项目名称"${w.project_name.trim()}"未找到匹配的项目，请核对（须填写花名册中已有的项目名称，或在导入窗口选择默认项目）`
+            : '未填写所属项目（"所属项目"列为空且未选择默认项目），无法导入',
+        });
+        continue;
+      }
+
       validData.push({
         row,
         data: {
@@ -174,7 +198,7 @@ export async function POST(request: NextRequest) {
           phone: w.phone?.trim() || null,
           bank_card: w.bank_card?.trim() || null,
           entry_date: w.entry_date?.trim() || null,
-          project_id: resolveProjectId(w),
+          project_id: resolvedProjectId,
         },
         id_card_upper: w.id_card?.trim().toUpperCase() || null,
       });
@@ -249,37 +273,20 @@ export async function POST(request: NextRequest) {
       const workerColumns = 'id, name, id_card, phone, project_id';
       const existingWorkers: any[] = [];
 
-      if (accessibleProjectIds === null) {
-        const { data, error: queryError } = await client
-          .from('workers')
-          .select(workerColumns)
-          .in('id_card', idCardsToCheck);
-        if (queryError) {
-          throw new Error(`查询已有工人失败，已停止导入: ${queryError.message}`);
-        }
-        existingWorkers.push(...(data || []));
-      } else {
-        if (accessibleProjectIds.length > 0) {
-          const { data, error: queryError } = await client
-            .from('workers')
-            .select(workerColumns)
-            .in('id_card', idCardsToCheck)
-            .in('project_id', accessibleProjectIds);
-          if (queryError) {
-            throw new Error(`查询已有工人失败，已停止导入: ${queryError.message}`);
+      try {
+        if (accessibleProjectIds === null) {
+          existingWorkers.push(...await fetchAllRows<any>((from, to) =>
+            client.from('workers').select(workerColumns).in('id_card', idCardsToCheck).order('id').range(from, to)));
+        } else {
+          if (accessibleProjectIds.length > 0) {
+            existingWorkers.push(...await fetchAllRows<any>((from, to) =>
+              client.from('workers').select(workerColumns).in('id_card', idCardsToCheck).in('project_id', accessibleProjectIds).order('id').range(from, to)));
           }
-          existingWorkers.push(...(data || []));
+          existingWorkers.push(...await fetchAllRows<any>((from, to) =>
+            client.from('workers').select(workerColumns).in('id_card', idCardsToCheck).is('project_id', null).order('id').range(from, to)));
         }
-
-        const { data: unassignedWorkers, error: unassignedQueryError } = await client
-          .from('workers')
-          .select(workerColumns)
-          .in('id_card', idCardsToCheck)
-          .is('project_id', null);
-        if (unassignedQueryError) {
-          throw new Error(`查询未分配工人失败，已停止导入: ${unassignedQueryError.message}`);
-        }
-        existingWorkers.push(...(unassignedWorkers || []));
+      } catch (queryError) {
+        throw new Error(`查询已有工人失败，已停止导入: ${queryError instanceof Error ? queryError.message : '查询失败'}`);
       }
 
       for (const w of existingWorkers) {
@@ -318,14 +325,21 @@ export async function POST(request: NextRequest) {
         const projectIds = Array.from(new Set(noIdItems.map((item) => Number(item.data.project_id)).filter(Boolean)));
         const names = Array.from(new Set(noIdItems.map((item) => String(item.data.name || '').trim()).filter(Boolean)));
         if (projectIds.length > 0 && names.length > 0) {
-          const { data: existingRows } = await client
-            .from('workers')
-            .select('id, name, project_id, id_card')
-            .in('project_id', projectIds)
-            .in('name', names);
-          (existingRows || []).forEach((row: { project_id?: unknown; name?: unknown }) => {
-            existingNameKeySet.add(`${Number(row.project_id)}|${String(row.name || '').trim()}`);
-          });
+          // 分块 + 分页：无身份证的工人按「项目+姓名」查重，不能让 1000 行上限或超长 IN 条件漏判
+          for (let i = 0; i < names.length; i += 50) {
+            const nameChunk = names.slice(i, i + 50);
+            const existingRows = await fetchAllRows<{ project_id?: unknown; name?: unknown }>((from, to) =>
+              client
+                .from('workers')
+                .select('id, name, project_id, id_card')
+                .in('project_id', projectIds)
+                .in('name', nameChunk)
+                .order('id')
+                .range(from, to));
+            existingRows.forEach((row) => {
+              existingNameKeySet.add(`${Number(row.project_id)}|${String(row.name || '').trim()}`);
+            });
+          }
         }
       }
     }

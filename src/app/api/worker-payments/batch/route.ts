@@ -8,6 +8,7 @@ import { insertWithSequenceFix, auditLog } from '@/lib/audit-log';
 import { pushBusinessNotification } from '@/lib/business-notification';
 import { SALARY_PAYMENT_TOLERANCE, syncSalaryPaymentStatus } from '@/lib/business-logic';
 import { syncWorkerProjectAssignment } from '@/lib/worker-assignment-sync';
+import { ensureWorkerPerson } from '@/lib/person-service';
 import { requireApiWritePermission } from '@/lib/api-auth';
 import { getAccessibleProjectIds } from '@/lib/api-project-access';
 import { getWorkerProjectRelations } from '@/lib/worker-project-access';
@@ -148,7 +149,8 @@ function duplicatePaymentKey(params: {
   return [
     normalizeText(params.workerName),
     normalizeText(params.projectName),
-    normalizeText(params.yearMonth),
+    // 月份统一按 YYYY-MM 比较，兼容历史数据里的 2026-05-01 / 2026-05 两种写法
+    normalizeText(params.yearMonth).replace(/\//g, '-').slice(0, 7),
     parseAmount(params.amount).toFixed(2),
   ].join('|');
 }
@@ -274,8 +276,10 @@ async function analyzeRows(
     throw new ImportValidationError(`缺少必要列：${missingCols.join('、')}。当前表头：${headers.join('、')}`);
   }
 
-  const [{ data: workersData, error: workersError }, projectsResult] = await Promise.all([
-    client.from('workers').select('id, name, id_card'),
+  // 花名册人数已超 1000，必须分页取全量；否则后面的人会被误报"不在花名册"并自动重复建档。
+  const [workersData, projectsResult] = await Promise.all([
+    fetchAllRows<any>((from, to) =>
+      client.from('workers').select('id, name, id_card').order('id').range(from, to)),
     (() => {
       let query = client.from('projects').select('id, name');
       if (accessibleProjectIds !== null) {
@@ -285,9 +289,6 @@ async function analyzeRows(
     })(),
   ]);
 
-  if (workersError) {
-    throw new Error(`查询工人档案失败：${workersError.message}`);
-  }
   if (projectsResult.error) {
     throw new Error(`查询项目列表失败：${projectsResult.error.message}`);
   }
@@ -404,15 +405,14 @@ async function analyzeRows(
 
   const existingDuplicateKeys = new Set<string>();
   const projectIds = [...new Set(parsedRows.map(row => row.project_id))];
-  const yearMonths = [...new Set(parsedRows.map(row => row.year_month))];
-  if (projectIds.length > 0 && yearMonths.length > 0) {
+  if (projectIds.length > 0) {
     // 分页取全量：发放记录已超 1000 行，截断会漏判重复导致重复发放
     const existingPayments = await fetchAllRows<any>((from, to) =>
       client
         .from('salary_payments')
         .select('payment_amount, year_month, project_id, workers(name), projects(name)')
         .in('project_id', projectIds)
-        .in('year_month', yearMonths)
+        // 不按 year_month 精确过滤：历史月份可能存成 2026-05-01，需在内存中按 YYYY-MM 比较
         .range(from, to));
 
     existingPayments.forEach((payment: any) => {
@@ -780,7 +780,7 @@ async function validateConfirmRows(
       if (
         Number(salary.worker_id) !== Number(row.worker_id) ||
         Number(salary.project_id) !== row.project_id ||
-        String(salary.year_month) !== row.year_month
+        String(salary.year_month || '').trim().replace(/\//g, '-').slice(0, 7) !== row.year_month
       ) {
         throw new ImportValidationError(`第${row.row}行工资发放信息与工资核算单不一致，批量导入已取消`);
       }
@@ -824,6 +824,13 @@ async function ensureMissingWorkers(
         startDate: null,
       });
     }
+    // 自动创建的工人也要接入 persons 人员主档，否则会脱离人员统一台账、
+    // 后续按身份证号合并/统计时出现"同人不同档"。
+    try {
+      await ensureWorkerPerson(client, worker);
+    } catch (personError) {
+      console.error('[Worker Payments Batch] ensureWorkerPerson failed:', personError);
+    }
   }
 
   return rows.map(row => {
@@ -849,19 +856,21 @@ async function confirmImport(
   const existingBusinessKeys = new Set<string>();
   const existingIdentityKeys = new Set<string>();
   const projectIds = [...new Set(finalRows.map((row) => row.project_id))];
-  const yearMonths = [...new Set(finalRows.map((row) => row.year_month))];
-  const { data: existingPayments, error: existingPaymentsError } = await client
-    .from('salary_payments')
-    .select('worker_id, project_id, year_month, payment_amount, workers(name), projects(name)')
-    .in('project_id', projectIds)
-    .in('year_month', yearMonths);
-  if (existingPaymentsError) {
-    throw new Error(`检查重复工资发放失败：${existingPaymentsError.message}`);
-  }
+  // 按项目分页取全量，月份在内存中按 YYYY-MM 归一比较：
+  // 既能查全超过 1000 条的发放记录，也能识别历史上存成 2026-05-01 的同一月份记录。
+  const existingPayments = projectIds.length > 0
+    ? await fetchAllRows<any>((from, to) =>
+        client
+          .from('salary_payments')
+          .select('worker_id, project_id, year_month, payment_amount, workers(name), projects(name)')
+          .in('project_id', projectIds)
+          .order('id')
+          .range(from, to))
+    : [];
 
   (existingPayments || []).forEach((payment: any) => {
     existingIdentityKeys.add(
-      `${Number(payment.worker_id)}:${Number(payment.project_id)}:${payment.year_month}:${parseAmount(payment.payment_amount).toFixed(2)}`,
+      `${Number(payment.worker_id)}:${Number(payment.project_id)}:${normalizeText(payment.year_month).replace(/\//g, '-').slice(0, 7)}:${parseAmount(payment.payment_amount).toFixed(2)}`,
     );
 
     const workerName = normalizeText(payment.workers?.name);

@@ -5,6 +5,8 @@ import { getCurrentUser, type RequestAuthUser } from '@/lib/auth';
 import { requireApiWritePermission } from '@/lib/api-auth';
 import { insertWithSequenceFix, auditLog } from '@/lib/audit-log';
 import { syncWorkerProjectAssignment } from '@/lib/worker-assignment-sync';
+import { isMaterialWarehouseProjectId } from '@/lib/material-warehouse-project';
+import { isPublicLogProjectId } from '@/lib/public-log-project';
 import { ensureWorkerPerson } from '@/lib/person-service';
 import { getAccessibleProjectIds as getUnifiedAccessibleProjectIds } from '@/lib/api-project-access';
 import { canAccessSensitiveData } from '@/lib/ai-service';
@@ -230,15 +232,30 @@ export async function POST(request: NextRequest) {
     if (!auth.ok) return auth.response;
 
     const body = await request.json();
-    const { name, work_type, id_card, phone, bank_card, project_id, entry_date, team_name, is_blacklist, remark } = body;
+    const { name, work_type, id_card, phone, bank_card, project_id: rawProjectId, entry_date, team_name, is_blacklist, remark } = body;
+    const project_id = Number(rawProjectId);
 
     if (!name) {
       return NextResponse.json({ error: '工人姓名不能为空' }, { status: 400 });
+    }
+    if (!Number.isInteger(project_id) || project_id <= 0) {
+      // 未分配项目的工人不会出现在项目工资核算里，也无法匹配月度工资导入，禁止再产生这类档案
+      return NextResponse.json({ error: '请选择所属项目。工人必须归属到一个项目后才能录入花名册和工资' }, { status: 400 });
     }
 
     // 获取当前用户
     const user = await getCurrentUser();
     const client = getSupabaseClient();
+    if (await isMaterialWarehouseProjectId(client, project_id)) {
+      return NextResponse.json({ error: '「库房」项目仅用于零星材料，不能分配工人' }, { status: 400 });
+    }
+    if (await isPublicLogProjectId(client, project_id)) {
+      return NextResponse.json({ error: '「公司公共项目/非项目日志」仅用于施工日志，不能分配工人' }, { status: 400 });
+    }
+    const { data: projectExists } = await client.from('projects').select('id').eq('id', project_id).maybeSingle();
+    if (!projectExists) {
+      return NextResponse.json({ error: '所属项目不存在或已被删除，请重新选择' }, { status: 400 });
+    }
     
     // 验证用户是否有权限操作该项目的工人
     if (project_id) {
@@ -250,7 +267,7 @@ export async function POST(request: NextRequest) {
     }
 
     // 去重校验：同一项目内不允许存在"姓名相同"或"身份证号相同"的人员
-    if (name && project_id) {
+    if (name) {
       const { data: sameName } = await client
         .from('workers')
         .select('id, name, id_card')
@@ -277,7 +294,7 @@ export async function POST(request: NextRequest) {
         id_card, 
         phone, 
         bank_card,
-        project_id: project_id || null,
+        project_id,
         entry_date: entry_date || null,
         team_name: team_name || null,
         is_blacklist: is_blacklist || false,
@@ -313,7 +330,7 @@ export async function POST(request: NextRequest) {
     }
 
     // 创建对应的项目分配记录
-    if (project_id && worker?.id) {
+    if (worker?.id) {
       await syncWorkerProjectAssignment(client, {
         workerId: worker.id,
         projectId: project_id,

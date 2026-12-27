@@ -4,8 +4,15 @@ import { requirePermission } from '@/lib/api-auth';
 import { apiBadRequest, apiServerError, apiSuccess, getErrorMessage } from '@/lib/api-utils';
 import { auditLog } from '@/lib/audit-log';
 import { fetchAllRows } from '@/lib/fetch-all-rows';
+import { syncAllSalaryPaymentStatus } from '@/lib/business-logic';
+import { normalizeSalaryMonth } from '@/lib/salary-payment-rules';
+import {
+  reconcileSalaryPayments,
+  type SalaryPaymentRowLike,
+  type SalaryRowLike,
+} from '@/lib/salary-reconciliation';
 
-type FixAction = 'dedupe-salary' | 'relink-salary-project' | 'delete-empty-salary';
+type FixAction = 'dedupe-salary' | 'relink-salary-project' | 'delete-empty-salary' | 'recalc-salary-status';
 
 /**
  * POST /api/system/data-health/fix
@@ -13,6 +20,7 @@ type FixAction = 'dedupe-salary' | 'relink-salary-project' | 'delete-empty-salar
  * - dedupe-salary：同工人+同项目+同月重复工资，保留一条，删除没有任何发放记录的重复行
  * - relink-salary-project：工资的 project_id 为空/无效时，按工人当前项目回填
  * - delete-empty-salary：删除"应发=0 且实发=0 且无发放记录"的空工资行
+ * - recalc-salary-status：按发放记录（含未挂工资单发放的均摊）重算全部工资单的发放状态，不改金额
  */
 export async function POST(request: NextRequest) {
   try {
@@ -21,7 +29,7 @@ export async function POST(request: NextRequest) {
 
     const body = await request.json().catch(() => ({}));
     const action = String(body.action || '') as FixAction;
-    if (!['dedupe-salary', 'relink-salary-project', 'delete-empty-salary'].includes(action)) {
+    if (!['dedupe-salary', 'relink-salary-project', 'delete-empty-salary', 'recalc-salary-status'].includes(action)) {
       return apiBadRequest('不支持的修复动作');
     }
 
@@ -37,8 +45,16 @@ export async function POST(request: NextRequest) {
     const paidSalaryIds = new Set<number>();
     for (let i = 0; i < salaryIds.length; i += 200) {
       const chunk = salaryIds.slice(i, i + 200);
-      const { data } = await client.from('salary_payments').select('salary_id').in('salary_id', chunk);
-      (data || []).forEach((row: { salary_id?: unknown }) => paidSalaryIds.add(Number(row.salary_id)));
+      // 必须分页取全量：一个工资单可能有多笔发放，200 个工资单的发放记录很容易超过 1000 行上限，
+      // 截断会把"有发放记录"误判成"没有发放"，导致去重时删掉真正有付款的工资单。
+      const payments = await fetchAllRows<{ salary_id?: unknown }>((from, to) =>
+        client
+          .from('salary_payments')
+          .select('salary_id')
+          .in('salary_id', chunk)
+          .order('id')
+          .range(from, to));
+      payments.forEach((row) => paidSalaryIds.add(Number(row.salary_id)));
     }
 
     const report: Array<{ action: string; detail: string }> = [];
@@ -48,7 +64,7 @@ export async function POST(request: NextRequest) {
     if (action === 'dedupe-salary') {
       const groups = new Map<string, Array<Record<string, unknown>>>();
       salaries.forEach((row) => {
-        const key = `${Number(row.worker_id)}|${Number(row.project_id)}|${String(row.year_month || '')}`;
+        const key = `${Number(row.worker_id)}|${Number(row.project_id)}|${normalizeSalaryMonth(row.year_month)}`;
         const list = groups.get(key) || [];
         list.push(row);
         groups.set(key, list);
@@ -140,6 +156,34 @@ export async function POST(request: NextRequest) {
           report.push({ action: 'delete-empty-salary', detail: `删除金额全为 0 且无发放的工资 ${emptyRows.length} 条` });
         }
       }
+    }
+
+    if (action === 'recalc-salary-status') {
+      const payments = await fetchAllRows<SalaryPaymentRowLike>((from, to) =>
+        client
+          .from('salary_payments')
+          .select('id, salary_id, worker_id, project_id, year_month, payment_amount')
+          .order('id')
+          .range(from, to));
+      const before = reconcileSalaryPayments(salaries as unknown as SalaryRowLike[], payments);
+      const countStale = (list: Record<string, unknown>[], map: ReturnType<typeof reconcileSalaryPayments>) =>
+        list.filter((row) => String(row.payment_status || '').trim().toLowerCase() !== map.get(Number(row.id))?.status).length;
+      const staleBefore = countStale(salaries, before);
+      await syncAllSalaryPaymentStatus();
+      const afterSalaries = await fetchAllRows<Record<string, unknown>>((from, to) =>
+        client
+          .from('worker_salaries')
+          .select('id, worker_id, project_id, year_month, net_pay, payment_status')
+          .order('id')
+          .range(from, to));
+      const after = reconcileSalaryPayments(afterSalaries as unknown as SalaryRowLike[], payments);
+      const staleAfter = countStale(afterSalaries, after);
+      fixed = Math.max(0, staleBefore - staleAfter);
+      skipped = staleAfter;
+      report.push({
+        action: 'recalc-salary-status',
+        detail: `重算前 ${staleBefore} 张工资单状态不一致，重算后剩余 ${staleAfter} 张`,
+      });
     }
 
     await auditLog({

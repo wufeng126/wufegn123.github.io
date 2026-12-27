@@ -3,6 +3,12 @@ import { getSupabaseClient } from '@/storage/database/supabase-client';
 import { requirePermission } from '@/lib/api-auth';
 import { apiServerError, apiSuccess, getErrorMessage } from '@/lib/api-utils';
 import { fetchAllRows } from '@/lib/fetch-all-rows';
+import { normalizeSalaryMonth } from '@/lib/salary-payment-rules';
+import {
+  reconcileSalaryPayments,
+  type SalaryPaymentRowLike,
+  type SalaryRowLike,
+} from '@/lib/salary-reconciliation';
 
 /**
  * GET /api/system/data-health/details?type=salary-dup|salary-orphan|salary-zero
@@ -48,7 +54,7 @@ export async function GET(request: NextRequest) {
     if (type === 'salary-dup') {
       const groups = new Map<string, Array<Record<string, unknown>>>();
       salaries.forEach((row) => {
-        const key = `${Number(row.worker_id)}|${Number(row.project_id)}|${String(row.year_month || '')}`;
+        const key = `${Number(row.worker_id)}|${Number(row.project_id)}|${normalizeSalaryMonth(row.year_month)}`;
         const list = groups.get(key) || [];
         list.push(row);
         groups.set(key, list);
@@ -103,6 +109,32 @@ export async function GET(request: NextRequest) {
           netPay: Number(row.net_pay || 0),
           paymentStatus: String(row.payment_status || ''),
         }));
+      return apiSuccess({ type, rows });
+    }
+
+    if (type === 'salary-status') {
+      const payments = await fetchAllRows<SalaryPaymentRowLike>((from, to) =>
+        client
+          .from('salary_payments')
+          .select('id, salary_id, worker_id, project_id, year_month, payment_amount')
+          .order('id')
+          .range(from, to));
+      const reconciliation = reconcileSalaryPayments(salaries as unknown as SalaryRowLike[], payments);
+      const rows = salaries.flatMap((row) => {
+        const calculated = reconciliation.get(Number(row.id));
+        if (!calculated) return [];
+        const stored = String(row.payment_status || '').trim().toLowerCase();
+        if (stored === calculated.status) return [];
+        return [{
+          id: Number(row.id),
+          workerName: workerNameMap.get(Number(row.worker_id)) || `工人#${row.worker_id}`,
+          projectName: projectNameMap.get(Number(row.project_id)) || (row.project_id ? `项目#${row.project_id}` : '未分配项目'),
+          yearMonth: String(row.year_month || ''),
+          grossPay: Number(row.gross_pay || 0),
+          netPay: Number(row.net_pay || 0),
+          paymentStatus: `${stored || '空'} → ${calculated.status}（已发 ¥${calculated.paidAmount.toFixed(2)}）`,
+        }];
+      });
       return apiSuccess({ type, rows });
     }
 

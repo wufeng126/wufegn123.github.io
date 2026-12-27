@@ -13,7 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Checkbox } from '@/components/ui/checkbox';
 import { Skeleton } from '@/components/ui/skeleton';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, LabelList } from 'recharts';
-import { Plus, Pencil, Trash2, Search, Upload, Download, Users, UserCheck, Filter, HardHat, X, LogOut, UserPlus, Building2, ChevronDown, ChevronUp, History, Database, ArrowRightLeft, RefreshCw } from 'lucide-react';
+import { Plus, Pencil, Trash2, Search, Upload, Download, Users, UserCheck, Filter, HardHat, X, LogOut, UserPlus, Building2, ChevronDown, ChevronUp, History, Database, ArrowRightLeft, RefreshCw, AlertTriangle } from 'lucide-react';
 import { LinkableCell } from '@/components/linkable-cell';
 import WorkerImportDialog from '@/components/worker-import-dialog';
 import { WorkerDataManageDialog } from '@/components/worker-data-manage-dialog';
@@ -132,6 +132,13 @@ export default function WorkerRosterPage() {
   const [collapsedProjects, setCollapsedProjects] = useState<Set<string>>(new Set());
   // 同身份证多项目弹窗
   const [multiProjectWorker, setMultiProjectWorker] = useState<Worker | null>(null);
+
+  // 未分配项目的工人：无法导入月度工资、也不在任何项目统计里，需要在花名册里给出明确提示
+  const unassignedStats = useMemo(() => {
+    const list = allWorkers.filter((w) => !w.project_id);
+    const active = list.filter((w) => w.status !== 'left' && w.status !== 'archived').length;
+    return { total: list.length, active, inactive: list.length - active };
+  }, [allWorkers]);
 
   // 饼图颜色
   const PIE_COLORS = ['var(--color-primary)', '#00B42A', '#FF7D00', '#F53F3F', '#165DFF', '#F53F3F', 'var(--color-cyan)', '#FF7D00'];
@@ -409,6 +416,14 @@ export default function WorkerRosterPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!formData.project_id) {
+      toast({
+        title: '请选择所属项目',
+        description: '工人必须归属于一个项目，否则无法导入月度工资、也不会计入项目成本',
+        variant: 'error',
+      });
+      return;
+    }
     try {
       const url = editingWorker ? `/api/workers/${editingWorker.id}` : '/api/workers';
       const method = editingWorker ? 'PUT' : 'POST';
@@ -765,6 +780,31 @@ export default function WorkerRosterPage() {
         </div>
       </div>
 
+      {unassignedStats.active > 0 ? (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#FFE4BA] bg-[#FFF7E8] px-4 py-3">
+          <div className="flex items-start gap-2 text-sm text-[#8A4B00]">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+            <div>
+              有 <b>{unassignedStats.active}</b> 名在场工人尚未分配项目，无法导入月度工资，也不会计入项目成本；请编辑档案选择所属项目。
+              {unassignedStats.inactive > 0 ? <span className="ml-1 text-xs opacity-80">（另有 {unassignedStats.inactive} 名已退场/归档工人未分配项目）</span> : null}
+            </div>
+          </div>
+          <Button
+            type="button"
+            variant="outline"
+            className="btn-secondary h-8 shrink-0"
+            onClick={() => {
+              setSearchName('');
+              setFilterWorkType('all');
+              setFilterStatus('all');
+              setFilterProject('unassigned');
+            }}
+          >
+            只查看未分配工人
+          </Button>
+        </div>
+      ) : null}
+
       {/* 新增/编辑对话框 */}
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogTrigger asChild>
@@ -791,11 +831,12 @@ export default function WorkerRosterPage() {
               <div><Label className="text-sm" style={{ color: 'var(--foreground)' }}>退场日期</Label><Input type="date" value={formData.leave_date || ''} onChange={(e) => setFormData({ ...formData, leave_date: e.target.value })} className="mt-1.5" /></div>
             </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div><Label className="text-sm" style={{ color: 'var(--foreground)' }}>所属项目</Label>
+              <div><Label className="text-sm" style={{ color: 'var(--foreground)' }}>所属项目 *</Label>
                 <Select value={formData.project_id} onValueChange={(value) => setFormData({ ...formData, project_id: value })}>
-                  <SelectTrigger className="mt-1.5"><SelectValue placeholder="选择项目" /></SelectTrigger>
+                  <SelectTrigger className="mt-1.5"><SelectValue placeholder="请选择项目（必选）" /></SelectTrigger>
                   <SelectContent>{projects.map((p) => (<SelectItem key={p.id} value={p.id.toString()}>{p.name}</SelectItem>))}</SelectContent>
                 </Select>
+                <p className="mt-1 text-xs text-[var(--color-text-3)]">必选。未分配项目的工人无法导入月度工资。</p>
               </div>
               <div><Label className="text-sm" style={{ color: 'var(--foreground)' }}>所属班组</Label><Input value={formData.team_name} onChange={(e) => setFormData({ ...formData, team_name: e.target.value })} placeholder="如：木工班、钢筋班" className="mt-1.5" /></div>
             </div>

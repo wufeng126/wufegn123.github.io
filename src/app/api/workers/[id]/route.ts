@@ -5,6 +5,8 @@ import { requireApiWritePermission } from '@/lib/api-auth';
 import { getAccessibleProjectIds } from '@/lib/api-project-access';
 import { syncWorkerProjectAssignment } from '@/lib/worker-assignment-sync';
 import { checkWorkerDeleteGuard } from '@/lib/worker-delete-guard';
+import { isMaterialWarehouseProjectId } from '@/lib/material-warehouse-project';
+import { isPublicLogProjectId } from '@/lib/public-log-project';
 
 function parseWorkerId(value: string): number | null {
   const workerId = Number(value);
@@ -66,11 +68,31 @@ export async function PUT(
     if (hasProjectField && targetProjectId === undefined) {
       return NextResponse.json({ error: '项目ID无效' }, { status: 400 });
     }
+    if (hasProjectField && targetProjectId === null) {
+      // 工人必须归属于一个项目；离场请用状态变更，跨项目请用花名册调动
+      return NextResponse.json({ error: '不能清空所属项目。如需离场请将状态改为退场；如需换项目请使用调动功能' }, { status: 400 });
+    }
+    if (hasProjectField && targetProjectId && targetProjectId !== previousProjectId) {
+      if (await isMaterialWarehouseProjectId(client, targetProjectId)) {
+        return NextResponse.json({ error: '「库房」项目仅用于零星材料，不能分配工人' }, { status: 400 });
+      }
+      if (await isPublicLogProjectId(client, targetProjectId)) {
+        return NextResponse.json({ error: '「公司公共项目/非项目日志」仅用于施工日志，不能分配工人' }, { status: 400 });
+      }
+      const { data: projectExists } = await client.from('projects').select('id').eq('id', targetProjectId).maybeSingle();
+      if (!projectExists) {
+        return NextResponse.json({ error: '目标项目不存在或已被删除，请重新选择' }, { status: 400 });
+      }
+    }
     if (!canAccessProject(accessibleProjectIds, previousProjectId)) {
       return NextResponse.json({ error: '当前账号无权修改该工人' }, { status: 403 });
     }
     if (!canAccessProject(accessibleProjectIds, targetProjectId)) {
       return NextResponse.json({ error: '当前账号无权将工人分配到该项目' }, { status: 403 });
+    }
+    const effectiveProjectId = hasProjectField ? (targetProjectId ?? null) : previousProjectId;
+    if (status === 'in_service' && (effectiveProjectId == null || effectiveProjectId <= 0)) {
+      return NextResponse.json({ error: '该工人尚未分配项目，请先编辑档案选择所属项目后再办理返场' }, { status: 400 });
     }
     
     // 只更新明确传入的字段，避免覆盖未提供的字段为 null

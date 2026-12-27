@@ -5,6 +5,7 @@ import { getSupabaseClient } from '@/storage/database/supabase-client';
 import { auditLog, insertWithSequenceFix } from '@/lib/audit-log';
 import { pushBusinessNotification } from '@/lib/business-notification';
 import { SALARY_PAYMENT_TOLERANCE, calculateSalaryPaymentStatus, calculateSalaryUnpaidAmount, syncSalaryPaymentStatus } from '@/lib/business-logic';
+import { normalizeSalaryMonth } from '@/lib/salary-payment-rules';
 import { requireApiWritePermission, requireAuth } from '@/lib/api-auth';
 import { getAccessibleProjectIds as getUnifiedAccessibleProjectIds } from '@/lib/api-project-access';
 import { invalidateAggregationCache } from '@/lib/data-aggregation';
@@ -70,7 +71,7 @@ function paymentMatchKey(params: {
   project_id?: number | null;
   year_month?: string | null;
 }) {
-  return `${Number(params.worker_id || 0)}:${Number(params.project_id || 0)}:${params.year_month || ''}`;
+  return `${Number(params.worker_id || 0)}:${Number(params.project_id || 0)}:${normalizeSalaryMonth(params.year_month)}`;
 }
 
 function parsePositiveId(value: unknown): number | null {

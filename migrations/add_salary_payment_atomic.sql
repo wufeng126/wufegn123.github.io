@@ -31,9 +31,11 @@ BEGIN
   IF v_worker IS NOT NULL AND v_project IS NOT NULL AND v_month IS NOT NULL THEN
     SELECT COALESCE(SUM(payment_amount), 0) INTO v_unlinked
       FROM salary_payments
-     WHERE salary_id IS NULL AND worker_id = v_worker AND project_id = v_project AND year_month = v_month;
+     WHERE salary_id IS NULL AND worker_id = v_worker AND project_id = v_project
+       AND left(replace(year_month, '/', '-'), 7) = left(replace(v_month, '/', '-'), 7);
     SELECT GREATEST(COUNT(*), 1) INTO v_count
-      FROM worker_salaries WHERE worker_id = v_worker AND project_id = v_project AND year_month = v_month;
+      FROM worker_salaries WHERE worker_id = v_worker AND project_id = v_project
+        AND left(replace(year_month, '/', '-'), 7) = left(replace(v_month, '/', '-'), 7);
     v_paid := v_paid + v_unlinked / v_count;
   END IF;
 
@@ -76,7 +78,7 @@ BEGIN
     NULLIF(p->>'payment_type', ''),
     NULLIF(p->>'payer_type', ''),
     NULLIF(p->>'team_id', '')::bigint,
-    NULLIF(p->>'year_month', ''),
+    left(replace(NULLIF(p->>'year_month', ''), '/', '-'), 7),
     NULLIF(p->>'remark', '')
   ) RETURNING * INTO v_payment;
 

@@ -63,6 +63,14 @@ const DETAIL_CONFIG: Record<string, { type: string; fix?: { action: string; labe
     type: 'salary-zero',
     fix: { action: 'delete-empty-salary', label: '删除空工资行', confirm: '只删除「应发=0 且实发=0 且无发放记录」的空行。确定继续？' },
   },
+  'salary-status-stale': {
+    type: 'salary-status',
+    fix: {
+      action: 'recalc-salary-status',
+      label: '重算发放状态',
+      confirm: '将按「直接挂工资单的发放 + 同工人同项目同月未挂工资单发放均摊」统一重算全部工资单的发放状态，只改状态、不改任何金额。确定继续？',
+    },
+  },
 };
 
 export default function DataHealthPage() {

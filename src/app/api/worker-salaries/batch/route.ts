@@ -140,21 +140,18 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: '当前账号没有可导入工资的项目权限' }, { status: 403 });
     }
 
-    // 仅读取当前账号可访问项目中的工人和项目，避免导入匹配阶段拿到其他项目数据。
-    let workersQuery = client.from('workers').select('id, name, project_id, id_card');
-    if (!isSuperAdmin) {
-      workersQuery = workersQuery.in('project_id', accessibleProjectIds);
-    }
-    // 分页取全量：花名册已超 1000 人，截断会导致工人匹配失败、重复建人/重复工资
+    // 匹配必须基于完整花名册：
+    // 1) 分页取全量（花名册已超 1000 人，截断会让后面的人被误报"不在花名册"）；
+    // 2) 不再按 workers.project_id 过滤——"未分配项目"的在册工人同样要被识别出来并给出明确提示，
+    //    而不是被当成查无此人。真正能否写入由后面的项目权限 + 项目归属关系校验决定，
+    //    返回结果里也不会泄露其它项目的工人资料。
     let workersData: any[] = [];
-    let workersError: { message?: string } | null = null;
     try {
-      workersData = await fetchAllRows<any>((from, to) => workersQuery.range(from, to));
+      workersData = await fetchAllRows<any>((from, to) =>
+        client.from('workers').select('id, name, project_id, id_card, status').order('id').range(from, to));
     } catch (error) {
-      workersError = { message: error instanceof Error ? error.message : String(error) };
-    }
-    if (workersError) {
-      throw new Error(`查询工人档案失败: ${workersError.message}`);
+      const message = error instanceof Error ? error.message : String(error);
+      throw new Error(`查询工人档案失败: ${message}`);
     }
 
     let projectsQuery = client.from('projects').select('id, name');
@@ -419,27 +416,61 @@ export async function POST(request: NextRequest) {
         }
 
         // 匹配工人：身份证优先，其次姓名；项目只作为工资归属维度，不阻止跨项目工资导入。
-        const workerCandidates = idCard
+        let workerCandidates = idCard
           ? workersList.filter(w => normalizeIdCard((w as any).id_card) === idCard)
           : workersList.filter(w => String(w.name || '').trim() === workerName);
+        // 历史花名册里身份证号可能没登记（为空），而工资表里有身份证号。
+        // 此时按"同名且档案未登记身份证号"回退匹配，避免把同一个人误报为"不在花名册"后被重复建档。
+        // 仅在同名未登记身份证号的候选唯一（或指定项目下唯一）时回退，重名时仍然要求人工核对。
+        if (idCard && workerCandidates.length === 0) {
+          const nameOnlyCandidates = workersList.filter(w =>
+            String(w.name || '').trim() === workerName && !normalizeIdCard(w.id_card));
+          const matchedByName = projectId
+            ? nameOnlyCandidates.filter(w => workerProjectRelations.get(Number(w.id))?.has(Number(projectId)))
+            : nameOnlyCandidates;
+          if (matchedByName.length === 1) workerCandidates = matchedByName;
+        }
         const worker = projectId
           ? workerCandidates.find(w => workerProjectRelations.get(Number(w.id))?.has(Number(projectId)))
           : workerCandidates[0];
 
         if (!worker) {
-          const reason = projectId && workerCandidates.length > 0
-            ? `工人"${workerName}"不属于项目"${projectName}"，已跳过`
-            : idCard
-            ? `未找到身份证号"${idCard}"对应的工人档案`
-            : `未找到工人"${workerName}"（不在花名册中）`;
-          if (projectId && workerCandidates.length > 0) {
-            errors.push(`第${rowNumber}行：${reason}`);
-            addIssue({ row: rowNumber, type: 'error', workerName, projectName, yearMonth, reason });
-          } else {
+          if (workerCandidates.length === 0) {
+            // 花名册里确实没有这个身份证号/姓名
+            const reason = idCard
+              ? `未找到身份证号"${idCard}"对应的工人档案`
+              : `未找到工人"${workerName}"（不在花名册中）`;
             notInRoster.push({ row: rowNumber, name: workerName, projectName, yearMonth, reason });
             warnings.push(`第${rowNumber}行：${reason}`);
             addIssue({ row: rowNumber, type: 'skipped', workerName, projectName, yearMonth, reason });
+            continue;
           }
+
+          // 花名册里有这个人，但不能归到当前工资项目。区分原因，避免统一误报"不在花名册"。
+          const anyUnassigned = workerCandidates.some(candidate => !parsePositiveId(candidate.project_id));
+          const relationProjects = workerCandidates
+            .flatMap(candidate => Array.from(workerProjectRelations.get(Number(candidate.id)) || []));
+          const relatedToTarget = projectId ? workerCandidates.some(candidate =>
+            workerProjectRelations.get(Number(candidate.id))?.has(Number(projectId))) : false;
+          let reason: string;
+          if (!projectId) {
+            reason = anyUnassigned
+              ? `工人"${workerName}"在花名册中，但尚未分配项目，无法确定工资归属；请先在花名册中为其分配项目后再导入`
+              : `工人"${workerName}"在花名册中，但有多条档案且无法唯一确定项目；请填写"项目名称"列后再导入`;
+          } else if (anyUnassigned && !relatedToTarget) {
+            reason = `工人"${workerName}"在花名册中，但尚未分配项目；请先在花名册中把 TA 分配到"${projectName || projectId}"后再导入`;
+          } else if (relatedToTarget && idCard) {
+            reason = `工人"${workerName}"在花名册中，但当前不属于项目"${projectName || projectId}"（历史归属已在其他项目，请重新分配/调动后再导入）`;
+          } else {
+            const currentProjectNames = Array.from(new Set(relationProjects))
+              .map(pid => projectsList.find(p => Number(p.id) === Number(pid))?.name)
+              .filter(Boolean);
+            reason = `工人"${workerName}"在花名册中，但当前不属于项目"${projectName || projectId}"`
+              + (currentProjectNames.length > 0 ? `（当前项目：${currentProjectNames.join('、')}）` : '')
+              + '；请先在花名册中办理项目调动后再导入';
+          }
+          errors.push(`第${rowNumber}行：${reason}`);
+          addIssue({ row: rowNumber, type: 'error', workerName, projectName, yearMonth, reason });
           continue;
         }
 
@@ -615,7 +646,10 @@ export async function POST(request: NextRequest) {
       }, { status: 400 });
     }
 
-    const makeSalaryKey = (record: any) => `${record.worker_id}:${record.project_id || ''}:${record.year_month}`;
+    // 查重时月份统一按 YYYY-MM 比较，兼容历史上存成 2026-05-01 / 2026/05 的旧数据，
+    // 否则同一个月的另一条工资记录会被漏判、重复导入。
+    const monthKey = (value: any) => String(value || '').trim().replace(/\//g, '-').slice(0, 7);
+    const makeSalaryKey = (record: any) => `${record.worker_id}:${record.project_id || ''}:${monthKey(record.year_month)}`;
     const seenSalaryKeys = new Set<string>();
     const dedupedRecords = recordsToInsert.filter((record: any) => {
       const key = makeSalaryKey(record);
@@ -638,15 +672,13 @@ export async function POST(request: NextRequest) {
 
     const workerIdsToCheck = [...new Set(dedupedRecords.map((record: any) => record.worker_id).filter(Boolean))];
     const projectIdsToCheck = [...new Set(dedupedRecords.map((record: any) => record.project_id).filter(Boolean))];
-    const yearMonthsToCheck = [...new Set(dedupedRecords.map((record: any) => record.year_month).filter(Boolean))];
     const existingSalaryKeys = new Set<string>();
 
-    if (workerIdsToCheck.length > 0 && yearMonthsToCheck.length > 0) {
+    if (workerIdsToCheck.length > 0) {
       let existingQuery = client
         .from('worker_salaries')
         .select('worker_id, project_id, year_month')
-        .in('worker_id', workerIdsToCheck)
-        .in('year_month', yearMonthsToCheck);
+        .in('worker_id', workerIdsToCheck);
 
       if (projectIdsToCheck.length > 0) {
         existingQuery = existingQuery.in('project_id', projectIdsToCheck);

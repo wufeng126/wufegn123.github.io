@@ -3,7 +3,7 @@
  * 集中管理各业务链路的金额计算、状态流转和余额校验
  */
 import { getSupabaseClient } from '@/storage/database/supabase-client';
-import { SALARY_PAYMENT_TOLERANCE } from '@/lib/salary-payment-rules';
+import { SALARY_PAYMENT_TOLERANCE, normalizeSalaryMonth } from '@/lib/salary-payment-rules';
 import { calculateMiscellaneousMaterialAmount } from '@/lib/miscellaneous-materials';
 import {
   REVIEW_STATUS,
@@ -220,8 +220,10 @@ export async function syncSalaryPaymentStatus(salaryId: number): Promise<SalaryP
 
   // 优先走数据库函数（与付款写入同一事务；函数未创建时回退下面的 JS 计算）
   try {
-    const { data: rpcStatus, error: rpcError } = await client.rpc('recalc_salary_payment_status', { p_salary_id: salaryId });
-    if (!rpcError && rpcStatus) return rpcStatus as SalaryPaymentStatus;
+    // 先让数据库函数在同一事务里重算一次（函数未创建时忽略，下面还有 JS 计算）。
+    // 注意不能直接 return：已部署过的旧函数按 year_month 精确等值匹配，
+    // 遇到 2026-05-01 与 2026-05 并存的历史数据会算错，下面统一用归一化月份再校准一次。
+    await client.rpc('recalc_salary_payment_status', { p_salary_id: salaryId });
   } catch {
     // 忽略，走回退
   }
@@ -246,24 +248,34 @@ export async function syncSalaryPaymentStatus(salaryId: number): Promise<SalaryP
   let totalPaid = (payments || []).reduce((sum: number, p: SalaryPaymentLikeRow) => sum + parseNumeric(p.payment_amount), 0);
 
   if (salary.worker_id && salary.project_id && salary.year_month) {
-    // unlinked 发放（无 salary_id）按该维度工资单数均分，与 worker-salaries GET 显示一致（避免重复计算）
-    const { count } = await client
-      .from('worker_salaries')
-      .select('id', { count: 'exact', head: true })
-      .eq('worker_id', salary.worker_id)
-      .eq('project_id', salary.project_id)
-      .eq('year_month', salary.year_month);
-    const keyCount = Math.max(1, Number(count) || 1);
+    // unlinked 发放（无 salary_id）按该维度工资单数均分，与 worker-salaries GET 显示一致（避免重复计算）。
+    // 月份按 YYYY-MM 归一比较，兼容历史上 2026-05-01 / 2026-05 混存。
+    const monthKey = normalizeSalaryMonth(salary.year_month);
+    const siblingSalaries = await fetchAllRows<WorkerSalaryLikeRow>(
+      client,
+      'worker_salaries',
+      'id, year_month',
+      (q) => q.eq('worker_id', salary.worker_id).eq('project_id', salary.project_id),
+    );
+    const keyCount = Math.max(
+      1,
+      siblingSalaries.filter((item) => normalizeSalaryMonth(item.year_month) === monthKey).length,
+    );
 
-    const { data: unlinkedPayments } = await client
-      .from('salary_payments')
-      .select('payment_amount')
-      .is('salary_id', null)
-      .eq('worker_id', salary.worker_id)
-      .eq('project_id', salary.project_id)
-      .eq('year_month', salary.year_month);
+    const unlinkedRows = await fetchAllRows<SalaryPaymentLikeRow>(
+      client,
+      'salary_payments',
+      'payment_amount, year_month',
+      (q) => q
+        .is('salary_id', null)
+        .eq('worker_id', salary.worker_id)
+        .eq('project_id', salary.project_id),
+    );
+    const unlinkedPayments = unlinkedRows.filter(
+      (item) => normalizeSalaryMonth(item.year_month) === monthKey,
+    );
 
-    totalPaid += ((unlinkedPayments || []).reduce(
+    totalPaid += (unlinkedPayments.reduce(
       (sum: number, p: SalaryPaymentLikeRow) => sum + parseNumeric(p.payment_amount),
       0
     )) / keyCount;
@@ -774,7 +786,7 @@ function salaryPaymentMatchKey(record: {
   project_id?: number | null;
   year_month?: string | null;
 }) {
-  return `${Number(record.worker_id || 0)}:${Number(record.project_id || 0)}:${record.year_month || ''}`;
+  return `${Number(record.worker_id || 0)}:${Number(record.project_id || 0)}:${normalizeSalaryMonth(record.year_month)}`;
 }
 
 /**

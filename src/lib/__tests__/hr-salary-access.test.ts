@@ -17,6 +17,8 @@ function makeQuery(result: QueryResult) {
   query.select = () => query;
   query.eq = () => query;
   query.in = () => query;
+  query.order = () => query;
+  query.range = () => Promise.resolve(result);
   query.single = () => Promise.resolve(result);
   query.maybeSingle = () => Promise.resolve(result);
   query.then = (onFulfilled: (value: QueryResult) => unknown, onRejected?: (reason: unknown) => unknown) =>

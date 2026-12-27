@@ -4,6 +4,15 @@ import { requirePermission } from '@/lib/api-auth';
 import { apiServerError, apiSuccess, getErrorMessage } from '@/lib/api-utils';
 import { fetchAllRows } from '@/lib/fetch-all-rows';
 import { isReviewedStatus, isEffectiveSupplierPaymentStatus } from '@/lib/review-status';
+import { normalizeSalaryMonth } from '@/lib/salary-payment-rules';
+import {
+  isStandaloneSalaryPaymentType,
+  reconcileSalaryPayments,
+  salaryDimensionKey,
+  type SalaryPaymentRowLike,
+  type SalaryRowLike,
+} from '@/lib/salary-reconciliation';
+import { getWorkerProjectRelations } from '@/lib/worker-project-access';
 
 /**
  * GET /api/system/data-health
@@ -120,7 +129,7 @@ export async function GET(request: NextRequest) {
         title: '工人工资重复（同工人+项目+月份）',
         table: 'worker_salaries',
         columns: ['worker_id', 'project_id', 'year_month'],
-        keyFn: (r) => `${r.worker_id}|${r.project_id}|${r.year_month}`,
+        keyFn: (r) => `${r.worker_id}|${r.project_id}|${normalizeSalaryMonth(r.year_month)}`,
         suggestion: '同一工人同月同项目多条工资，会导致应发重复累计',
       },
       {
@@ -211,6 +220,198 @@ export async function GET(request: NextRequest) {
         供应商结算: zeroOrNegative[2],
       },
       suggestion: abnormal > 0 ? '金额异常通常来自导入解析失败或误录，建议逐条核对' : undefined,
+    });
+
+    // ---------- 5.5 工资链路一致性（花名册 → 月度工资 → 工资发放）----------
+    // 这是本系统的核心链路：花名册决定"工人是谁、属于哪个项目"，月度工资决定"应发多少"，
+    // 工资发放决定"已发多少、还差多少"。下面每一项都对应链路上一种会导致统计对不上的断裂。
+    const healthWorkers = await fetchAllRows<{ id?: unknown; name?: unknown; project_id?: unknown; status?: unknown }>((from, to) =>
+      client.from('workers').select('id, name, project_id, status').order('id').range(from, to));
+    const healthSalaries = await fetchAllRows<SalaryRowLike>((from, to) =>
+      client.from('worker_salaries').select('id, worker_id, project_id, year_month, net_pay, payment_status').order('id').range(from, to));
+    const healthPayments = await fetchAllRows<SalaryPaymentRowLike>((from, to) =>
+      client.from('salary_payments').select('id, salary_id, worker_id, project_id, year_month, payment_amount, payment_type').order('id').range(from, to));
+    const workerNameById = new Map<number, string>();
+    healthWorkers.forEach((w) => workerNameById.set(Number(w.id), String(w.name || '')));
+
+    // ① 花名册里在场但没有所属项目的工人：月度工资导入一定会跳过他们（提示"未找到工人"或"缺少可访问的项目归属"）。
+    const activeUnassigned = healthWorkers.filter((w) =>
+      !Number(w.project_id) && !['left', 'archived'].includes(String(w.status || '').toLowerCase()));
+    const inactiveUnassigned = healthWorkers.filter((w) =>
+      !Number(w.project_id) && ['left', 'archived'].includes(String(w.status || '').toLowerCase()));
+    checks.push({
+      id: 'worker-unassigned-project',
+      title: '未分配项目的工人（花名册）',
+      level: activeUnassigned.length > 0 ? 'warn' : 'pass',
+      detail: activeUnassigned.length > 0
+        ? `有 ${activeUnassigned.length} 名在场工人没有所属项目，月度工资导入会被跳过，也不会计入任何项目成本。例如：${activeUnassigned.slice(0, 5).map((w) => String(w.name || `#${w.id}`)).join('、')}`
+        : '所有在场工人都已分配项目',
+      metrics: {
+        在场未分配: activeUnassigned.length,
+        已退场或归档未分配: inactiveUnassigned.length,
+      },
+      suggestion: activeUnassigned.length > 0
+        ? '打开 工人管理→花名册，点击页面上方"未分配项目"提示条里的「只查看未分配工人」，逐人编辑档案选择所属项目（或做调动）后再导入当月工资'
+        : undefined,
+    });
+
+    // ② 工资单的所属项目与工人归属关系（workers.project_id + worker_assignments 历史调动）对不上。
+    const salaryWorkerIds = Array.from(new Set(healthSalaries.map((s) => Number(s.worker_id)).filter((id) => id > 0)));
+    let salaryRelations: Map<number, Set<number>> | null = null;
+    let salaryRelationsError = '';
+    try {
+      salaryRelations = await getWorkerProjectRelations(client, salaryWorkerIds);
+    } catch (error) {
+      salaryRelationsError = error instanceof Error ? error.message : String(error);
+    }
+    if (salaryRelations) {
+      const relationMap = salaryRelations;
+      const mismatchedSalaries = healthSalaries.filter((salary) => {
+        const projectId = Number(salary.project_id);
+        if (!projectId || projectId <= 0) return false; // 空项目由「孤儿项目」检查负责
+        return !relationMap.get(Number(salary.worker_id))?.has(projectId);
+      });
+      checks.push({
+        id: 'salary-worker-project-mismatch',
+        title: '工资单与工人项目归属一致',
+        level: mismatchedSalaries.length > 0 ? 'warn' : 'pass',
+        detail: mismatchedSalaries.length > 0
+          ? `${mismatchedSalaries.length} 张工资单的所属项目与花名册/调动记录对不上（该工人从未属于该项目）。例如：${mismatchedSalaries.slice(0, 3).map((s) => `${workerNameById.get(Number(s.worker_id)) || `工人#${s.worker_id}`} ${normalizeSalaryMonth(s.year_month)} 项目#${s.project_id}`).join('；')}`
+          : '每张工资单的项目都能对应到该工人的花名册归属或调动记录',
+        metrics: { 归属不一致的工资单: mismatchedSalaries.length },
+        suggestion: mismatchedSalaries.length > 0
+          ? '这些记录通常是历史月份在工人"未分配项目"时导入、或事后手工改了项目造成。请到 工资管理→月度工资 核对所属项目；必要时删除错录记录后按正确项目重导'
+          : undefined,
+      });
+    } else {
+      checks.push({
+        id: 'salary-worker-project-mismatch',
+        title: '工资单与工人项目归属一致',
+        level: 'warn',
+        detail: `本次无法完成检查：${salaryRelationsError || '查询工人归属失败'}`,
+        suggestion: '请稍后重新检查；若持续失败请联系管理员排查数据库连接',
+      });
+    }
+
+    // ③ 工资发放挂的工资单：不存在，或挂到了另一个工人/项目/月份的工资单上。
+    const salaryById = new Map<number, SalaryRowLike>();
+    healthSalaries.forEach((salary) => salaryById.set(Number(salary.id), salary));
+    let paymentOrphanRef = 0;
+    let paymentMismatchRef = 0;
+    const paymentMismatchSamples: string[] = [];
+    for (const payment of healthPayments) {
+      const salaryId = Number(payment.salary_id);
+      if (!salaryId) continue;
+      const salary = salaryById.get(salaryId);
+      if (!salary) {
+        paymentOrphanRef += 1;
+        continue;
+      }
+      const sameWorker = Number(payment.worker_id) === Number(salary.worker_id);
+      const sameProject = Number(payment.project_id) === Number(salary.project_id);
+      const sameMonth = normalizeSalaryMonth(payment.year_month) === normalizeSalaryMonth(salary.year_month);
+      if (!sameWorker || !sameProject || !sameMonth) {
+        paymentMismatchRef += 1;
+        if (paymentMismatchSamples.length < 3) {
+          paymentMismatchSamples.push(`${workerNameById.get(Number(payment.worker_id)) || `工人#${payment.worker_id}`} 发放#${payment.id} → 工资#${salaryId}`);
+        }
+      }
+    }
+    const brokenPaymentLinks = paymentOrphanRef + paymentMismatchRef;
+    checks.push({
+      id: 'salary-payment-link-mismatch',
+      title: '工资发放与工资单的挂接关系',
+      level: brokenPaymentLinks > 0 ? 'warn' : 'pass',
+      detail: brokenPaymentLinks > 0
+        ? `共 ${brokenPaymentLinks} 笔发放的挂接关系异常：指向的工资单不存在 ${paymentOrphanRef} 笔、挂到的工资单与发放的工人/项目/月份不一致 ${paymentMismatchRef} 笔${paymentMismatchSamples.length ? `。例如：${paymentMismatchSamples.join('；')}` : ''}`
+        : '所有已挂工资单的发放，都与工资单的工人、项目、月份一致',
+      metrics: {
+        工资单不存在: paymentOrphanRef,
+        工人项目或月份不一致: paymentMismatchRef,
+      },
+      suggestion: brokenPaymentLinks > 0
+        ? '请到 工资管理→工资发放 核对这些记录（可能被算到了别人的工资单上）。确认错挂的需删除后按正确工人重新录入发放'
+        : undefined,
+    });
+
+    // ④ 没有挂工资单的发放：预支/借支/其他是正常业务；其余应能按「工人+项目+同月」归属到某张工资单。
+    const salaryKeyCount = new Map<string, number>();
+    healthSalaries.forEach((salary) => {
+      const key = salaryDimensionKey(salary);
+      salaryKeyCount.set(key, (salaryKeyCount.get(key) ?? 0) + 1);
+    });
+    let unlinkedTotal = 0;
+    let unlinkedStandalone = 0;
+    let unlinkedMatchable = 0;
+    let unlinkedNoMatch = 0;
+    let unlinkedNoMatchAmount = 0;
+    for (const payment of healthPayments) {
+      if (Number(payment.salary_id)) continue;
+      unlinkedTotal += 1;
+      if (isStandaloneSalaryPaymentType(payment.payment_type)) {
+        unlinkedStandalone += 1;
+        continue;
+      }
+      if ((salaryKeyCount.get(salaryDimensionKey(payment)) ?? 0) > 0) {
+        unlinkedMatchable += 1;
+      } else {
+        unlinkedNoMatch += 1;
+        unlinkedNoMatchAmount += Number(payment.payment_amount) || 0;
+      }
+    }
+    checks.push({
+      id: 'salary-payment-unlinked',
+      title: '未挂工资单的工资发放',
+      level: unlinkedNoMatch > 0 ? 'warn' : 'pass',
+      detail: unlinkedNoMatch > 0
+        ? `有 ${unlinkedNoMatch} 笔非预支/借支类的发放找不到同工人、同项目、同月份的工资单，合计 ¥${unlinkedNoMatchAmount.toFixed(2)}。这些发放不会计入任何工资单的已发金额，只会出现在发放列表里`
+        : `未挂工资单的发放共 ${unlinkedTotal} 笔，均属正常：预支/借支/其他类 ${unlinkedStandalone} 笔，可按工人+项目+月份归属到工资单 ${unlinkedMatchable} 笔`,
+      metrics: {
+        未挂工资单的发放: unlinkedTotal,
+        预支借支等其他类: unlinkedStandalone,
+        可归属到工资单: unlinkedMatchable,
+        无对应工资单: unlinkedNoMatch,
+        无对应工资单金额: Number(unlinkedNoMatchAmount.toFixed(2)),
+      },
+      suggestion: unlinkedNoMatch > 0
+        ? '请到 工资管理→工资发放 核对这些发放：若对应工人当月确有工资，请先在 月度工资 补录该工人的工资单；若放错项目/月份/姓名，请删除后在正确位置重新录入'
+        : undefined,
+    });
+
+    // ⑤ 工资单上存的 payment_status 是否与按发放记录重算的结果一致。
+    const reconciliation = reconcileSalaryPayments(healthSalaries, healthPayments);
+    const statusCounts: Record<string, number> = { unpaid: 0, partial: 0, paid: 0, overpaid: 0 };
+    let staleStatusCount = 0;
+    const staleStatusSamples: string[] = [];
+    for (const salary of healthSalaries) {
+      const calculated = reconciliation.get(Number(salary.id));
+      if (!calculated) continue;
+      statusCounts[calculated.status] += 1;
+      const stored = String(salary.payment_status || '').trim().toLowerCase();
+      if (stored !== calculated.status) {
+        staleStatusCount += 1;
+        if (staleStatusSamples.length < 3) {
+          staleStatusSamples.push(`${workerNameById.get(Number(salary.worker_id)) || `工人#${salary.worker_id}`} ${normalizeSalaryMonth(salary.year_month)}（表里是 ${stored || '空'}，应为 ${calculated.status}，已发 ¥${calculated.paidAmount.toFixed(2)}）`);
+        }
+      }
+    }
+    checks.push({
+      id: 'salary-status-stale',
+      title: '工资单发放状态与实发金额一致',
+      level: staleStatusCount > 0 ? 'warn' : 'pass',
+      detail: staleStatusCount > 0
+        ? `${staleStatusCount} 张工资单的 payment_status 与按发放记录重算的结果不一致（常见原因：历史月份格式不统一、未挂工资单的发放未参与均摊、发放后未重算状态）。例如：${staleStatusSamples.join('；')}`
+        : '全部工资单的发放状态与发放记录（含未挂工资单发放的均摊）一致',
+      metrics: {
+        状态不一致: staleStatusCount,
+        未发放: statusCounts.unpaid,
+        部分发放: statusCounts.partial,
+        已发清: statusCounts.paid,
+        超额发放: statusCounts.overpaid,
+      },
+      suggestion: staleStatusCount > 0
+        ? '在 系统管理→数据健康 的该项点「查看明细」，再点「重算发放状态」即可按发放记录统一重算全部工资单状态（只改状态，不动金额）'
+        : undefined,
     });
 
     // ---------- 6. 关键指标对账（SQL 直算 vs 接口口径）----------
