@@ -36,6 +36,15 @@ export type SalaryPaymentRowLike = {
   payment_type?: unknown;
 };
 
+/**
+ * 工资单是否来自「班组结算分账」。
+ * 班组结算分账生成的工资单按班组所在项目挂账，分账工人不必在项目花名册/调动记录里，
+ * 因此做「工资单项目 vs 工人花名册归属」核对时必须排除，否则会误报为归属不一致。
+ */
+export function isTeamSettlementSalary(salary: { source?: unknown }): boolean {
+  return String(salary.source ?? '').trim() === 'team_settlement';
+}
+
 /** 没有工资单也可以正常录入的发放类型（预支、借支、其他）。 */
 export const STANDALONE_SALARY_PAYMENT_TYPES = ['预支款', '借支款', '其他'] as const;
 

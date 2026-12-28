@@ -11,6 +11,7 @@ import {
   salaryDimensionKey,
   type SalaryPaymentRowLike,
   type SalaryRowLike,
+  isTeamSettlementSalary,
 } from '@/lib/salary-reconciliation';
 import { getWorkerProjectRelations } from '@/lib/worker-project-access';
 
@@ -268,11 +269,11 @@ export async function GET(request: NextRequest) {
       const relationMap = salaryRelations;
       // 班组结算分账生成的工资单（source='team_settlement'）按班组所在项目挂账，
       // 分账工人不必在项目花名册/调动记录里 —— 这是正常业务口径，不算归属不一致。
-      const teamSourcedCount = healthSalaries.filter((salary) => String(salary.source || '') === 'team_settlement').length;
+      const teamSourcedCount = healthSalaries.filter((salary) => isTeamSettlementSalary(salary)).length;
       const mismatchedSalaries = healthSalaries.filter((salary) => {
         const projectId = Number(salary.project_id);
         if (!projectId || projectId <= 0) return false; // 空项目由「孤儿项目」检查负责
-        if (String(salary.source || '') === 'team_settlement') return false;
+        if (isTeamSettlementSalary(salary)) return false;
         return !relationMap.get(Number(salary.worker_id))?.has(projectId);
       });
       checks.push({

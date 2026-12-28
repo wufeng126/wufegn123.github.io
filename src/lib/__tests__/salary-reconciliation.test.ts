@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   calculateReconciledSalaryStatus,
   isStandaloneSalaryPaymentType,
+  isTeamSettlementSalary,
   reconcileSalaryPayments,
   salaryDimensionKey,
 } from '@/lib/salary-reconciliation';
@@ -50,6 +51,14 @@ describe('工资发放状态重算口径（数据健康检查）', () => {
     expect(calculateReconciledSalaryStatus(1000, 996.99)).toBe('partial');
     expect(calculateReconciledSalaryStatus(1000, 1003.01)).toBe('overpaid');
     expect(calculateReconciledSalaryStatus(1000, 0)).toBe('unpaid');
+  });
+
+  it('班组结算分账工资单按班组项目挂账，不参与花名册归属核对', () => {
+    expect(isTeamSettlementSalary({ source: 'team_settlement' })).toBe(true);
+    expect(isTeamSettlementSalary({ source: ' team_settlement ' })).toBe(true);
+    expect(isTeamSettlementSalary({ source: 'manual' })).toBe(false);
+    expect(isTeamSettlementSalary({ source: null })).toBe(false);
+    expect(isTeamSettlementSalary({})).toBe(false);
   });
 
   it('预支款/借支款/其他属于可无工资单的发放类型', () => {

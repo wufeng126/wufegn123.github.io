@@ -6,6 +6,7 @@ import { fetchAllRows } from '@/lib/fetch-all-rows';
 import { normalizeSalaryMonth } from '@/lib/salary-payment-rules';
 import {
   isStandaloneSalaryPaymentType,
+  isTeamSettlementSalary,
   reconcileSalaryPayments,
   salaryDimensionKey,
   type SalaryPaymentRowLike,
@@ -178,7 +179,7 @@ export async function GET(request: NextRequest) {
         .filter((row) => {
           const pid = Number(row.project_id) || 0;
           if (!pid || pid <= 0) return false;
-          if (String(row.source || '') === 'team_settlement') return false;
+          if (isTeamSettlementSalary(row)) return false;
           return !relations.get(Number(row.worker_id))?.has(pid);
         })
         .map((row) => {

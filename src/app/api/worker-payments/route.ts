@@ -9,6 +9,7 @@ import { getAccessibleProjectIds } from '@/lib/api-project-access';
 import { isPublicLogProjectId, PUBLIC_LOG_PROJECT_NAME } from '@/lib/public-log-project';
 import { isMaterialWarehouseProjectId } from '@/lib/material-warehouse-project';
 import { getWorkerProjectRelations } from '@/lib/worker-project-access';
+import { fetchAllRows } from '@/lib/fetch-all-rows';
 
 function parseAmount(value: any): number {
   const parsed = Number(value);
@@ -155,16 +156,20 @@ async function resolveSalaryForPayment(
     throw new Error('工资发放信息与工资核算单不一致，请检查工人、项目和年月');
   }
 
-  const { data: existingPayments, error: paymentError } = await client
-    .from('salary_payments')
-    .select('payment_amount')
-    .eq('salary_id', salaryId);
-
-  if (paymentError) {
-    throw new Error(`查询已发金额失败: ${paymentError.message}`);
+  // 单张工资单的发放笔数可能超过 1000 行（历史直接挂单 + 均摊前的多次发放），分页取全量后再判断是否超额
+  let existingPayments: Array<{ payment_amount?: unknown }> = [];
+  try {
+    existingPayments = await fetchAllRows<{ payment_amount?: unknown }>((from, to) => client
+      .from('salary_payments')
+      .select('payment_amount')
+      .eq('salary_id', salaryId)
+      .order('id', { ascending: true })
+      .range(from, to));
+  } catch (paymentError) {
+    throw new Error(`查询已发金额失败: ${paymentError instanceof Error ? paymentError.message : String(paymentError)}`);
   }
 
-  const paidAmount = (existingPayments || []).reduce(
+  const paidAmount = existingPayments.reduce(
     (sum: number, payment: any) => sum + parseAmount(payment.payment_amount),
     0
   );
