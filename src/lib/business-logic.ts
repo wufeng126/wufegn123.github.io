@@ -1012,13 +1012,15 @@ export async function calculateProjectCost(projectId: number): Promise<ProjectCo
   // 4. 工人工资（应发工资总额）
   // L5 修复（P0-1）：排除班组分账自动生成的工资（source='team_settlement'），
   // 其金额已包含在班组结算成本 teamSettlementAmount 中，再叠加会双重计算人工成本。
-  const { data: salaries } = await client
-    .from('worker_salaries')
-    .select('gross_pay')
-    .eq('project_id', projectId)
-    .or('source.is.null,source.neq.team_settlement');
+  // 分页取全量：单个项目跨年度工资单也可能超过 1000 行。
+  const salaries = await fetchAllRows<WorkerSalaryLikeRow>(
+    client,
+    'worker_salaries',
+    'gross_pay',
+    (q) => q.eq('project_id', projectId).or('source.is.null,source.neq.team_settlement'),
+  );
 
-  const workerSalaryAmount = (salaries || []).reduce((sum: number, s: WorkerSalaryLikeRow) => sum + parseNumeric(s.gross_pay), 0);
+  const workerSalaryAmount = salaries.reduce((sum: number, s: WorkerSalaryLikeRow) => sum + parseNumeric(s.gross_pay), 0);
   let teamSettlementAmount = 0;
   try {
     const { data: teamSettlements, error: teamSettlementError } = await client
@@ -1058,14 +1060,15 @@ export async function calculateProjectCost(projectId: number): Promise<ProjectCo
 
   const expenseAmount = (expenses || []).reduce((sum: number, e: ExpenseLikeRow) => sum + parseNumeric(e.amount), 0);
 
-  // 6. 零星材料（正式成本仅统计已审核）
-  const { data: miscMaterials } = await client
-    .from('miscellaneous_materials')
-    .select('quantity, unit_price')
-    .eq('project_id', projectId)
-    .eq('status', REVIEW_STATUS.REVIEWED);
+  // 6. 零星材料（正式成本仅统计已审核）—— 零星材料是行数最多的大表之一，必须分页取全量
+  const miscMaterials = await fetchAllRows<MiscMaterialLikeRow>(
+    client,
+    'miscellaneous_materials',
+    'quantity, unit_price',
+    (q) => q.eq('project_id', projectId).eq('status', REVIEW_STATUS.REVIEWED),
+  );
 
-  const miscMaterialAmount = (miscMaterials || []).reduce(
+  const miscMaterialAmount = miscMaterials.reduce(
     (sum: number, m: MiscMaterialLikeRow) => sum + calculateMiscellaneousMaterialAmount(m.quantity, m.unit_price),
     0,
   );
@@ -1111,11 +1114,14 @@ export async function calculateProjectCost(projectId: number): Promise<ProjectCo
   supplierPaidAmount = Array.from(supplierPaymentMapById.values())
     .reduce((sum: number, p: SupplierPaymentAmountRow) => sum + parseNumeric(p.payment_amount), 0);
 
-  const { data: salaryPayments } = await client
-    .from('salary_payments')
-    .select('payment_amount')
-    .eq('project_id', projectId);
-  const workerPaidAmount = (salaryPayments || []).reduce((sum: number, p: SalaryPaymentLikeRow) => sum + parseNumeric(p.payment_amount), 0);
+  // 工资发放已有 1600+ 行，单个项目也可能超过 1000 行，统计已发必须分页取全量
+  const salaryPayments = await fetchAllRows<SalaryPaymentLikeRow>(
+    client,
+    'salary_payments',
+    'payment_amount',
+    (q) => q.eq('project_id', projectId),
+  );
+  const workerPaidAmount = salaryPayments.reduce((sum: number, p: SalaryPaymentLikeRow) => sum + parseNumeric(p.payment_amount), 0);
 
   return {
     projectId,

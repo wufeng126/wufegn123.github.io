@@ -266,14 +266,17 @@ export async function GET(request: NextRequest) {
     ));
     const globalWorkerTypeMap = new Map<number, string>();
     if (referencedWorkerIds.length > 0) {
-      const { data: typeRows } = await supabase
-        .from('workers')
-        .select('id, work_type')
-        .in('id', referencedWorkerIds);
-      (typeRows || []).forEach((row: Record<string, unknown>) => {
-        const type = String(row.work_type || '').trim();
-        if (type) globalWorkerTypeMap.set(Number(row.id), type);
-      });
+      // 分页取全量：工资单引用的工人去重后可能超过 1000 人，单次 .in() 会被截断，
+      // 截断后部分工人的工种查不到，用工分析的工种分布会少人。
+      for (let i = 0; i < referencedWorkerIds.length; i += 200) {
+        const chunk = referencedWorkerIds.slice(i, i + 200);
+        const typeRows = await fetchAllRows<{ id?: unknown; work_type?: unknown }>((from, to) =>
+          supabase.from('workers').select('id, work_type').in('id', chunk).order('id').range(from, to));
+        typeRows.forEach((row) => {
+          const type = String(row.work_type || '').trim();
+          if (type) globalWorkerTypeMap.set(Number(row.id), type);
+        });
+      }
     }
     // 工资发放索引：worker_id + 月份 → 已发金额（用于本月实发精确归属）
     // 主键带 project_id 防止一人多项目时同一笔发放被重复计入；兼容缺 project_id 的历史记录
@@ -1588,19 +1591,21 @@ export async function GET(request: NextRequest) {
         const totalAmount = Array.from(categoryMap.values()).reduce((sum, item) => sum + item.amount, 0);
         const projectNameMap = new Map(projects.map((project) => [Number(project.id), String(project.name || '')]));
 
-        // 管理人员工资（不计入用工分析工时，单独展示）
-        const { data: managementRows } = await supabase
-          .from('worker_salaries')
-          .select('gross_pay')
-          .ilike('year_month', `${reportMonth}%`)
-          .in('project_id', targetProjectIds)
-          .eq('person_category', 'management');
+        // 管理人员工资（不计入用工分析工时，单独展示）—— 工资单已超 1000 行，必须分页取全量
+        const managementRows = await fetchAllRows<{ gross_pay?: unknown }>((from, to) =>
+          supabase
+            .from('worker_salaries')
+            .select('gross_pay')
+            .ilike('year_month', `${reportMonth}%`)
+            .in('project_id', targetProjectIds)
+            .eq('person_category', 'management')
+            .range(from, to));
 
         laborAnalysis = {
           hasData: true,
           totalHours: Math.round(totalHours * 100) / 100,
           totalAmount: Math.round(totalAmount * 100) / 100,
-          managementGross: Math.round(((managementRows || []) as Array<{ gross_pay?: unknown }>)
+          managementGross: Math.round((managementRows as Array<{ gross_pay?: unknown }>)
             .reduce((sum, row) => sum + (Number(row.gross_pay) || 0), 0) * 100) / 100,
           byCategory: Array.from(categoryMap.entries())
             .map(([category, value]) => ({

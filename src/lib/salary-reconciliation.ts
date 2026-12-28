@@ -18,6 +18,12 @@ export type SalaryRowLike = {
   year_month?: unknown;
   net_pay?: unknown;
   payment_status?: unknown;
+  /**
+   * 工资来源：'team_settlement' 表示由班组结算分账自动生成。
+   * 这类工资单按班组所在项目挂账（分账工人不必在项目花名册里），
+   * 做「工资单项目 vs 花名册归属」核对时需要排除。
+   */
+  source?: unknown;
 };
 
 export type SalaryPaymentRowLike = {

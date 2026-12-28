@@ -228,9 +228,9 @@ export async function GET(request: NextRequest) {
     const healthWorkers = await fetchAllRows<{ id?: unknown; name?: unknown; project_id?: unknown; status?: unknown }>((from, to) =>
       client.from('workers').select('id, name, project_id, status').order('id').range(from, to));
     const healthSalaries = await fetchAllRows<SalaryRowLike>((from, to) =>
-      client.from('worker_salaries').select('id, worker_id, project_id, year_month, net_pay, payment_status').order('id').range(from, to));
+      client.from('worker_salaries').select('id, worker_id, project_id, year_month, net_pay, payment_status, source').order('id').range(from, to));
     const healthPayments = await fetchAllRows<SalaryPaymentRowLike>((from, to) =>
-      client.from('salary_payments').select('id, salary_id, worker_id, project_id, year_month, payment_amount, payment_type').order('id').range(from, to));
+      client.from('salary_payments').select('id, salary_id, worker_id, project_id, year_month, payment_amount, payment_type, payment_date, remark').order('id').range(from, to));
     const workerNameById = new Map<number, string>();
     healthWorkers.forEach((w) => workerNameById.set(Number(w.id), String(w.name || '')));
 
@@ -266,9 +266,13 @@ export async function GET(request: NextRequest) {
     }
     if (salaryRelations) {
       const relationMap = salaryRelations;
+      // 班组结算分账生成的工资单（source='team_settlement'）按班组所在项目挂账，
+      // 分账工人不必在项目花名册/调动记录里 —— 这是正常业务口径，不算归属不一致。
+      const teamSourcedCount = healthSalaries.filter((salary) => String(salary.source || '') === 'team_settlement').length;
       const mismatchedSalaries = healthSalaries.filter((salary) => {
         const projectId = Number(salary.project_id);
         if (!projectId || projectId <= 0) return false; // 空项目由「孤儿项目」检查负责
+        if (String(salary.source || '') === 'team_settlement') return false;
         return !relationMap.get(Number(salary.worker_id))?.has(projectId);
       });
       checks.push({
@@ -276,11 +280,11 @@ export async function GET(request: NextRequest) {
         title: '工资单与工人项目归属一致',
         level: mismatchedSalaries.length > 0 ? 'warn' : 'pass',
         detail: mismatchedSalaries.length > 0
-          ? `${mismatchedSalaries.length} 张工资单的所属项目与花名册/调动记录对不上（该工人从未属于该项目）。例如：${mismatchedSalaries.slice(0, 3).map((s) => `${workerNameById.get(Number(s.worker_id)) || `工人#${s.worker_id}`} ${normalizeSalaryMonth(s.year_month)} 项目#${s.project_id}`).join('；')}`
-          : '每张工资单的项目都能对应到该工人的花名册归属或调动记录',
-        metrics: { 归属不一致的工资单: mismatchedSalaries.length },
+          ? `${mismatchedSalaries.length} 张工资单的所属项目与花名册/调动记录对不上（该工人从未属于该项目）。例如：${mismatchedSalaries.slice(0, 3).map((s) => `${workerNameById.get(Number(s.worker_id)) || `工人#${s.worker_id}`} ${normalizeSalaryMonth(s.year_month)} 项目#${s.project_id}`).join('；')}${teamSourcedCount > 0 ? `（另有 ${teamSourcedCount} 张班组结算分账工资单按班组项目挂账，属正常业务，不计入不一致）` : ''}`
+          : `每张手工/导入工资单的项目都能对应到该工人的花名册归属或调动记录${teamSourcedCount > 0 ? `；另有 ${teamSourcedCount} 张班组结算分账工资单按班组所在项目挂账（分账工人不必在项目花名册里），属正常业务` : ''}`,
+        metrics: { 归属不一致的工资单: mismatchedSalaries.length, 班组结算分账工资单: teamSourcedCount },
         suggestion: mismatchedSalaries.length > 0
-          ? '这些记录通常是历史月份在工人"未分配项目"时导入、或事后手工改了项目造成。请到 工资管理→月度工资 核对所属项目；必要时删除错录记录后按正确项目重导'
+          ? '这些记录通常是历史月份在工人"未分配项目"时导入、或事后手工改了项目造成。请点「查看明细」核对每张工资单的来源和工人当前归属；到 工资管理→月度工资 核对所属项目，必要时删除错录记录后按正确项目重导'
           : undefined,
       });
     } else {

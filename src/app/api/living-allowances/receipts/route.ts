@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getSupabaseClient } from '@/storage/database/supabase-client';
 import { requireAuth } from '@/lib/api-auth';
 import { getAccessibleProjectIds } from '@/lib/api-project-access';
+import { fetchAllRows } from '@/lib/fetch-all-rows';
 import { OSSStorage } from '@/lib/oss-storage';
 import {
   buildLivingAllowanceReconciliation,
@@ -28,6 +29,23 @@ function normalizeId(value: unknown): number | null {
 
 function pickNumberSet(rows: any[], key: string) {
   return Array.from(new Set(rows.map(row => normalizeId(row[key])).filter((id): id is number => id !== null)));
+}
+
+type QueryError = { message?: string } | null;
+
+/**
+ * 分页取全量并保留「{ data, error }」返回形状，便于沿用原有错误提示。
+ * 生活费回单明细/工资单/生活费台账可能超过 PostgREST 单次 1000 行上限，必须分页。
+ */
+async function fetchAllSafe<T>(
+  build: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: QueryError }>,
+): Promise<{ data: T[]; error: { message?: string } | null }> {
+  try {
+    const data = await fetchAllRows<T>(build);
+    return { data, error: null };
+  } catch (error) {
+    return { data: [], error: { message: error instanceof Error ? error.message : String(error) } };
+  }
 }
 
 export async function GET(request: NextRequest) {
@@ -90,29 +108,37 @@ export async function GET(request: NextRequest) {
     const projectIds = pickNumberSet(rows, 'project_id');
     const receiptIds = pickNumberSet(rows, 'id');
 
-    const [projectsRes, itemsRes] = await Promise.all([
-      projectIds.length > 0
-        ? client.from('projects').select('id, name').in('id', projectIds)
-        : Promise.resolve({ data: [], error: null }),
-      receiptIds.length > 0
-        ? queryReceiptItemsWithCompatibility(
-          (select) => client
-            .from('living_allowance_receipt_items')
-            .select(select)
-            .in('receipt_id', receiptIds),
-          'id, receipt_id, worker_id, project_id, amount, payment_date, match_status, matched_record_id, matched_salary_id',
-        )
-        : Promise.resolve({ data: [], error: null, supportsMatchedSalaryId: true }),
-      client
-        .from('living_allowance_receipt_items')
-        .select('id, matched_record_id')
-        .not('matched_record_id', 'is', null),
-    ]);
+    const projectsRes = projectIds.length > 0
+      ? await client.from('projects').select('id, name').in('id', projectIds)
+      : { data: [], error: null };
 
-    if (projectsRes.error) throw new Error(`查询项目信息失败: ${projectsRes.error.message}`);
-    if (itemsRes.error) throw new Error(`查询回单拆分明细失败: ${itemsRes.error.message}`);
+    // 回单拆分明细分页取全量（兼容旧库没有 matched_salary_id 列的情况）
+    const itemsRes = receiptIds.length > 0
+      ? await (async () => {
+        const allItems: any[] = [];
+        for (let offset = 0; ; offset += 1000) {
+          const page = await queryReceiptItemsWithCompatibility<any>(
+            (select) => client
+              .from('living_allowance_receipt_items')
+              .select(select)
+              .in('receipt_id', receiptIds)
+              .order('id', { ascending: true })
+              .range(offset, offset + 999),
+            'id, receipt_id, worker_id, project_id, amount, payment_date, match_status, matched_record_id, matched_salary_id',
+          );
+          if (page.error) return page;
+          const pageRows = (page.data || []) as any[];
+          allItems.push(...pageRows);
+          if (pageRows.length < 1000) break;
+        }
+        return { data: allItems, error: null };
+      })()
+      : { data: [], error: null };
 
-    const items = itemsRes.data || [];
+    if (projectsRes.error) throw new Error(`查询项目信息失败: ${(projectsRes.error as { message?: string }).message}`);
+    if (itemsRes.error) throw new Error(`查询回单拆分明细失败: ${(itemsRes.error as { message?: string }).message}`);
+
+    const items = (itemsRes.data || []) as any[];
     const receiptMap = new Map(rows.map((row: any) => [Number(row.id), row]));
     const workerIds = pickNumberSet(items, 'worker_id');
     const salaryIds = pickNumberSet(items, 'matched_salary_id');
@@ -126,43 +152,42 @@ export async function GET(request: NextRequest) {
         .filter(Boolean),
     ));
 
-    const [
-      currentSalariesByWorkerRes,
-      currentSalariesByIdRes,
-      currentAllowancesByWorkerRes,
-      currentAllowancesByIdRes,
-    ] = await Promise.all([
+    const [currentSalariesByWorkerRes, currentSalariesByIdRes, currentAllowancesByWorkerRes, currentAllowancesByIdRes] = await Promise.all([
       workerIds.length > 0
-        ? (() => {
+        ? fetchAllSafe<any>((from, to) => {
           let query = client
             .from('worker_salaries')
             .select('id, worker_id, project_id, year_month, advance_pay, net_pay')
             .in('worker_id', workerIds);
           if (yearMonths.length > 0) query = query.in('year_month', yearMonths);
-          return query;
-        })()
+          return query.order('id', { ascending: true }).range(from, to);
+        })
         : Promise.resolve({ data: [], error: null }),
       salaryIds.length > 0
-        ? client
+        ? fetchAllSafe<any>((from, to) => client
           .from('worker_salaries')
           .select('id, worker_id, project_id, year_month, advance_pay, net_pay')
           .in('id', salaryIds)
+          .order('id', { ascending: true })
+          .range(from, to))
         : Promise.resolve({ data: [], error: null }),
       workerIds.length > 0
-        ? (() => {
+        ? fetchAllSafe<any>((from, to) => {
           let query = client
             .from('living_allowance_records')
             .select('id, receipt_item_id, worker_id, project_id, year_month, amount, status, deducted_salary_id')
             .in('worker_id', workerIds);
           if (yearMonths.length > 0) query = query.in('year_month', yearMonths);
-          return query;
-        })()
+          return query.order('id', { ascending: true }).range(from, to);
+        })
         : Promise.resolve({ data: [], error: null }),
       allowanceRecordIds.length > 0
-        ? client
+        ? fetchAllSafe<any>((from, to) => client
           .from('living_allowance_records')
           .select('id, receipt_item_id, worker_id, project_id, year_month, amount, status, deducted_salary_id')
           .in('id', allowanceRecordIds)
+          .order('id', { ascending: true })
+          .range(from, to))
         : Promise.resolve({ data: [], error: null }),
     ]);
 
@@ -197,10 +222,12 @@ export async function GET(request: NextRequest) {
     }
     const relevantAllowanceIds = Array.from(allowanceMap.keys());
     const occupiedItemsRes = relevantAllowanceIds.length > 0
-      ? await client
+      ? await fetchAllSafe<any>((from, to) => client
         .from('living_allowance_receipt_items')
         .select('id, matched_record_id')
         .in('matched_record_id', relevantAllowanceIds)
+        .order('id', { ascending: true })
+        .range(from, to))
       : { data: [], error: null };
     if (occupiedItemsRes.error) {
       throw new Error(`查询生活费核对占用关系失败: ${occupiedItemsRes.error.message}`);

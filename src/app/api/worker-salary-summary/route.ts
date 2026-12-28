@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getSupabaseClient } from '@/storage/database/supabase-client';
 import { requireAuth } from '@/lib/api-auth';
 import { getAccessibleProjectIds } from '@/lib/api-project-access';
+import { fetchAllRows } from '@/lib/fetch-all-rows';
 
 export async function GET(request: NextRequest) {
   try {
@@ -38,47 +39,54 @@ export async function GET(request: NextRequest) {
     }
     
     // 构建基础查询
-    let query = client
-      .from('worker_salaries')
-      .select(`
-        id,
-        worker_id,
-        project_id,
-        year_month,
-        work_hours,
-        hourly_rate,
-        contract_work_pay,
-        gross_pay,
-        income_tax,
-        advance_pay,
-        labor_insurance,
-        net_pay,
-        remark,
-        workers (id, name),
-        projects (id, name)
-      `);
-    
-    // 应用年份筛选
-    if (year) {
-      query = query.like('year_month', `${year}-%`);
-    }
-    
-    // 应用项目筛选
-    if (requestedProjectId !== null) {
-      query = query.eq('project_id', requestedProjectId);
-    } else if (accessibleProjectIds !== null) {
-      query = query.in('project_id', accessibleProjectIds);
-    }
-    
-    // 应用工人筛选
-    if (workerId) {
-      query = query.eq('worker_id', parseInt(workerId));
-    }
-    
-    const { data: salaries, error } = await query.order('year_month', { ascending: false });
-    
-    if (error) {
-      throw new Error(`查询工资数据失败: ${error.message}`);
+    // PostgREST 单次最多返回 1000 行：工资单已有 2700+ 行，汇总必须分页取全量，
+    // 否则按工人/年度汇总会静默少算（这是"按人汇总金额对不上"的常见原因）。
+    const buildQuery = () => {
+      let query = client
+        .from('worker_salaries')
+        .select(`
+          id,
+          worker_id,
+          project_id,
+          year_month,
+          work_hours,
+          hourly_rate,
+          contract_work_pay,
+          gross_pay,
+          income_tax,
+          advance_pay,
+          labor_insurance,
+          net_pay,
+          remark,
+          workers (id, name),
+          projects (id, name)
+        `);
+
+      // 应用年份筛选
+      if (year) {
+        query = query.like('year_month', `${year}-%`);
+      }
+
+      // 应用项目筛选
+      if (requestedProjectId !== null) {
+        query = query.eq('project_id', requestedProjectId);
+      } else if (accessibleProjectIds !== null) {
+        query = query.in('project_id', accessibleProjectIds);
+      }
+
+      // 应用工人筛选
+      if (workerId) {
+        query = query.eq('worker_id', parseInt(workerId));
+      }
+
+      return query.order('year_month', { ascending: false });
+    };
+
+    let salaries: any[] | null = null;
+    try {
+      salaries = await fetchAllRows<any>((from, to) => buildQuery().range(from, to));
+    } catch (error) {
+      throw new Error(`查询工资数据失败: ${error instanceof Error ? error.message : String(error)}`);
     }
     
     // 按工人汇总数据

@@ -36,9 +36,18 @@ type DetailRow = {
   projectName?: string;
   projectId?: number;
   yearMonth: string;
-  grossPay: number;
-  netPay: number;
-  paymentStatus: string;
+  grossPay?: number;
+  netPay?: number;
+  paymentStatus?: string;
+  /** 归属不一致明细：工人当前花名册项目 */
+  workerProjectName?: string;
+  /** 工资来源（手工/导入/班组结算分账等） */
+  source?: string;
+  /** 未挂工资单的发放明细 */
+  paymentAmount?: number;
+  paymentType?: string;
+  paymentDate?: string;
+  remark?: string;
 };
 
 type FixResult = { fixed: number; skipped: number; report: Array<{ action: string; detail: string }> };
@@ -71,6 +80,9 @@ const DETAIL_CONFIG: Record<string, { type: string; fix?: { action: string; labe
       confirm: '将按「直接挂工资单的发放 + 同工人同项目同月未挂工资单发放均摊」统一重算全部工资单的发放状态，只改状态、不改任何金额。确定继续？',
     },
   },
+  // 以下两项只提供明细核对，不提供一键修复（错录工资单/漏录工资单必须人工确认后处理）
+  'salary-worker-project-mismatch': { type: 'salary-mismatch' },
+  'salary-payment-unlinked': { type: 'salary-unlinked' },
 };
 
 export default function DataHealthPage() {
@@ -80,7 +92,7 @@ export default function DataHealthPage() {
   const [error, setError] = useState('');
   const [openDetail, setOpenDetail] = useState<string | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
-  const [detail, setDetail] = useState<{ groups?: DupGroup[]; rows?: DetailRow[]; totalRows?: number } | null>(null);
+  const [detail, setDetail] = useState<{ type?: string; groups?: DupGroup[]; rows?: DetailRow[]; totalRows?: number } | null>(null);
   const [fixing, setFixing] = useState(false);
   const [fixResult, setFixResult] = useState<FixResult | null>(null);
   const [slowApis, setSlowApis] = useState<Array<{ path: string; count: number; maxMs: number; avgMs: number; failCount: number }>>([]);
@@ -148,11 +160,13 @@ export default function DataHealthPage() {
       ? '工资去重'
       : action === 'relink-salary-project'
         ? '回填工资项目'
-        : '删除空工资行';
+        : action === 'recalc-salary-status'
+          ? '重算发放状态'
+          : '删除空工资行';
     const ok = await confirm({
       title,
       description: confirmText,
-      variant: action === 'relink-salary-project' ? 'default' : 'destructive',
+      variant: action === 'dedupe-salary' || action === 'delete-empty-salary' ? 'destructive' : 'default',
     });
     if (!ok) return;
     setFixing(true);
@@ -298,32 +312,107 @@ export default function DataHealthPage() {
                         </div>
                       ) : detail?.rows && detail.rows.length > 0 ? (
                         <div className="max-h-64 overflow-y-auto">
-                          <table className="w-full text-xs">
-                            <thead className="text-[var(--color-text-3)]">
-                              <tr>
-                                <th className="px-2 py-1 text-left">ID</th>
-                                <th className="px-2 py-1 text-left">工人</th>
-                                <th className="px-2 py-1 text-left">项目</th>
-                                <th className="px-2 py-1 text-left">月份</th>
-                                <th className="px-2 py-1 text-right">应发</th>
-                                <th className="px-2 py-1 text-right">实发</th>
-                                <th className="px-2 py-1 text-left">状态</th>
-                              </tr>
-                            </thead>
-                            <tbody>
-                              {detail.rows.map((row) => (
-                                <tr key={row.id} className="border-t border-[var(--border)]">
-                                  <td className="px-2 py-1">#{row.id}</td>
-                                  <td className="px-2 py-1">{row.workerName}</td>
-                                  <td className="px-2 py-1">{row.projectName || row.projectId || '-'}</td>
-                                  <td className="px-2 py-1">{row.yearMonth}</td>
-                                  <td className="px-2 py-1 text-right tabular-nums">{row.grossPay.toFixed(2)}</td>
-                                  <td className="px-2 py-1 text-right tabular-nums">{row.netPay.toFixed(2)}</td>
-                                  <td className="px-2 py-1">{row.paymentStatus || '-'}</td>
+                          {detail.type === 'salary-unlinked' ? (
+                            <>
+                              <p className="mb-2 text-xs text-[var(--color-text-3)]">
+                                以下发放未挂工资单、且找不到同工人同项目同月的工资单（预支/借支/其他类已排除）。请核对工人、项目、年月与金额。
+                              </p>
+                              <table className="w-full text-xs">
+                                <thead className="text-[var(--color-text-3)]">
+                                  <tr>
+                                    <th className="px-2 py-1 text-left">发放ID</th>
+                                    <th className="px-2 py-1 text-left">工人</th>
+                                    <th className="px-2 py-1 text-left">项目</th>
+                                    <th className="px-2 py-1 text-left">月份</th>
+                                    <th className="px-2 py-1 text-left">类型</th>
+                                    <th className="px-2 py-1 text-left">发放日期</th>
+                                    <th className="px-2 py-1 text-right">金额</th>
+                                    <th className="px-2 py-1 text-left">备注</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  {detail.rows.map((row) => (
+                                    <tr key={row.id} className="border-t border-[var(--border)]">
+                                      <td className="px-2 py-1">#{row.id}</td>
+                                      <td className="px-2 py-1">{row.workerName}</td>
+                                      <td className="px-2 py-1">{row.projectName || row.projectId || '-'}</td>
+                                      <td className="px-2 py-1">{row.yearMonth || '-'}</td>
+                                      <td className="px-2 py-1">{row.paymentType || '-'}</td>
+                                      <td className="px-2 py-1">{row.paymentDate || '-'}</td>
+                                      <td className="px-2 py-1 text-right tabular-nums">{(row.paymentAmount ?? 0).toFixed(2)}</td>
+                                      <td className="px-2 py-1">{row.remark || '-'}</td>
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </table>
+                            </>
+                          ) : detail.type === 'salary-mismatch' ? (
+                            <>
+                              <p className="mb-2 text-xs text-[var(--color-text-3)]">
+                                以下工资单的所属项目与工人的花名册/调动记录都对不上（班组结算分账工资单已排除）。请核对工资单所属项目与工人当前归属。
+                              </p>
+                              <table className="w-full text-xs">
+                                <thead className="text-[var(--color-text-3)]">
+                                  <tr>
+                                    <th className="px-2 py-1 text-left">ID</th>
+                                    <th className="px-2 py-1 text-left">工人</th>
+                                    <th className="px-2 py-1 text-left">工资所属项目</th>
+                                    <th className="px-2 py-1 text-left">月份</th>
+                                    <th className="px-2 py-1 text-left">来源</th>
+                                    <th className="px-2 py-1 text-right">应发</th>
+                                    <th className="px-2 py-1 text-right">实发</th>
+                                    <th className="px-2 py-1 text-left">状态</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  {detail.rows.map((row) => (
+                                    <tr key={row.id} className="border-t border-[var(--border)]">
+                                      <td className="px-2 py-1">#{row.id}</td>
+                                      <td className="px-2 py-1">
+                                        {row.workerName}
+                                        <span className="block text-[var(--color-text-3)]">
+                                          当前归属：{row.workerProjectName || '未分配项目'}
+                                        </span>
+                                      </td>
+                                      <td className="px-2 py-1">{row.projectName || row.projectId || '-'}</td>
+                                      <td className="px-2 py-1">{row.yearMonth}</td>
+                                      <td className="px-2 py-1">{row.source || '手工/导入'}</td>
+                                      <td className="px-2 py-1 text-right tabular-nums">{(row.grossPay ?? 0).toFixed(2)}</td>
+                                      <td className="px-2 py-1 text-right tabular-nums">{(row.netPay ?? 0).toFixed(2)}</td>
+                                      <td className="px-2 py-1">{row.paymentStatus || '-'}</td>
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </table>
+                            </>
+                          ) : (
+                            <table className="w-full text-xs">
+                              <thead className="text-[var(--color-text-3)]">
+                                <tr>
+                                  <th className="px-2 py-1 text-left">ID</th>
+                                  <th className="px-2 py-1 text-left">工人</th>
+                                  <th className="px-2 py-1 text-left">项目</th>
+                                  <th className="px-2 py-1 text-left">月份</th>
+                                  <th className="px-2 py-1 text-right">应发</th>
+                                  <th className="px-2 py-1 text-right">实发</th>
+                                  <th className="px-2 py-1 text-left">状态</th>
                                 </tr>
-                              ))}
-                            </tbody>
-                          </table>
+                              </thead>
+                              <tbody>
+                                {detail.rows.map((row) => (
+                                  <tr key={row.id} className="border-t border-[var(--border)]">
+                                    <td className="px-2 py-1">#{row.id}</td>
+                                    <td className="px-2 py-1">{row.workerName}</td>
+                                    <td className="px-2 py-1">{row.projectName || row.projectId || '-'}</td>
+                                    <td className="px-2 py-1">{row.yearMonth}</td>
+                                    <td className="px-2 py-1 text-right tabular-nums">{(row.grossPay ?? 0).toFixed(2)}</td>
+                                    <td className="px-2 py-1 text-right tabular-nums">{(row.netPay ?? 0).toFixed(2)}</td>
+                                    <td className="px-2 py-1">{row.paymentStatus || '-'}</td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          )}
                         </div>
                       ) : (
                         <p className="py-3 text-center text-xs text-[var(--color-text-3)]">该检查项没有明细数据</p>
